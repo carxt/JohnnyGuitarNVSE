@@ -112,8 +112,6 @@ struct ParamInfo
 	uint32_t		isOptional;	// do other bits do things?
 };
 
-#define USE_EXTRACT_ARGS_EX NVSE_CORE
-
 #define COMMAND_ARGS		ParamInfo * paramInfo, void * scriptData, TESObjectREFR * thisObj, TESObjectREFR * containingObj, Script * scriptObj, ScriptLocals * eventList, double * result, uint32_t * opcodeOffsetPtr
 #define COMMAND_ARGS_EX		ParamInfo *paramInfo, void *scriptData, uint32_t *opcodeOffsetPtr, Script *scriptObj, ScriptLocals *eventList
 #define PASS_COMMAND_ARGS	paramInfo, scriptData, thisObj, containingObj, scriptObj, eventList, result, opcodeOffsetPtr
@@ -121,17 +119,17 @@ struct ParamInfo
 #define PASS_CMD_ARGS_EVAL	thisObj, arg1, arg2, result
 #define EXTRACT_ARGS_EX		paramInfo, scriptData, opcodeOffsetPtr, scriptObj, eventList
 #define PASS_FMTSTR_ARGS	paramInfo, scriptData, opcodeOffsetPtr, scriptObj, eventList
-#if USE_EXTRACT_ARGS_EX
-#define EXTRACT_ARGS		EXTRACT_ARGS_EX
-#else
 #define EXTRACT_ARGS		paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList
-#endif
+
+consteval uint16_t GetParamCount(nullptr_t) { return 0; }
+template <uint16_t N>
+consteval uint16_t GetParamCount(const ParamInfo(&data)[N]) { return N; }
 
 //Macro to make CommandInfo definitions a bit less tedious
 
 #define DEFINE_CMD_FULL(name, altName, description, refRequired, numParams, paramInfo, parser) \
 	extern bool Cmd_ ## name ## _Execute(COMMAND_ARGS); \
-	static CommandInfo (kCommandInfo_ ## name) = { \
+	static const CommandInfo (kCommandInfo_ ## name) = { \
 	#name, \
 	#altName, \
 	0, \
@@ -141,13 +139,13 @@ struct ParamInfo
 	paramInfo, \
 	HANDLER(Cmd_ ## name ## _Execute), \
 	parser, \
-	NULL, \
+	nullptr, \
 	0 \
 	};
 
 #define DEFINE_CMD_FULL_VER(name, altName, description, refRequired, numParams, paramInfo, parser, major, minor, beta) \
 	extern bool Cmd_ ## name ## _ ## major ## _ ## minor ## _ ## beta ## _Execute(COMMAND_ARGS); \
-	static CommandInfo (kCommandInfo_ ## name ## _ ## major ## _ ## minor ## _ ## beta) = { \
+	static const CommandInfo (kCommandInfo_ ## name ## _ ## major ## _ ## minor ## _ ## beta) = { \
 	#name, \
 	#altName, \
 	0, \
@@ -157,48 +155,48 @@ struct ParamInfo
 	paramInfo, \
 	HANDLER(Cmd_ ## name ## _ ## major ## _ ## minor ## _ ## beta ## _Execute), \
 	parser, \
-	NULL, \
+	nullptr, \
 	0 \
 	};
 
 #define DEFINE_CMD_ALIAS(name, altName, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, altName, description, refRequired, (paramInfo) ? (sizeof(paramInfo) / sizeof(ParamInfo)) : 0, paramInfo, Cmd_Default_Parse)	
+	DEFINE_CMD_FULL(name, altName, description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Default_Parse)	
 
 #define DEFINE_CMD_ALT_EXP(name, altName, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, altName, description, refRequired, (paramInfo) ? (sizeof(paramInfo) / sizeof(ParamInfo)) : 0, paramInfo, Cmd_Expression_Parse)	
+	DEFINE_CMD_FULL(name, altName, description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Expression_Parse)	
 
 #define DEFINE_CMD(name, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, , description, refRequired, (paramInfo) ? (sizeof(paramInfo) / sizeof(ParamInfo)) : 0, paramInfo, Cmd_Default_Parse)
+	DEFINE_CMD_FULL(name, , description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Default_Parse)
 
 #define DEFINE_COMMAND_EXP(name, description, refRequired, paramInfo) \
 	DEFINE_CMD_ALT_EXP(name, , description, refRequired, paramInfo)
 
 #define DEFINE_CMD_VER_EXP(name, description, refRequired, paramInfo, major, minor, beta) \
-	DEFINE_CMD_FULL_VER(name, , description, refRequired, (paramInfo) ? (sizeof(paramInfo) / sizeof(ParamInfo)) : 0, paramInfo, Cmd_Expression_Parse, major, minor, beta)
+	DEFINE_CMD_FULL_VER(name, , description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Expression_Parse, major, minor, beta)
 
 #define DEFINE_COMMAND_PLUGIN(name, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, , description, refRequired, (paramInfo) ? (sizeof(paramInfo) / sizeof(ParamInfo)) : 0, paramInfo, NULL)
+	DEFINE_CMD_FULL(name, , description, refRequired, GetParamCount(paramInfo), paramInfo, nullptr)
 
 #define DEFINE_COMMAND_ALT_PLUGIN(name, altName, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, altName, description, refRequired, (paramInfo) ? (sizeof(paramInfo) / sizeof(ParamInfo)) : 0, paramInfo, NULL)
+	DEFINE_CMD_FULL(name, altName, description, refRequired, GetParamCount(paramInfo), paramInfo, nullptr)
 
 #define DEFINE_COMMAND_PLUGIN_EXP(name, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, , description, refRequired, (paramInfo) ? (sizeof(paramInfo) / sizeof(ParamInfo)) : 0, paramInfo, Cmd_Expression_Plugin_Parse)
+	DEFINE_CMD_FULL(name, , description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Expression_Plugin_Parse)
 
 #define DEFINE_COMMAND_ALT_PLUGIN_EXP(name, altName, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, altName, description, refRequired, (paramInfo) ? (sizeof(paramInfo) / sizeof(ParamInfo)) : 0, paramInfo, Cmd_Expression_Plugin_Parse)
+	DEFINE_CMD_FULL(name, altName, description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Expression_Plugin_Parse)
 
 // for commands which can be used as conditionals
 #define DEFINE_CMD_ALT_COND_ANY(name, altName, description, refRequired, paramInfo, parser) \
 	extern bool Cmd_ ## name ## _Execute(COMMAND_ARGS); \
 	extern bool Cmd_ ## name ## _Eval(COMMAND_ARGS_EVAL); \
-	static CommandInfo (kCommandInfo_ ## name) = { \
+	static const CommandInfo (kCommandInfo_ ## name) = { \
 	#name,	\
 	#altName,		\
 	0,		\
 	#description,	\
 	refRequired,	\
-	(paramInfo) ? (sizeof(paramInfo) / sizeof(ParamInfo)) : 0,	\
+	GetParamCount(paramInfo),	\
 	paramInfo,	\
 	HANDLER(Cmd_ ## name ## _Execute),	\
 	parser,	\
@@ -210,23 +208,23 @@ struct ParamInfo
 	DEFINE_CMD_ALT_COND_ANY(name, altName, description, refRequired, paramInfo, Cmd_Default_Parse)
 
 #define DEFINE_CMD_ALT_COND_PLUGIN(name, altName, description, refRequired, paramInfo) \
-	DEFINE_CMD_ALT_COND_ANY(name, altName, description, refRequired, paramInfo, NULL)
+	DEFINE_CMD_ALT_COND_ANY(name, altName, description, refRequired, paramInfo, nullptr)
 
 #define DEFINE_CMD_COND(name, description, refRequired, paramInfo) \
 	DEFINE_CMD_ALT_COND(name, , description, refRequired, paramInfo)
 
 #define DEFINE_CMD_COND_PLUGIN(name, description, refRequired, paramInfo) \
-	DEFINE_CMD_ALT_COND_ANY(name, , description, refRequired, paramInfo, NULL)
+	DEFINE_CMD_ALT_COND_ANY(name, , description, refRequired, paramInfo, nullptr)
 
-typedef bool (* Cmd_Execute)(COMMAND_ARGS);
-inline bool Cmd_Default_Execute(COMMAND_ARGS) { return true; }
+using Cmd_Execute = bool (__cdecl*)(COMMAND_ARGS);
+inline bool __cdecl Cmd_Default_Execute(COMMAND_ARGS) { return true; }
 
-typedef bool (* Cmd_Parse)(uint32_t numParams, ParamInfo * paramInfo, ScriptLineBuffer * lineBuf, ScriptBuffer * scriptBuf);
-inline bool Cmd_Default_Parse(uint32_t numParams, ParamInfo* paramInfo, ScriptLineBuffer* lineBuf, ScriptBuffer* scriptBuf) { return true; }
-const Cmd_Parse Cmd_Expression_Plugin_Parse = (Cmd_Parse)0x08000000;
+using Cmd_Parse = bool (__cdecl*)(uint32_t numParams, ParamInfo * paramInfo, ScriptLineBuffer * lineBuf, ScriptBuffer * scriptBuf);
+inline bool __cdecl Cmd_Default_Parse(uint32_t numParams, ParamInfo* paramInfo, ScriptLineBuffer* lineBuf, ScriptBuffer* scriptBuf) { return true; }
+inline const Cmd_Parse Cmd_Expression_Plugin_Parse = reinterpret_cast<Cmd_Parse>(0x08000000);
 
-typedef bool (* Cmd_Eval)(COMMAND_ARGS_EVAL);
-inline bool Cmd_Default_Eval(COMMAND_ARGS_EVAL) { return true; }
+using Cmd_Eval = bool (__cdecl*)(COMMAND_ARGS_EVAL);
+inline bool __cdecl Cmd_Default_Eval(COMMAND_ARGS_EVAL) { return true; }
 
 
 #ifdef GAME
@@ -245,7 +243,7 @@ struct CommandInfo
 	const char	* helpText;		// 0C
 	uint16_t		needsParent;	// 10
 	uint16_t		numParams;		// 12
-	ParamInfo	* params;		// 14
+	const ParamInfo	* params;		// 14
 
 	// handlers
 	Cmd_Execute	execute;		// 18

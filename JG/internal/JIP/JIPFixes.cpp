@@ -2151,7 +2151,7 @@ namespace JIPFixes {
 			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kClearDeadActors));
 			if (pInfo) {
 				pInfo->params = kParams_OneOptionalInt;
-				pInfo->numParams = ARRAYSIZE(kParams_OneOptionalInt);
+				pInfo->numParams = GetParamCount(kParams_OneOptionalInt);
 #ifdef GAME
 				ClearDeadActors = pInfo->execute;
 				pInfo->execute = Cmd_ClearDeadActors_Execute;
@@ -2452,7 +2452,7 @@ namespace JIPFixes {
 			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSearch));
 			if (pInfo) {
 				pInfo->params		= kSearchParams;
-				pInfo->numParams	= ARRAYSIZE(kSearchParams);
+				pInfo->numParams	= GetParamCount(kSearchParams);
 
 #ifdef GAME
 				Cmd_Search_Org_Parse = pInfo->parse;
@@ -2517,7 +2517,7 @@ namespace JIPFixes {
 				CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kGetCursorPos));
 				if (pInfo) {
 					pInfo->params = kParams_OneAxis_OneOptionalInt;
-					pInfo->numParams = ARRAYSIZE(kParams_OneAxis_OneOptionalInt);
+					pInfo->numParams = GetParamCount(kParams_OneAxis_OneOptionalInt);
 #ifdef GAME
 					pInfo->execute = Cmd_GetCursorPos_Execute;
 #endif
@@ -2527,7 +2527,7 @@ namespace JIPFixes {
 				CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetCursorPos));
 				if (pInfo) {
 					pInfo->params = kParams_TwoFloats_OneOptionalInt;
-					pInfo->numParams = ARRAYSIZE(kParams_TwoFloats_OneOptionalInt);
+					pInfo->numParams = GetParamCount(kParams_TwoFloats_OneOptionalInt);
 #ifdef GAME
 					pInfo->execute = Cmd_SetCursorPos_Execute;
 #endif
