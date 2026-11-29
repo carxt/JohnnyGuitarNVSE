@@ -29,7 +29,7 @@ namespace BSMemory {
 		static void		(__thiscall* Deallocate)(MemoryManager* apThis, void* ptr) = nullptr;
 		static size_t	(__thiscall* Size)(MemoryManager* apThis, void* ptr) = nullptr;
 
-		static inline uint32_t GetMaxAllocSize() { return 0xFFFFFFF; }
+		static constexpr uint32_t GetMaxAllocSize() { return 0xFFFFFFF; }
 
 	}
 
