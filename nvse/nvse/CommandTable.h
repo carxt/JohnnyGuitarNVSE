@@ -118,7 +118,7 @@ consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 
 #define DEFINE_CMD_FULL(name, altName, description, refRequired, numParams, paramInfo, parser) \
 	extern SCRIPT_FN_EXECUTE(name); \
-	static SCRIPT_FN_DECL(name) = { \
+	inline SCRIPT_FN_DECL(name) = { \
 	#name, \
 	#altName, \
 	0, \
@@ -135,7 +135,7 @@ consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 
 #define DEFINE_CMD_FULL_VER(name, altName, description, refRequired, numParams, paramInfo, parser, major, minor, beta) \
 	extern SCRIPT_FN_EXECUTE(##name##_##major##_##minor##_##beta##); \
-	static SCRIPT_FN_DECL(##name##_##major##_##minor##_##beta##) = { \
+	inline SCRIPT_FN_DECL(##name##_##major##_##minor##_##beta##) = { \
 	#name, \
 	#altName, \
 	0, \
@@ -181,7 +181,7 @@ consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 #define DEFINE_CMD_ALT_COND_ANY(name, altName, description, refRequired, paramInfo, parser) \
 	extern SCRIPT_FN_EXECUTE(name); \
 	extern SCRIPT_FN_CONDITION(name); \
-	static SCRIPT_FN_DECL(name) = { \
+	inline SCRIPT_FN_DECL(name) = { \
 	#name,	\
 	#altName,		\
 	0,		\
