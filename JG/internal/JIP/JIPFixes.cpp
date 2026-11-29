@@ -2598,7 +2598,7 @@ namespace JIPFixes {
 		JIPUtils::Init();
 	}
 
-	void InitEarlyHooks() {
+	void InitLoadHooks() {
 		if (!JIPUtils::IsValid())
 			return;
 

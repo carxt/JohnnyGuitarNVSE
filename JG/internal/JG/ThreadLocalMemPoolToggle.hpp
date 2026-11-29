@@ -2,7 +2,7 @@
 
 namespace ThreadLocalMemPoolToggle {
 
-	void Init();
+	void InitPreLoadHooks();
 
 }
 

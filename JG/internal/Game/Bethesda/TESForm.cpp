@@ -467,6 +467,13 @@ TESForm* TESForm::GetFormByEditorID(const char* apEDID) {
 #endif
 }
 
+#if USE_JG_CHANGES && GAME
+PSRWLOCK TESForm::GetEditorIDMapLock() {
+	class JGEDIDMap : public BSTCaseInsensitiveStringMap<TESForm*> { public: SRWLOCK kLock; };
+	return &pAllFormsByEditorID.ReadAs<JGEDIDMap*>()->kLock;
+}
+#endif
+
 const FORM_ENUM_STRING* TESForm::GetFormEnumString(uint8_t aucFormType) {
 	return &pFormEnumStrings[aucFormType];
 }

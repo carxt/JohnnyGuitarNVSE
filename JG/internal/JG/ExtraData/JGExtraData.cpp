@@ -174,13 +174,14 @@ SPEC_NOINLINE void JGExtraData::DetachEditorIDs() {
 	if (pOwner && !pOwner->GetTemporary() && !kEditorIDs.IsEmpty()) {
 		DEBUG_MSG("[ JGED | 0x%08X ] Detaching EDIDs for form %08X", this, pOwner->GetFormID());
 		auto pIter = kEditorIDs.GetHead();
-		AcquireSRWLockExclusive(&EDIDRestoration::kEDIDMapLock);
+		PSRWLOCK pEDIDMapLock = EDIDRestoration::Map::GetLock();
+		AcquireSRWLockExclusive(pEDIDMapLock);
 		while (pIter) {
-			TESForm* pFoundForm = nullptr;
-			if (TESForm::pAllFormsByEditorID->GetAt(pIter->GetItem(), pFoundForm) && pFoundForm){
+			TESForm* pFoundForm = EDIDRestoration::Map::Get(pIter->GetItem());
+			if (pFoundForm) {
 				if (pFoundForm == pOwner) {
 					DEBUG_MSG("		Removing EDID \"%s\"", pIter->GetItem().c_str());
-					TESForm::pAllFormsByEditorID->RemoveAt(pIter->GetItem());
+					EDIDRestoration::Map::Remove(pIter->GetItem());
 				}
 				else {
 					DEBUG_MSG("		Tried to remove EDID \"%s\" belonging to form %08X", pIter->GetItem().c_str(), pFoundForm->GetFormID());
@@ -188,7 +189,7 @@ SPEC_NOINLINE void JGExtraData::DetachEditorIDs() {
 			}
 			pIter = pIter->GetNext();
 		}
-		ReleaseSRWLockExclusive(&EDIDRestoration::kEDIDMapLock);
+		ReleaseSRWLockExclusive(pEDIDMapLock);
 	}
 }
 #endif

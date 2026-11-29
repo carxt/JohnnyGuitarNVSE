@@ -359,6 +359,10 @@ public:
 	static TESForm* GetFormByNumericID(FormID auiFormID);
 	static TESForm* GetFormByEditorID(const char* apEDID);
 
+#if USE_JG_CHANGES && GAME
+	static PSRWLOCK GetEditorIDMapLock();
+#endif
+
 	static const FORM_ENUM_STRING* GetFormEnumString(uint8_t aucFormType);
 
 	static uint32_t GetFormTypeFromFormString(uint32_t auiFormString);

@@ -30,7 +30,7 @@ namespace ThreadLocalMemPoolToggle {
 		}
 	}
 
-	void Init() {
+	void InitPreLoadHooks() {
 #ifdef GAME
 		HookUtils::WriteRelJump(0xAA3ECE, CanUsePools_asm);
 #else

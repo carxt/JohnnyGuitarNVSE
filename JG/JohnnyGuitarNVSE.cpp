@@ -7,6 +7,7 @@
 #include "events/JohnnyEvents.hpp"
 
 #include "JG/ThreadLocalMemPoolToggle.hpp"
+#include "JG/EditorIDRestoration.hpp"
 #include "JG/FixedStringsRework.hpp"
 #include "JG/JohnnyCommands.hpp"
 #include "JG/JohnnyExtraData.hpp"
@@ -45,10 +46,21 @@ NVSECommandTableInterface* g_cmdTableInterface = NULL;
 NVSEDataInterface* g_dataInterface = NULL;
 uint32_t g_pluginHandle = 0;
 
+// Runs before MemoryManager::MemoryManager
+static void PreAllocatorInit() {
+}
+
+// Runs after MemoryManager::MemoryManager
+static void PostAllocatorInit() {
+	ThreadLocalMemPoolToggle::InitPreLoadHooks();
+	FixedStringsRework::InitPreLoadHooks();
+#ifdef GAME
+	EDIDRestoration::InitPreLoadHooks();
+#endif
+}
+
 // Runs during NVSEPlugin_Load
 static void OnNVSELoadInit(const NVSEInterface* apNVSE) {
-	ThreadLocalMemPoolToggle::Init();
-
 	JohnnyPatches::ReadINI();
 
 	g_pluginHandle = apNVSE->GetPluginHandle();
@@ -74,16 +86,17 @@ static void OnNVSELoadInit(const NVSEInterface* apNVSE) {
 
 	if (JohnnyPatches::bFixJIP) {
 		JIPFixes::InitData();
-		JIPFixes::InitEarlyHooks();
+		JIPFixes::InitLoadHooks();
+		FixedStringsRework::InitJIPHooks();
 	}
+
+	JohnnyExtraData::Init(g_dataInterface);
 }
 
 // Runs on program's WinMain
 // For the game, it's on NVSEPlugin_Load itself
 // For GECK, NVSEPlugin_Load works like game's NVSEPlugin_Preload, so a hook is needed to init at a similar point to the game
 static void OnMainInit() {
-	FixedStringsRework::Init();
-	JohnnyExtraData::Init(g_dataInterface);
 	JohnnyFixes::Init();
 	JohnnyPatches::Init();
 	JohnnyGameSettings::Init();
@@ -100,6 +113,54 @@ static void __cdecl OnGECKMain(bool a1, bool a2, bool a3, bool a4, void* a5) {
 	OnMainInit();
 	CdeclCall(kGECKWinMainDetour, a1, a2, a3, a4, a5);
 }
+#endif
+
+// Detour for MemoryManager's global initializer
+// Runs before GECK Extender, and NVSE itself!
+static HookUtils::Detour kMemoryManagerInitDetour;
+static void __cdecl AllocatorInit() {
+	PreAllocatorInit();
+	CdeclCall(kMemoryManagerInitDetour);
+	PostAllocatorInit();
+}
+
+#ifdef GAME
+// Since Preload does not give us the NVSE version (I wonder why, Wall...)
+// We need to check if ourselves, yippie
+#pragma comment(lib, "Version.lib")
+STACK_FRAME_OPT_ENABLE
+static bool CheckNVSEVersion() {
+	constexpr const char* pNVSE = "nvse_1_4.dll";
+	const uint32_t uiInfoSize = GetFileVersionInfoSize(pNVSE, nullptr);
+	if (uiInfoSize == 0) [[unlikely]]
+		return false;
+
+	bool bValid = false;
+	void* pBuffer = BSMemory::malloc(uiInfoSize);
+	if (GetFileVersionInfo(pNVSE, 0, uiInfoSize, pBuffer)) [[likely]] {
+		VS_FIXEDFILEINFO* pFileInfo = nullptr;
+		uint32_t uiLength = 0;
+		if (VerQueryValue(pBuffer, "\\", (LPVOID*)&pFileInfo, &uiLength) && pFileInfo->dwSignature == 0xFEEF04BD) [[likely]] {
+			constexpr DWORD dwRequired = PACKED_NVSE_VERSION;
+
+			const uint32_t uiMajor = pFileInfo->dwFileVersionMS & 0xFFFF;
+			const uint32_t uiMinor = (pFileInfo->dwFileVersionLS >> 16) & 0xFFFF;
+			const uint32_t uiBuild = pFileInfo->dwFileVersionLS & 0xFFFF;
+			const DWORD dwCurrent = MAKE_NEW_VEGAS_VERSION(uiMajor, uiMinor, uiBuild);
+
+			bValid =  dwRequired <= dwCurrent;
+		}
+	}
+	BSMemory::free(pBuffer);
+	return bValid;
+}
+
+EXTERN_DLL_EXPORT bool NVSEPlugin_Preload() {
+	if (CheckNVSEVersion()) [[likely]]
+		kMemoryManagerInitDetour.SafeWrite32(0xFDF4C4, AllocatorInit);
+	return true;
+}
+STACK_FRAME_OPT_RESET
 #endif
 
 EXTERN_DLL_EXPORT bool NVSEPlugin_Query(const NVSEInterface* apNVSE, PluginInfo* apInfo) {
@@ -153,6 +214,7 @@ EXTERN_DLL_EXPORT bool NVSEPlugin_Load(const NVSEInterface* apNVSE) {
 #ifdef GAME
 	OnMainInit();
 #else
+	kMemoryManagerInitDetour.SafeWrite32(0xD23758, AllocatorInit);
 	kGECKWinMainDetour.ReplaceCall(0x445AE1, OnGECKMain);
 #endif
 	return true;
