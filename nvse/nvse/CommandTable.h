@@ -112,7 +112,7 @@ enum CommandReturnType : uint8_t
 
 consteval uint16_t GetParamCount(nullptr_t) { return 0; }
 template <uint16_t N>
-consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
+consteval uint16_t GetParamCount(const ScriptParameter(&arParams)[N]) { return N; }
 
 //Macro to make ScriptFunction definitions a bit less tedious
 
