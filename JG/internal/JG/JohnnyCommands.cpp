@@ -28,12 +28,13 @@
 ExpressionEvaluatorUtils s_expEvalUtils;
 #endif
 
-#define REG_CMD(name) apNVSE->RegisterCommand(&SCRIPT_FN_DECL_NAME(name));
-#define REG_TYPED_CMD(name, type) apNVSE->RegisterTypedCommand(&SCRIPT_FN_DECL_NAME(name),kRetnType_##type);
+#define REG_CMD_START(opcode) apNVSE->SetOpcodeBase(opcode); const auto pRegisterTypedCmd = apNVSE->RegisterTypedCommand; const auto pRegisterCmd = apNVSE->RegisterCommand;
+#define REG_CMD(name) pRegisterCmd(&SCRIPT_FN_DECL_NAME(name));
+#define REG_CMD_TYPED(name, type) pRegisterTypedCmd(&SCRIPT_FN_DECL_NAME(name), kRetnType_##type);
 
 namespace JohnnyCommands {
 
-	static void InitCommandData(const NVSEInterface* apNVSE) {
+	static void __fastcall InitCommandData(const NVSEInterface* apNVSE) {
 #ifdef GAME
 		AnimActivationHeight::Install();
 		ExternalEmittanceOnBases::Install();
@@ -42,10 +43,10 @@ namespace JohnnyCommands {
 #endif
 	}
 
-	void Init(const NVSEInterface* apNVSE) {
+	SPEC_NOINLINE void __fastcall Init(const NVSEInterface* apNVSE) {
 		InitCommandData(apNVSE);
 
-		apNVSE->SetOpcodeBase(JohnnyPluginData::JG_OPCODE_BASE);
+		REG_CMD_START(JohnnyPluginData::JG_OPCODE_BASE);
 
 		REG_CMD(JGLegacyWorldToScreen);
 		REG_CMD(ToggleLevelUpMenu);
@@ -54,40 +55,40 @@ namespace JohnnyCommands {
 		REG_CMD(GetBaseEffectArchetype);
 		REG_CMD(IsCellVisited);
 		REG_CMD(IsCellExpired);
-		REG_TYPED_CMD(MD5File, String);
-		REG_TYPED_CMD(SHA1File, String);
+		REG_CMD_TYPED(MD5File, String);
+		REG_CMD_TYPED(SHA1File, String);
 		REG_CMD(TogglePipBoy);
 		REG_CMD(GetCalculatedWeaponDPS);
 		REG_CMD(GetInteriorLightingTraitNumeric);
 		REG_CMD(SetInteriorLightingTraitNumeric);
 		REG_CMD(GetPixelFromBMP);
-		REG_TYPED_CMD(GetWorldSpaceMapTexture, String);
+		REG_CMD_TYPED(GetWorldSpaceMapTexture, String);
 		REG_CMD(Jump);
 		REG_CMD(SetCameraShake);
 		REG_CMD(StopVATSCam);
 		REG_CMD(GetIMODAnimatable);
 		REG_CMD(SetIMODAnimatable);
-		REG_TYPED_CMD(GetEditorID, String);
+		REG_CMD_TYPED(GetEditorID, String);
 		REG_CMD(GetJohnnyPatch);
 		REG_CMD(SetVelEx);
 		REG_CMD(NullArgs); //formerly UwUDelete.
 		REG_CMD(GetMediaSetTraitNumeric);
 		REG_CMD(SetMediaSetTraitNumeric);
-		REG_TYPED_CMD(GetMediaSetTraitString, String);
+		REG_CMD_TYPED(GetMediaSetTraitString, String);
 		REG_CMD(SetMediaSetTraitString);
-		REG_TYPED_CMD(GetMediaSetTraitSound, Form);
+		REG_CMD_TYPED(GetMediaSetTraitSound, Form);
 		REG_CMD(SetMediaSetTraitSound);
-		REG_TYPED_CMD(GetWeapon1stPersonModel, Form);
+		REG_CMD_TYPED(GetWeapon1stPersonModel, Form);
 		REG_CMD(SetWeapon1stPersonModel);
-		REG_TYPED_CMD(GetBufferedCellsAlt, Array);
+		REG_CMD_TYPED(GetBufferedCellsAlt, Array);
 		REG_CMD(GetTimePlayed);
 		REG_CMD(GetActorValueModifierAlt);
 		REG_CMD(AsmBreak);
 		REG_CMD(RefAddr);
-		REG_TYPED_CMD(GetMusicTypePath, String);
+		REG_CMD_TYPED(GetMusicTypePath, String);
 		REG_CMD(GetMusicTypeDB);
 		REG_CMD(SetMusicTypeDB);
-		REG_TYPED_CMD(EditorIDToFormID, Form);
+		REG_CMD_TYPED(EditorIDToFormID, Form);
 		REG_CMD(GetRegionWeatherOverride);
 		REG_CMD(SetRegionWeatherOverride);
 		REG_CMD(GetRegionWeatherPriority);
@@ -95,23 +96,23 @@ namespace JohnnyCommands {
 		REG_CMD(IsWeatherInRegion);
 		REG_CMD(RemoveRegionWeather);
 		REG_CMD(AddRegionWeather);
-		REG_TYPED_CMD(GetRegionWeathers, Array);
+		REG_CMD_TYPED(GetRegionWeathers, Array);
 		REG_CMD(ClearRegionWeathers);
 		REG_CMD(StopSoundAlt);
 		REG_CMD(RemovePrimitive);
 		REG_CMD(GetPrimitiveType);
 		REG_CMD(GetBaseScale);
-		REG_TYPED_CMD(GetCustomMapMarker, Form);
+		REG_CMD_TYPED(GetCustomMapMarker, Form);
 		REG_CMD(UnsetAV);
 		REG_CMD(UnforceAV);
 		REG_CMD(ToggleNthPipboyLight);
 		REG_CMD(SetBipedIconPathAlt);
 		REG_CMD(GetFacegenModelFlag);
 		REG_CMD(SetFacegenModelFlag);
-		REG_TYPED_CMD(GetRaceBodyModelPath, String);
+		REG_CMD_TYPED(GetRaceBodyModelPath, String);
 		REG_CMD(SetEquipType);
-		REG_TYPED_CMD(GetFactionMembers, Array);
-		REG_TYPED_CMD(GetRaceHeadModelPath, String);
+		REG_CMD_TYPED(GetFactionMembers, Array);
+		REG_CMD_TYPED(GetRaceHeadModelPath, String);
 		REG_CMD(GetDefaultHeapSize);
 		REG_CMD(Get3DDistanceBetweenNiNodes);
 		REG_CMD(Get3DDistanceToNiNode);
@@ -121,7 +122,7 @@ namespace JohnnyCommands {
 		REG_CMD(GetLifeState);
 		REG_CMD(GetRaceFlag);
 		REG_CMD(SetRaceFlag);
-		REG_TYPED_CMD(GetContainerSound, Form);
+		REG_CMD_TYPED(GetContainerSound, Form);
 		REG_CMD(SetContainerSound);
 		REG_CMD(SetJohnnyOnDyingEventHandler);
 		REG_CMD(SetJohnnyOnStartQuestEventHandler);
@@ -139,11 +140,11 @@ namespace JohnnyCommands {
 		REG_CMD(SetJohnnyOnLimbGoneEventHandler);
 		REG_CMD(Sign);
 		REG_CMD(AddTerminalMenuItem);
-		REG_TYPED_CMD(GetTerminalMenuItemText, String);
+		REG_CMD_TYPED(GetTerminalMenuItemText, String);
 		REG_CMD(SetTerminalMenuItemText);
-		REG_TYPED_CMD(GetTerminalMenuItemNote, Form);
+		REG_CMD_TYPED(GetTerminalMenuItemNote, Form);
 		REG_CMD(SetTerminalMenuItemNote);
-		REG_TYPED_CMD(GetTerminalMenuItemSubmenu, Form);
+		REG_CMD_TYPED(GetTerminalMenuItemSubmenu, Form);
 		REG_CMD(SetTerminalMenuItemSubmenu);
 		REG_CMD(GetRunSpeed);
 		REG_CMD(DisableMenuArrowKeys);
@@ -161,7 +162,7 @@ namespace JohnnyCommands {
 		REG_CMD(GetSequenceAnimGroup);
 		REG_CMD(QueueObjectiveText);
 		REG_CMD(QueueCinematicText);
-		REG_TYPED_CMD(ar_SortEditor, Array);
+		REG_CMD_TYPED(ar_SortEditor, Array);
 		REG_CMD(SetUIUpdateSound);
 		REG_CMD(GetActorValueAlt);
 		REG_CMD(ModActorValueAlt);
@@ -177,14 +178,14 @@ namespace JohnnyCommands {
 		REG_CMD(SetJohnnyOnSettingsUpdateEventHandler);
 		REG_CMD(GetQuestDelay);
 		REG_CMD(GetNearestCompassHostileDirection);
-		REG_TYPED_CMD(GetNearestCompassHostile, Form);
+		REG_CMD_TYPED(GetNearestCompassHostile, Form);
 		REG_CMD(RefreshIdle);
 		REG_CMD(SetNoteRead);
 		REG_CMD(SetDisablePlayerControlsHUDVisibilityFlags);
 		REG_CMD(GetCameraTranslation);
 		REG_CMD(IsCompassHostile);
 		REG_CMD(SetMessageIconPath);
-		REG_TYPED_CMD(GetMessageIconPath, String);
+		REG_CMD_TYPED(GetMessageIconPath, String);
 		REG_CMD(ExitGameAlt);
 		REG_CMD(ToggleCombatMusic);
 		REG_CMD(IsCombatMusicEnabled);
@@ -192,8 +193,8 @@ namespace JohnnyCommands {
 		REG_CMD(SetJohnnyOnRemovePerkEventHandler);
 		REG_CMD(IsHostilesNearby);
 		REG_CMD(ModNthTempEffectTimeLeft);
-		REG_TYPED_CMD(GetWeaponWorldModelPath, String);
-		REG_TYPED_CMD(GetBodyPartTraitString, String);
+		REG_CMD_TYPED(GetWeaponWorldModelPath, String);
+		REG_CMD_TYPED(GetBodyPartTraitString, String);
 		REG_CMD(GetActorEffectType);
 		REG_CMD(GetTextureWidth);
 		REG_CMD(GetTextureHeight);
@@ -202,9 +203,9 @@ namespace JohnnyCommands {
 		REG_CMD(GetCalculatedSpread);
 		REG_CMD(SendStealingAlarm);
 		REG_CMD(ApplyWeaponPoison);
-		REG_TYPED_CMD(GetTalkingActivatorActor, Form);
-		REG_TYPED_CMD(GetPlayerKarmaTitle, String);
-		REG_TYPED_CMD(GetCompassHostiles, Array);
+		REG_CMD_TYPED(GetTalkingActivatorActor, Form);
+		REG_CMD_TYPED(GetPlayerKarmaTitle, String);
+		REG_CMD_TYPED(GetCompassHostiles, Array);
 		REG_CMD(ToggleDisableSaves);
 		REG_CMD(SetJohnnyOnRenderUpdateEventHandler);
 		REG_CMD(WorldToScreen);
@@ -213,32 +214,32 @@ namespace JohnnyCommands {
 		REG_CMD(FaceGenRefreshAppearance);
 		REG_CMD(SendTrespassAlarmAlt);
 		REG_CMD(IsCrimeOrEnemy);
-		REG_TYPED_CMD(GetAvailablePerks, Array);
+		REG_CMD_TYPED(GetAvailablePerks, Array);
 		REG_CMD(GetThresholdedActorValue);
 		REG_CMD(GetEffectShaderTraitNumeric);
 		REG_CMD(SetEffectShaderTraitNumeric);
-		REG_TYPED_CMD(GetEffectShaderTexturePath, String);
+		REG_CMD_TYPED(GetEffectShaderTexturePath, String);
 		REG_CMD(SetEffectShaderTexturePath);
 		REG_CMD(GetSystemColor);
 		REG_CMD(RGBtoHSV);
 		REG_CMD(HSVtoRGB);
 		REG_CMD(GetLocationSpecificLoadScreensOnly);
-		REG_TYPED_CMD(GetArmorAltTextures, Array);
+		REG_CMD_TYPED(GetArmorAltTextures, Array);
 		REG_CMD(GetIdleMarkerTraitNumeric);
-		REG_TYPED_CMD(GetIdleMarkerAnimations, Array);
+		REG_CMD_TYPED(GetIdleMarkerAnimations, Array);
 		REG_CMD(SetIdleMarkerTraitNumeric);
 		REG_CMD(SetIdleMarkerAnimation);
 		REG_CMD(SetIdleMarkerAnimations);
-		REG_TYPED_CMD(GetWeaponAltTextures, Array);
-		REG_TYPED_CMD(GetRefActivationPromptOverride, String);
+		REG_CMD_TYPED(GetWeaponAltTextures, Array);
+		REG_CMD_TYPED(GetRefActivationPromptOverride, String);
 		REG_CMD(SetRefActivationPromptOverride);
 		REG_CMD(GetTerminalMenuItemFlags);
 		REG_CMD(SetTerminalMenuItemFlags);
-		REG_TYPED_CMD(GetLocationName, String);
-		REG_TYPED_CMD(GetRegionMapName, String);
+		REG_CMD_TYPED(GetLocationName, String);
+		REG_CMD_TYPED(GetRegionMapName, String);
 		REG_CMD(SetRegionMapName);
 		REG_CMD(GetRGBColor);
-		REG_TYPED_CMD(GetPlayingEffectShaders, Array);
+		REG_CMD_TYPED(GetPlayingEffectShaders, Array);
 		REG_CMD(GetBookFlags);
 		REG_CMD(SetBookFlags);
 		REG_CMD(GetBookSkill);
@@ -246,19 +247,19 @@ namespace JohnnyCommands {
 		REG_CMD(SetOnActorValueChangeEventHandler);
 		REG_CMD(RefreshTerminalMenu);
 		REG_CMD(SetRefEncounterZone);
-		REG_TYPED_CMD(GetRefEncounterZone, Form);
+		REG_CMD_TYPED(GetRefEncounterZone, Form);
 		REG_CMD(SetCellEncounterZone);
 		REG_CMD(SetWorldspaceEncounterZone);
-		REG_TYPED_CMD(GetWorldspaceEncounterZone, Form);
+		REG_CMD_TYPED(GetWorldspaceEncounterZone, Form);
 		REG_CMD(UpdateCrosshairPrompt);
 		REG_CMD(GetLightingTemplateTraitNumeric);
 		REG_CMD(SetLightingTemplateTraitNumeric);
-		REG_TYPED_CMD(GetLightingTemplateCell, Form);
+		REG_CMD_TYPED(GetLightingTemplateCell, Form);
 		REG_CMD(SetLightingTemplateCell);
 		REG_CMD(RemoveScopeModelPath);
-		REG_TYPED_CMD(GetNthRegionWeatherType, Form);
+		REG_CMD_TYPED(GetNthRegionWeatherType, Form);
 		REG_CMD(GetNthRegionWeatherChance);
-		REG_TYPED_CMD(GetNthRegionWeatherGlobal, Form);
+		REG_CMD_TYPED(GetNthRegionWeatherGlobal, Form);
 		REG_CMD(PlaySoundFile);
 		REG_CMD(StopSoundFile);
 		REG_CMD(StopSoundLooping);
@@ -273,16 +274,16 @@ namespace JohnnyCommands {
 		REG_CMD(RollCredits);
 		REG_CMD(GetFactionFlags);
 		REG_CMD(SetFactionFlags);
-		REG_TYPED_CMD(GetLandTextureUnderFeet, Form);
+		REG_CMD_TYPED(GetLandTextureUnderFeet, Form);
 		REG_CMD(SetOnProcessLevelChangeEventHandler);
 		REG_CMD(GetExtraMiscStat);
 		REG_CMD(ModExtraMiscStat);
 		REG_CMD(GetMoonPhase);
-		REG_TYPED_CMD(GetFormRecipesAlt, Array);
+		REG_CMD_TYPED(GetFormRecipesAlt, Array);
 		REG_CMD(RewardKarmaAlt);
 		REG_CMD(GetPackedPlayerFOV);
 		REG_CMD(DialogResponseAddRelatedTopic);
-		REG_TYPED_CMD(DialogResponseRelatedGetAll, Array);
+		REG_CMD_TYPED(DialogResponseRelatedGetAll, Array);
 		REG_CMD(GetPlayerCamFOV);
 		REG_CMD(ShowBarberMenuEx);
 		REG_CMD(InitExtraMiscStat);
@@ -297,8 +298,8 @@ namespace JohnnyCommands {
 		REG_CMD(AudioMarkerSetProperty);
 		REG_CMD(IsRadioRefPlaying);
 		REG_CMD(TuneRadioRef);
-		REG_TYPED_CMD(GetAllGameRadios, Array);
-		REG_TYPED_CMD(GetAvailableRadios, Array);
+		REG_CMD_TYPED(GetAllGameRadios, Array);
+		REG_CMD_TYPED(GetAvailableRadios, Array);
 		REG_CMD(SetJohnnyOnRadioPostSoundAttachEventHandler);
 		REG_CMD(AudioMarkerGetCurrent);
 		REG_CMD(HideItemBarterEx);
@@ -308,11 +309,11 @@ namespace JohnnyCommands {
 		REG_CMD(GameGetSecondsPassed);
 		REG_CMD(SetJohnnyOnKeyboardControllerSelectionChangeEventHandler);
 		REG_CMD(IsBSALoaded);
-		REG_TYPED_CMD(GetTempIngestibleEffects, Array);
+		REG_CMD_TYPED(GetTempIngestibleEffects, Array);
 		REG_CMD(PlaySoundFade);
-		REG_TYPED_CMD(GetPointInNavMesh, Array);
-		REG_TYPED_CMD(GetNearestNavMeshTriangle, Array);
-		REG_TYPED_CMD(GetAltTexturesEx, Array);
+		REG_CMD_TYPED(GetPointInNavMesh, Array);
+		REG_CMD_TYPED(GetNearestNavMeshTriangle, Array);
+		REG_CMD_TYPED(GetAltTexturesEx, Array);
 		REG_CMD(HasHealthDamageEffect);
 		REG_CMD(SetAlwaysRun);
 		REG_CMD(SetAutoMove);
@@ -325,17 +326,17 @@ namespace JohnnyCommands {
 		REG_CMD(SetCustomMapMarker);
 		REG_CMD(ClearCustomMapMarker);
 		REG_CMD(EjectCasing);
-		REG_TYPED_CMD(GetNoteSpeaker, Form);
+		REG_CMD_TYPED(GetNoteSpeaker, Form);
 		REG_CMD(SetNoteSpeaker);
 		REG_CMD(GetNoteType);
 		REG_CMD(SetNoteType);
-		REG_TYPED_CMD(GetNoteSound, Form);
+		REG_CMD_TYPED(GetNoteSound, Form);
 		REG_CMD(SetNoteSound);
-		REG_TYPED_CMD(GetNoteTopic, Form);
+		REG_CMD_TYPED(GetNoteTopic, Form);
 		REG_CMD(SetNoteTopic);
-		REG_TYPED_CMD(GetNoteImage, String);
+		REG_CMD_TYPED(GetNoteImage, String);
 		REG_CMD(SetNoteImage);
-		REG_TYPED_CMD(GetNoteQuestList, Array);
+		REG_CMD_TYPED(GetNoteQuestList, Array);
 		REG_CMD(AddNoteQuest);
 		REG_CMD(RemoveNoteQuest);
 		REG_CMD(SetHUDShudderPower);
@@ -352,11 +353,11 @@ namespace JohnnyCommands {
 		REG_CMD(PlayHolotape);
 		REG_CMD(StopHolotape);
 		REG_CMD(SetOnTakeBackItemEventHandler);
-		REG_TYPED_CMD(GetCasinoDeckTexture, String);
+		REG_CMD_TYPED(GetCasinoDeckTexture, String);
 		REG_CMD(SetCasinoDeckTexture);
-		REG_TYPED_CMD(GetCasinoChip, Form);
+		REG_CMD_TYPED(GetCasinoChip, Form);
 		REG_CMD(SetCasinoChip);
-		REG_TYPED_CMD(GetCustomMapMarkerIcon, String);
+		REG_CMD_TYPED(GetCustomMapMarkerIcon, String);
 		REG_CMD(GetSleepWaitMenuState);
 		REG_CMD(SetOnNPCResponseEventHandler);
 		REG_CMD(PlaySoundFromPath);
@@ -374,23 +375,23 @@ namespace JohnnyCommands {
 		REG_CMD(RemoveHighlightedRef);
 		REG_CMD(GetSaidOnce);
 		REG_CMD(SetSaidOnce);
-		REG_TYPED_CMD(GetTopicInfo, Array);
+		REG_CMD_TYPED(GetTopicInfo, Array);
 		REG_CMD(IsMenuPaused);
 		REG_CMD(IsInDialogueWithPlayer);
 		REG_CMD(SetHUDVisibilityOverride);
 		REG_CMD(GetHUDVisibilityOverride);
 		REG_CMD(UpdateRepairMenu);
-		REG_TYPED_CMD(GetWeaponsForMod, Array);
+		REG_CMD_TYPED(GetWeaponsForMod, Array);
 		REG_CMD(GetMineArmedEx);
 		REG_CMD(SetMusicTypePath);
-		REG_TYPED_CMD(GetParentTopic, Form);
+		REG_CMD_TYPED(GetParentTopic, Form);
 		REG_CMD(GetCameraShotTraitNumeric);
 		REG_CMD(SetCameraShotTraitNumeric);
 		REG_CMD(GetCameraShotFlags);
 		REG_CMD(SetCameraShotFlags);
 		REG_CMD(GetCameraShotPath);
 		REG_CMD(SetCameraShotPath);
-		REG_TYPED_CMD(GetCameraShotImageSpaceModifier, Form);
+		REG_CMD_TYPED(GetCameraShotImageSpaceModifier, Form);
 		REG_CMD(SetCameraShotImageSpaceModifier);
 		REG_CMD(SetAlphaPropertyValue);
 		REG_CMD(GetAlphaPropertyValue);
@@ -407,21 +408,21 @@ namespace JohnnyCommands {
 		REG_CMD(ToggleWeaponScopeUIModel);
 		REG_CMD(ClearWeaponScopeUIModel);
 		REG_CMD(UpdateScenegraph);
-		REG_TYPED_CMD(GetNiBound, Array);
+		REG_CMD_TYPED(GetNiBound, Array);
 		REG_CMD(CallPerRef);
 		REG_CMD(CallPerRefEx);
 		REG_CMD(CallPerMobileObject);
 		REG_CMD(CallPerMobileObjectEx);
 		REG_CMD(Update3DAlt);
 		REG_CMD(SetNiPSysModifierValue);
-		REG_TYPED_CMD(GetNiPSysModifierValue, Default);
-		REG_TYPED_CMD(ar_Shuffle, Array);
+		REG_CMD_TYPED(GetNiPSysModifierValue, Default);
+		REG_CMD_TYPED(ar_Shuffle, Array);
 		REG_CMD(GetRecipeCategoryFlags);
 		REG_CMD(GetCurrentSkyColor);
 		REG_CMD(RemapLand);
 		REG_CMD(SetParticleEmitterSpawnRate);
 		REG_CMD(GetParticleEmitterSpawnRate);
-		REG_TYPED_CMD(GetItemEffectString, String);
+		REG_CMD_TYPED(GetItemEffectString, String);
 		REG_CMD(ApplyModelTextureSwap);
 		REG_CMD(StopIdleLoop);
 		REG_CMD(SetIKState);
@@ -433,8 +434,8 @@ namespace JohnnyCommands {
 		REG_CMD(SelectMenuItemListIndex);
 		REG_CMD(StopNiSequence);
 		REG_CMD(GetPCInRootWorldspace);
-		REG_TYPED_CMD(GetPCRootWorldspace, Form);
-		REG_TYPED_CMD(GetAltTextures, Array);
+		REG_CMD_TYPED(GetPCRootWorldspace, Form);
+		REG_CMD_TYPED(GetAltTextures, Array);
 		REG_CMD(SetAltTexture);
 		REG_CMD(ClearAltTexture);
 		REG_CMD(SetNiLightValue);
@@ -443,25 +444,26 @@ namespace JohnnyCommands {
 		REG_CMD(GetNiLightColor);
 		REG_CMD(ReloadEquippedModelsAlt);
 		REG_CMD(ar_IsFormInList);
-		REG_TYPED_CMD(GetExternalEmittanceSource, Form);
+		REG_CMD_TYPED(GetExternalEmittanceSource, Form);
 		REG_CMD(SetExternalEmittanceSource);
-		REG_TYPED_CMD(GetProjectileMuzzleFlashLight, Form);
+		REG_CMD_TYPED(GetProjectileMuzzleFlashLight, Form);
 		REG_CMD(SetProjectileMuzzleFlashLight);
 		REG_CMD(SetShaderPropertyFlag);
 		REG_CMD(GetShaderPropertyFlag);
-		REG_TYPED_CMD(GetCustomReputationChangeIcon, String);
-		REG_TYPED_CMD(GetReputationTitle, String);
-		REG_TYPED_CMD(GetReputationIcon, String);
-		REG_TYPED_CMD(GetReputationFormIcon, String);
+		REG_CMD_TYPED(GetCustomReputationChangeIcon, String);
+		REG_CMD_TYPED(GetReputationTitle, String);
+		REG_CMD_TYPED(GetReputationIcon, String);
+		REG_CMD_TYPED(GetReputationFormIcon, String);
 		REG_CMD(SetReputationFormIcon);
 		REG_CMD(ToggleAddonNodes);
 		REG_CMD(GetAddonNodeIndex);
-		REG_TYPED_CMD(GetAddonNodeSound, Form);
+		REG_CMD_TYPED(GetAddonNodeSound, Form);
 		REG_CMD(SetAddonNodeSound);
 		REG_CMD(GetControllerStickRaw);
 	}
 
 }
 
-#undef REG_TYPED_CMD
+#undef REG_CMD_TYPED
 #undef REG_CMD
+#undef REG_CMD_START
