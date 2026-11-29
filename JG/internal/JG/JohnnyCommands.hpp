@@ -4,6 +4,6 @@ struct NVSEInterface;
 
 namespace JohnnyCommands {
 
-	SPEC_NOINLINE void Init(const NVSEInterface* apNVSE);
+	void __fastcall Init(const NVSEInterface* apNVSE);
 
 }

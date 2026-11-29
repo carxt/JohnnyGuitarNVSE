@@ -43,14 +43,14 @@ float __fastcall fastDTan(float value) {
 
 #ifdef GAME
 void __fastcall setVarByName(VARARGS, const char* var_name, float value) {
-	auto pIter = scriptObj->GetVariableList();
+	auto pIter = apScript->GetVariableList();
 	const std::string_view strName(var_name);
 	while (pIter) {
 		ScriptVariable* pVariable = pIter->GetItem();
 		if (pVariable) {
 			const std::string_view strVariableName(pVariable->name.pString, pVariable->name.GetLength());
 			if (strVariableName == strName) {
-				ScriptVar* scv = eventList->GetVariable(pVariable->idx);
+				ScriptVar* scv = apLocals->GetVariable(pVariable->idx);
 				if (scv) {
 					scv->data = value;
 					break;

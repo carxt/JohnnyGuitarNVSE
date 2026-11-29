@@ -16,31 +16,31 @@ enum FOVType {
 	CURRENT		= 2,
 };
 
-SPEC_NOINLINE bool Cmd_GetPlayerCamFOV_Eval(COMMAND_ARGS_EVAL) {
-	*result = 0;
-	const FOVType eFOV = *reinterpret_cast<FOVType*>(&arg1);
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetPlayerCamFOV) {
+	arResult.Reset();
+	const FOVType eFOV = aParam1.As<FOVType>();
 	switch (eFOV) {
 		case FOVType::VIEWMODEL:
-			*result = PlayerCharacter::GetSingleton()->Get1stPersonFOV();
+			arResult.dVal = PlayerCharacter::GetSingleton()->Get1stPersonFOV();
 			break;
 		case FOVType::WORLD:
-			*result = PlayerCharacter::GetSingleton()->GetWorldFOV();
+			arResult.dVal = PlayerCharacter::GetSingleton()->GetWorldFOV();
 			break;
 		default:
-			*result = TESMain::GetWorldSceneGraph()->GetCameraFOV();
+			arResult.dVal = TESMain::GetWorldSceneGraph()->GetCameraFOV();
 			break;
 	}
 	return true;
 }
 
-bool Cmd_GetPlayerCamFOV_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetPlayerCamFOV) {
 	FOVType eFOV = FOVType::VIEWMODEL;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &eFOV);
-	return Cmd_GetPlayerCamFOV_Eval(thisObj, reinterpret_cast<void*>(eFOV), nullptr, result);
+	return SCRIPT_FN_CONDITION_NAME(GetPlayerCamFOV)(apCallerRef, eFOV, nullptr, arResult);
 }
 
-bool Cmd_GetPackedPlayerFOV_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(GetPackedPlayerFOV) {
+	arResult.Reset();
 	ScriptVar* pViewmodelFOV = nullptr;
 	ScriptVar* pWorldFOV = nullptr;
 	ScriptVar* pCurrentFOV = nullptr;
@@ -54,23 +54,23 @@ bool Cmd_GetPackedPlayerFOV_Execute(COMMAND_ARGS) {
 	if (pCurrentFOV)
 		pCurrentFOV->data = TESMain::GetWorldSceneGraph()->GetCameraFOV();
 
-	*result = 1;
+	arResult.dVal = 1;
 	return true;
 }
 
-bool Cmd_GetRGBColor_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(GetRGBColor) {
+	arResult.Reset();
 	uint32_t uiR, uiG, uiB;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &uiR, &uiG, &uiB) && uiR <= UINT8_MAX && uiG <= UINT8_MAX && uiB <= UINT8_MAX) {
-		*result = uint32_t(((uiR & UINT8_MAX) << 16) + ((uiG & UINT8_MAX) << 8) + (uiB & UINT8_MAX));
+		arResult.dVal = uint32_t(((uiR & UINT8_MAX) << 16) + ((uiG & UINT8_MAX) << 8) + (uiB & UINT8_MAX));
 		if (Script::GetConsoleOuput()) 
-			Interface::PrintLine("0x%X", (uint32_t)*result);
+			Interface::PrintLine("0x%X", arResult);
 	}
 	return true;
 }
 
-bool Cmd_HSVtoRGB_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(HSVtoRGB) {
+	arResult.Reset();
 	double r = 0, g = 0, b = 0, h = 0, s = 0, v = 0;
 	ScriptVar* rOut, * gOut, * bOut, * hIn, * sIn, * vIn;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &hIn, &sIn, &vIn, &rOut, &gOut, &bOut)) {
@@ -134,8 +134,8 @@ bool Cmd_HSVtoRGB_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_RGBtoHSV_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(RGBtoHSV) {
+	arResult.Reset();
 	double r = 0, g = 0, b = 0, h = 0, s = 0, v = 0;
 	ScriptVar* rIn, * gIn, * bIn, * hOut, * sOut, * vOut;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &rIn, &gIn, &bIn, &hOut, &sOut, &vOut)) {
@@ -195,94 +195,94 @@ bool Cmd_RGBtoHSV_Execute(COMMAND_ARGS) {
 }
 
 // lmao
-bool Cmd_Sign_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(Sign) {
+	arResult.Reset();
 	float fValue = 0.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fValue) && fValue != 0.f) {
-		*result = fValue > 0.f ? 1.0 : -1.0;
+		arResult.dVal = fValue > 0.f ? 1.0 : -1.0;
 	}
 	return true;
 }
 
-bool Cmd_Lerp_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(Lerp) {
+	arResult.Reset();
 	float fStart = 0.f, fEnd = 0.f, fValue = 0.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fStart, &fEnd, &fValue)) {
-		*result = (1.f - fValue) * fStart + fValue * fEnd;
+		arResult.dVal = (1.f - fValue) * fStart + fValue * fEnd;
 	}
 	return true;
 }
 
-bool Cmd_Remap_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(Remap) {
+	arResult.Reset();
 	float fValue = 0.f, fMinA = 0.f, fMaxA = 0.f, fMinB = 0.f, fMaxB = 0.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fValue, &fMinA, &fMaxA, &fMinB, &fMaxB)) {
-		*result = (fValue - fMinA) / (fMaxA - fMinA) * (fMaxB - fMinB) + fMinB;
+		arResult.dVal = (fValue - fMinA) / (fMaxA - fMinA) * (fMaxB - fMinB) + fMinB;
 	}
 	return true;
 }
 
-bool Cmd_Clamp_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(Clamp) {
+	arResult.Reset();
 	float fValue = 0.f, fMin = 0.f, fMax = 0.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fValue, &fMin, &fMax)) {
-		*result = fValue;
+		arResult.dVal = fValue;
 		if (fValue < fMin)
-			*result = fMin;
+			arResult.dVal = fMin;
 		else if (fValue > fMax)
-			*result = fMax;
+			arResult.dVal = fMax;
 	}
 	return true;
 }
 
-bool Cmd_GetVector3DDistance_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(GetVector3DDistance) {
+	arResult.Reset();
 	NiPoint3 kPosA;
 	NiPoint3 kPosB;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &kPosA.x, &kPosA.y, &kPosA.z, &kPosB.x, &kPosB.y, &kPosB.z)) {
-		*result = kPosA.Distance(kPosB);
+		arResult.dVal = kPosA.Distance(kPosB);
 		if (Script::GetConsoleOuput()) 
-			Interface::PrintLine("Get3DDistance >> %f", *result);
+			Interface::PrintLine("Get3DDistance >> %f", arResult);
 	}
 	return true;
 }
 
-bool Cmd_Get3DDistanceFromHitToNiNode_Execute(COMMAND_ARGS) {
-	*result = 0;
-	const Actor* pActor = static_cast<Actor*>(thisObj);
+SCRIPT_FN_EXECUTE(Get3DDistanceFromHitToNiNode) {
+	arResult.Reset();
+	const Actor* pActor = static_cast<Actor*>(apCallerRef);
 	char cObjectName[MAX_PATH];
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cObjectName) && pActor->IsMobileObject() && pActor->GetCurrentAIProcess()) {
-		const NiAVObject* pObject = BSUtilities::GetObjectByName(thisObj->Get3DVerySimple(), cObjectName);
+		const NiAVObject* pObject = BSUtilities::GetObjectByName(apCallerRef->Get3DVerySimple(), cObjectName);
 		const HitData* pHitData = pActor->GetCurrentAIProcess()->GetLastHitData();
 		if (!pHitData || !pObject) 
 			return true;
 		
-		*result = pObject->GetWorldTranslate().Distance(pHitData->kImpactPos);
+		arResult.dVal = pObject->GetWorldTranslate().Distance(pHitData->kImpactPos);
 	}
 
 	return true;
 }
 
-bool Cmd_Get3DDistanceToNiNode_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(Get3DDistanceToNiNode) {
+	arResult.Reset();
 	NiPoint3 kPos;
 	char cObjectName[MAX_PATH] = {};
-	if (!thisObj || !(ExtractArgsEx(EXTRACT_ARGS_EX, &cObjectName, &kPos.x, &kPos.y, &kPos.z))) 
+	if (!apCallerRef || !(ExtractArgsEx(EXTRACT_ARGS_EX, &cObjectName, &kPos.x, &kPos.y, &kPos.z))) 
 		return true;
 
-	const NiAVObject* pObject = BSUtilities::GetObjectByName(thisObj->Get3DVerySimple(), cObjectName);
+	const NiAVObject* pObject = BSUtilities::GetObjectByName(apCallerRef->Get3DVerySimple(), cObjectName);
 	if (!pObject) 
 		return true;
 	
-	*result = pObject->GetWorldTranslate().Distance(kPos);
+	arResult.dVal = pObject->GetWorldTranslate().Distance(kPos);
 	
 	if (Script::GetConsoleOuput()) 
-		Interface::PrintLine("Get3DDistanceToNiNode >> %f", *result);
+		Interface::PrintLine("Get3DDistanceToNiNode >> %f", arResult);
 	return true;
 }
 
-bool Cmd_Get3DDistanceBetweenNiNodes_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(Get3DDistanceBetweenNiNodes) {
+	arResult.Reset();
 	TESObjectREFR* pRefA = nullptr;
 	TESObjectREFR* pRefB = nullptr;
 	char cObjectNameA[MAX_PATH];
@@ -295,15 +295,15 @@ bool Cmd_Get3DDistanceBetweenNiNodes_Execute(COMMAND_ARGS) {
 	if (!pObjectA || !pObjectB) 
 		return true;
 
-	*result = pObjectA->GetWorldTranslate().Distance(pObjectB->GetWorldTranslate());
+	arResult.dVal = pObjectA->GetWorldTranslate().Distance(pObjectB->GetWorldTranslate());
 
 	if (Script::GetConsoleOuput()) 
-		Interface::PrintLine("Get3DDistanceBetweenNiNodes >> %f", *result);
+		Interface::PrintLine("Get3DDistanceBetweenNiNodes >> %f", arResult);
 	return true;
 }
 
-bool Cmd_JGLegacyWorldToScreen_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(JGLegacyWorldToScreen) {
+	arResult.Reset();
 	uint32_t eHandleType = 0;
 	TESObjectREFR* pRef = nullptr;
 	NiPoint3 kPos;
@@ -315,7 +315,7 @@ bool Cmd_JGLegacyWorldToScreen_Execute(COMMAND_ARGS) {
 			kPos += pRef->GetPosition();
 
 		NiPoint3 kResult = { 0.f, 0.f, 0.f };
-		*result = (WorldToScreen::WorldToScreen(kPos, kResult, eHandleType) ? 1.0 : 0.0);
+		arResult.dVal = (WorldToScreen::WorldToScreen(kPos, kResult, eHandleType) ? 1.0 : 0.0);
 
 		setVarByName(PASS_VARARGS, cOutX, kResult.x);
 		setVarByName(PASS_VARARGS, cOutY, kResult.y);
@@ -324,8 +324,8 @@ bool Cmd_JGLegacyWorldToScreen_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_WorldToScreen_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(WorldToScreen) {
+	arResult.Reset();
 	uint32_t eHandleType = 0;
 	TESObjectREFR* pRef = nullptr;
 	ScriptVar* pOutX = nullptr;
@@ -338,7 +338,7 @@ bool Cmd_WorldToScreen_Execute(COMMAND_ARGS) {
 			kPos += pRef->GetPosition(); 
 
 		NiPoint3 kResult = { 0.f, 0.f, 0.f };
-		*result = (WorldToScreen::WorldToScreen(kPos, kResult, eHandleType) ? 1.0 : 0.0);
+		arResult.dVal = (WorldToScreen::WorldToScreen(kPos, kResult, eHandleType) ? 1.0 : 0.0);
 
 		pOutX->data = kResult.x;
 		pOutY->data = kResult.y;
@@ -347,8 +347,8 @@ bool Cmd_WorldToScreen_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCameraTranslation_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(GetCameraTranslation) {
+	arResult.Reset();
 	BOOL bLocal = FALSE;
 	char cOutX[VAR_NAME_SIZE]; 
 	char cOutY[VAR_NAME_SIZE];

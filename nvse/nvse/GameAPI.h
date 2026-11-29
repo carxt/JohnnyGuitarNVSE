@@ -4,7 +4,7 @@
 #include "GameScript.h"
 #include <string>
 
-struct ParamInfo;
+struct ScriptParameter;
 class TESForm;
 class TESObjectREFR;
 class BaseExtraList;

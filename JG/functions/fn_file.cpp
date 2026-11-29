@@ -7,14 +7,14 @@
 #include <misc/misc.h>
 #include <utility.h>
 
-bool Cmd_IsBSALoaded_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsBSALoaded) {
 	char cPath[MAX_PATH] = {};
-	*result = 0;
+	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath) && cPath[0]) {
 		char cFullPath[MAX_PATH];
 		our_snprintf(cFullPath, sizeof(cFullPath), "DATA\\%s", cPath);
 		if (ArchiveManager::GetArchiveByName(cFullPath))
-			*result = 1;
+			arResult.dVal = 1;
 	}
 	return true;
 }
@@ -31,8 +31,8 @@ void resolveTexturePath(char* path, uint32_t bufferSize) {
 	}
 }
 
-bool Cmd_GetTextureMipMapCount_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(GetTextureMipMapCount) {
+	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath) && cPath[0]) {
 		resolveTexturePath(cPath, sizeof(cPath));
@@ -41,9 +41,9 @@ bool Cmd_GetTextureMipMapCount_Execute(COMMAND_ARGS) {
 			uint32_t uiMipCount = 0;
 			pFile->Seek(0x1C, SEEK_CUR);
 			pFile->ReadF(&uiMipCount, sizeof(uiMipCount));
-			*result = uiMipCount;
+			arResult.dVal = uiMipCount;
 			if (Script::GetConsoleOuput())
-				Interface::PrintLine("GetTextureMipMapCount >> %.f", *result);
+				Interface::PrintLine("GetTextureMipMapCount >> %.f", arResult);
 			
 			delete pFile;
 		}
@@ -51,8 +51,8 @@ bool Cmd_GetTextureMipMapCount_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTextureFormat_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(GetTextureFormat) {
+	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath) && cPath[0]) {
 		resolveTexturePath(cPath, sizeof(cPath));
@@ -62,10 +62,10 @@ bool Cmd_GetTextureFormat_Execute(COMMAND_ARGS) {
 			pFile->Seek(0x57, SEEK_CUR);
 			pFile->ReadF(&cFormat, sizeof(cFormat));
 
-			*result = cFormat - '0';
+			arResult.dVal = cFormat - '0';
 
 			if (Script::GetConsoleOuput()) 
-				Interface::PrintLine("GetTextureFormat >> %.f", *result);
+				Interface::PrintLine("GetTextureFormat >> %.f", arResult);
 
 			delete pFile;
 		}
@@ -73,8 +73,8 @@ bool Cmd_GetTextureFormat_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTextureWidth_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(GetTextureWidth) {
+	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	BOOL bUseDataTextures = FALSE;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath, &bUseDataTextures) && cPath[0]) {
@@ -85,10 +85,10 @@ bool Cmd_GetTextureWidth_Execute(COMMAND_ARGS) {
 			pFile->Seek(0x10, SEEK_CUR);
 			pFile->ReadF(&uiWidth, sizeof(uiWidth));
 			
-			*result = uiWidth;
+			arResult.dVal = uiWidth;
 
 			if (Script::GetConsoleOuput()) 
-				Interface::PrintLine("GetTextureWidth >> %.f", *result);
+				Interface::PrintLine("GetTextureWidth >> %.f", arResult);
 
 			delete pFile;
 		}
@@ -96,8 +96,8 @@ bool Cmd_GetTextureWidth_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTextureHeight_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(GetTextureHeight) {
+	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath) && cPath[0]) {
 		resolveTexturePath(cPath, sizeof(cPath));
@@ -107,10 +107,10 @@ bool Cmd_GetTextureHeight_Execute(COMMAND_ARGS) {
 			pFile->Seek(0x0C, 1);
 			pFile->ReadF(&uiHeight, sizeof(uiHeight));
 
-			*result = uiHeight;
+			arResult.dVal = uiHeight;
 
 			if (Script::GetConsoleOuput())
-				Interface::PrintLine("GetTextureHeight >> %.f", *result);
+				Interface::PrintLine("GetTextureHeight >> %.f", arResult);
 
 			delete pFile;
 		}
@@ -118,7 +118,7 @@ bool Cmd_GetTextureHeight_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_MD5File_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(MD5File) {
 	char filename[MAX_PATH];
 	GetModuleFileNameA(NULL, filename, MAX_PATH);
 	char path[MAX_PATH] = {};
@@ -136,7 +136,7 @@ bool Cmd_MD5File_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SHA1File_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SHA1File) {
 	char filename[MAX_PATH];
 	GetModuleFileNameA(NULL, filename, MAX_PATH);
 	char path[MAX_PATH] = {};
@@ -154,7 +154,7 @@ bool Cmd_SHA1File_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetPixelFromBMP_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetPixelFromBMP) {
 	char filename[MAX_PATH];
 	GetModuleFileNameA(NULL, filename, MAX_PATH);
 	char path[MAX_PATH] = {};
