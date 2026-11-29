@@ -106,28 +106,28 @@ struct ScriptLine {
 ASSERT_SIZE(ScriptLine, 0x41C);
 
 struct ScriptParameter {
-	const char*	pName		= nullptr;
-	uint32_t	eType		= 0;
-	bool		bOptional	= false;
+	const char*	pName;
+	uint32_t	eType;
+	bool		bOptional;
 };
 using ParamInfo = ScriptParameter;
 
 ASSERT_SIZE(ScriptParameter, 0xC);
 
 struct ScriptFunction {
-	const char*				pFunctionName		 = nullptr;
-	const char*				pShortName			 = nullptr;
-	uint32_t				uiOpcode			 = 0;
-	const char*				pHelpText			 = nullptr;
-	bool					bReferenceRequired	 = false;
-	uint16_t				usParamCount		 = 0;
-	const ScriptParameter*	pParams				 = nullptr;
-	pfnScriptExecute_t		pfnExecute			 = nullptr;
-	pfnScriptCompile_t		pfnCompile			 = nullptr;
-	pfnScriptCondition_t	pfnCondition		 = nullptr;
-	bool					bEditorFilter		 = false; // Condition func exists in GECK. Usually. Even then, doesn't look like it's used
-	bool					bInvalidatesCellList = false; // If called by a ref script, stops script execution for *all* cells for the current frame. 
-														  // (Set in DeleteReference, ToggleMultiBoundCheck, Activate, MoveToMarker, ForceTakeCover, ForceFlee, ExitGame, MoveToMarkerWithFade)
+	const char*				pFunctionName;
+	const char*				pShortName;
+	uint32_t				uiOpcode;
+	const char*				pHelpText;
+	bool					bReferenceRequired;
+	uint16_t				usParamCount;
+	const ScriptParameter*	pParams;
+	pfnScriptExecute_t		pfnExecute;
+	pfnScriptCompile_t		pfnCompile;
+	pfnScriptCondition_t	pfnCondition;
+	bool					bEditorFilter;			// Condition func exists in GECK. Usually. Even then, doesn't look like it's used
+	bool					bInvalidatesCellList;	// If called by a ref script, stops script execution for *all* cells for the current frame. 
+													// (Set in DeleteReference, ToggleMultiBoundCheck, Activate, MoveToMarker, ForceTakeCover, ForceFlee, ExitGame, MoveToMarkerWithFade)
 };
 using CommandInfo = ScriptFunction;
 
