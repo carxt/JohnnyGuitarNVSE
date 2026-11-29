@@ -112,15 +112,15 @@ namespace BSScrapMemory {
 		return InitOnceExecuteOnce(&kInitOnce, BSScrapAllocatorInitializer, nullptr, nullptr);
 	}
 
-	__declspec(noalias) bool __fastcall has_space(size_t size) {
+	__declspec(noinline) __declspec(noalias) bool __fastcall has_space(size_t size) {
 		return heap_has_space(heap_get(), size);
 	}
 
-	__declspec(allocator) __declspec(restrict) void* __cdecl malloc(size_t size) {
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl malloc(size_t size) {
 		return heap_allocate(heap_get(), size, 4);
 	}
 
-	__declspec(allocator) __declspec(restrict) void* __cdecl calloc(size_t num, size_t size) {
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl calloc(size_t num, size_t size) {
 		const size_t stSize = num * size;
 
 		void* pMemory = malloc(stSize);
@@ -132,11 +132,11 @@ namespace BSScrapMemory {
 		return pMemory;
 	}
 
-	__declspec(allocator) __declspec(restrict) void* __cdecl aligned_alloc(size_t alignment, size_t size) {
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl aligned_alloc(size_t alignment, size_t size) {
 		return heap_allocate(heap_get(), size, alignment);
 	}
 
-	__declspec(noalias) void __cdecl free(void* ptr) {
+	__declspec(noinline) __declspec(noalias) void __cdecl free(void* ptr) {
 		heap_deallocate(heap_get(), ptr);
 	}
 
@@ -152,7 +152,7 @@ namespace BSScrapMemory {
 		return aligned_free(ptr);
 	}
 
-	__declspec(noalias) size_t __cdecl msize(void* ptr) {
+	__declspec(noinline) __declspec(noalias) size_t __cdecl msize(void* ptr) {
 		return heap_size(heap_get(), ptr);
 	}
 
@@ -160,17 +160,17 @@ namespace BSScrapMemory {
 
 namespace BSScrapMemory {
 
-	void* __fastcall heap_get() {
+	__declspec(noinline) void* __fastcall heap_get() {
 		return CurrentMemoryManager::GetThreadScrapHeap(pMemoryManager);
 	}
 
-	__declspec(allocator) __declspec(restrict) void* __fastcall heap_allocate(void* heap, size_t size, size_t alignment) {
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __fastcall heap_allocate(void* heap, size_t size, size_t alignment) {
 		assert(heap);
 		assert(heap_has_space(heap, size));
 		return CurrentScrapHeap::Allocate(static_cast<ScrapHeap*>(heap), size, alignment);
 	}
 
-	__declspec(noalias) void __fastcall heap_deallocate(void* heap, void* ptr) {
+	__declspec(noinline) __declspec(noalias) void __fastcall heap_deallocate(void* heap, void* ptr) {
 		assert(heap);
 		if (ptr) [[likely]] {
 			CurrentScrapHeap::Deallocate(static_cast<ScrapHeap*>(heap), ptr);
@@ -180,12 +180,12 @@ namespace BSScrapMemory {
 		}
 	}
 
-	__declspec(noalias) size_t __fastcall heap_size(const void* heap, void* ptr) {
+	__declspec(noinline) __declspec(noalias) size_t __fastcall heap_size(const void* heap, void* ptr) {
 		assert(heap);
 		return CurrentScrapHeap::Size(static_cast<const ScrapHeap*>(heap), ptr);
 	}
 
-	__declspec(noalias) bool __fastcall heap_has_space(const void* heap, size_t size) {
+	__declspec(noinline) __declspec(noalias) bool __fastcall heap_has_space(const void* heap, size_t size) {
 		assert(heap);
 		return CurrentScrapHeap::HasSpace(static_cast<const ScrapHeap*>(heap), size);
 	}

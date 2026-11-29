@@ -107,13 +107,13 @@ namespace BSMemory {
 		return InitOnceExecuteOnce(&kInitOnce, BSAllocatorInitializer, nullptr, nullptr);
 	}
 
-	__declspec(allocator) __declspec(restrict) void* __cdecl malloc(size_t size) {
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl malloc(size_t size) {
 		assert(size <= CurrentMemManager::GetMaxAllocSize());
 
 		return CurrentMemManager::Allocate(pMemoryManager, size);
 	}
 
-	__declspec(allocator) __declspec(restrict) void* __cdecl calloc(size_t num, size_t size) {
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl calloc(size_t num, size_t size) {
 		const size_t stSize = num * size;
 
 		void* pMemory = malloc(stSize);
@@ -125,7 +125,7 @@ namespace BSMemory {
 		return pMemory;
 	}
 
-	__declspec(allocator) __declspec(restrict) void* __cdecl aligned_alloc(size_t alignment, size_t size) {
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl aligned_alloc(size_t alignment, size_t size) {
 		assert(alignment > 0 && alignment <= UINT8_MAX);
 
 		uint8_t* pMemory = static_cast<uint8_t*>(malloc(size + alignment));
@@ -135,14 +135,14 @@ namespace BSMemory {
 		return &pMemory[ucFinalAlignment];
 	}
 
-	__declspec(allocator) __declspec(restrict) void* __cdecl realloc(void* ptr, size_t new_size) {
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl realloc(void* ptr, size_t new_size) {
 		assert(pMemoryManager);
 		assert(new_size <= CurrentMemManager::GetMaxAllocSize());
 
 		return CurrentMemManager::ReAllocate(pMemoryManager, ptr, new_size);
 	}
 
-	__declspec(noalias) void __cdecl free(void* ptr) {
+	__declspec(noinline) __declspec(noalias) void __cdecl free(void* ptr) {
 		assert(pMemoryManager);
 
 		if (!ptr) {
@@ -157,7 +157,7 @@ namespace BSMemory {
 		free(ptr);
 	}
 
-	__declspec(noalias) void __cdecl aligned_free(void* ptr) {
+	__declspec(noinline) __declspec(noalias) void __cdecl aligned_free(void* ptr) {
 		assert(pMemoryManager);
 
 		if (!ptr) {
@@ -174,7 +174,7 @@ namespace BSMemory {
 		return aligned_free(ptr);
 	}
 
-	__declspec(noalias)size_t __cdecl msize(void* ptr) {
+	__declspec(noinline) __declspec(noalias)size_t __cdecl msize(void* ptr) {
 		assert(pMemoryManager);
 
 		return CurrentMemManager::Size(pMemoryManager, ptr);
