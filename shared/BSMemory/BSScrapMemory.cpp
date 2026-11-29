@@ -31,7 +31,7 @@ namespace BSScrapMemory {
 
 	namespace CurrentMemoryManager {
 
-		static ScrapHeap*		(__thiscall* GetThreadScrapHeap)(MemoryManager* apThis) = reinterpret_cast<decltype(GetThreadScrapHeap)>(InitAllocator);
+		static ScrapHeap*	(__thiscall* GetThreadScrapHeap)(MemoryManager* apThis) = reinterpret_cast<decltype(GetThreadScrapHeap)>(InitAllocator);
 
 	}
 

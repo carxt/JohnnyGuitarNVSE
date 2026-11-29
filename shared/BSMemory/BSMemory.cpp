@@ -93,7 +93,6 @@ namespace BSMemory {
 		return TRUE;
 	}
 
-
 	static void* __fastcall InitAllocator(MemoryManager* apThis, void*, size_t size) {
 		initialize();
 		return CurrentMemManager::Allocate(pMemoryManager, size);
