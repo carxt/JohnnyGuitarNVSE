@@ -103,12 +103,12 @@ enum CommandReturnType : uint8_t
 	kRetnType_Max
 };
 
-#define COMMAND_ARGS_EX		const ScriptParameter *paramInfo, const uint8_t *scriptData, uint32_t *opcodeOffsetPtr, Script *scriptObj, ScriptLocals *eventList
-#define PASS_COMMAND_ARGS	paramInfo, scriptData, thisObj, containingObj, scriptObj, eventList, result, opcodeOffsetPtr
-#define PASS_CMD_ARGS_EVAL	thisObj, arg1, arg2, result
-#define EXTRACT_ARGS_EX		paramInfo, scriptData, opcodeOffsetPtr, scriptObj, eventList
-#define PASS_FMTSTR_ARGS	paramInfo, scriptData, opcodeOffsetPtr, scriptObj, eventList
-#define EXTRACT_ARGS		paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList
+#define COMMAND_ARGS_EX		const ScriptParameter *apParameters, const uint8_t* apScriptData, uint32_t& arOffset, Script* apScript, ScriptLocals* apLocals
+#define PASS_COMMAND_ARGS	apParameters, apScriptData, apCallerRef, apContainerRef, apScript, apLocals, arResult, arOffset
+#define PASS_CMD_ARGS_EVAL	apCallerRef, aParam1, aParam2, arResult
+#define EXTRACT_ARGS_EX		apParameters, apScriptData, arOffset, apScript, apLocals
+#define PASS_FMTSTR_ARGS	apParameters, apScriptData, arOffset, apScript, apLocals
+#define EXTRACT_ARGS		apParameters, apScriptData, arOffset, apCallerRef, apContainerRef, apScript, apLocals
 
 consteval uint16_t GetParamCount(nullptr_t) { return 0; }
 template <uint16_t N>

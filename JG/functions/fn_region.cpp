@@ -25,14 +25,14 @@ bool Cmd_GetNthRegionWeatherGlobal_Execute(COMMAND_ARGS) {
 		if (pWeatherData && !pWeatherData->kWeatherList.IsEmpty()) {
 			auto pItem = pWeatherData->kWeatherList.GetAt(iIndex);
 			if (pItem && pItem->GetItem() && pItem->GetItem()->uiChance)
-				*reinterpret_cast<FormID*>(result) = pItem->GetItem()->pChanceVar->GetFormID();
+				arResult.SetForm(pItem->GetItem()->pChanceVar);
 		}
 	}
 	return true;
 }
 
 bool Cmd_GetNthRegionWeatherChance_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	int32_t iIndex = -1;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iIndex) && iIndex > 0 && pRegion && IS_TYPE(pRegion, TESRegion)) {
@@ -40,14 +40,14 @@ bool Cmd_GetNthRegionWeatherChance_Execute(COMMAND_ARGS) {
 		if (pWeatherData && !pWeatherData->kWeatherList.IsEmpty()) {
 			auto pItem = pWeatherData->kWeatherList.GetAt(iIndex);
 			if (pItem && pItem->GetItem())
-				*result = pItem->GetItem()->uiChance;
+				arResult.dVal = pItem->GetItem()->uiChance;
 		}
 	}
 	return true;
 }
 
 bool Cmd_GetNthRegionWeatherType_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	int32_t iIndex = -1;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iIndex) && iIndex > 0 && pRegion && IS_TYPE(pRegion, TESRegion)) {
@@ -55,14 +55,14 @@ bool Cmd_GetNthRegionWeatherType_Execute(COMMAND_ARGS) {
 		if (pWeatherData && !pWeatherData->kWeatherList.IsEmpty()) {
 			auto pItem = pWeatherData->kWeatherList.GetAt(iIndex);
 			if (pItem && pItem->GetItem() && pItem->GetItem()->pWeather)
-				*result = pItem->GetItem()->pWeather->GetFormID();
+				arResult.dVal = pItem->GetItem()->pWeather->GetFormID();
 		}
 	}
 	return true;
 }
 
 bool Cmd_SetRegionMapName_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	char cName[MAX_PATH];
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &cName) && pRegion && IS_TYPE(pRegion, TESRegion)) {
@@ -75,7 +75,7 @@ bool Cmd_SetRegionMapName_Execute(COMMAND_ARGS) {
 			pMapData->SetMapName(cName);
 			pRegion->GetRegionDataList()->AddHead(pMapData);
 		}
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 }
@@ -91,9 +91,9 @@ bool Cmd_GetRegionMapName_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_GetRegionWeathers_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESRegion* pRegion = nullptr;
-	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, scriptObj);
+	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
@@ -109,18 +109,18 @@ bool Cmd_GetRegionWeathers_Execute(COMMAND_ARGS) {
 			}
 		}
 	}
-	g_arrInterface->AssignCommandResult(pArray, result);
+	g_arrInterface->AssignCommandResult(pArray, arResult);
 	return true;
 }
 
 bool Cmd_ClearRegionWeathers_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
 			pWeatherData->kWeatherList.FlushList();
-			*result = 1;
+			arResult.dVal = 1;
 		}
 	}
 	return true;
@@ -131,9 +131,9 @@ bool Cmd_GetRegionWeatherOverride_Execute(COMMAND_ARGS) {
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
-			*result = pWeatherData->bOverride;
+			arResult.dVal = pWeatherData->bOverride;
 			if (Script::GetConsoleOuput()) {
-				Interface::PrintLine("GetRegionWeatherOverride >> %.f", *result);
+				Interface::PrintLine("GetRegionWeatherOverride >> %.f", arResult);
 			}
 		}
 	}
@@ -143,12 +143,12 @@ bool Cmd_GetRegionWeatherOverride_Execute(COMMAND_ARGS) {
 bool Cmd_SetRegionWeatherOverride_Execute(COMMAND_ARGS) {
 	TESRegion* pRegion = nullptr;
 	int bOverride = -1;
-	*result = 0;
+	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &bOverride) && pRegion && IS_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* weatherData = GetWeatherData(pRegion);
 		if (weatherData) {
 			weatherData->bOverride = bOverride;
-			*result = 1;
+			arResult.dVal = 1;
 		}
 	}
 	return true;
@@ -159,9 +159,9 @@ bool Cmd_GetRegionWeatherPriority_Execute(COMMAND_ARGS) {
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
-			*result = pWeatherData->GetPriority();
+			arResult.dVal = pWeatherData->GetPriority();
 			if (Script::GetConsoleOuput()) {
-				Interface::PrintLine("GetRegionWeatherPriority >> %.f", *result);
+				Interface::PrintLine("GetRegionWeatherPriority >> %.f", arResult);
 			}
 		}
 	}
@@ -171,19 +171,19 @@ bool Cmd_GetRegionWeatherPriority_Execute(COMMAND_ARGS) {
 bool Cmd_SetRegionWeatherPriority_Execute(COMMAND_ARGS) {
 	TESRegion* pRegion = nullptr;
 	int32_t iPriority = -1;
-	*result = 0;
+	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iPriority) && pRegion && IS_TYPE(pRegion, TESRegion) && iPriority >= 0 && iPriority <= 100) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
 			pWeatherData->SetPriority(iPriority);
-			*result = 1;
+			arResult.dVal = 1;
 		}
 	}
 	return true;
 }
 
 bool Cmd_IsWeatherInRegion_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	TESWeather* pWeather = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &pWeather) && pRegion && IS_TYPE(pRegion, TESRegion) && pWeather && IS_TYPE(pWeather, TESWeather)) {
@@ -196,7 +196,7 @@ bool Cmd_IsWeatherInRegion_Execute(COMMAND_ARGS) {
 					if (Script::GetConsoleOuput())
 						Interface::PrintLine("The weather is found in Region Data");
 
-					*result = 1;
+					arResult.dVal = 1;
 					return true;
 				}
 
@@ -210,7 +210,7 @@ bool Cmd_IsWeatherInRegion_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_RemoveRegionWeather_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	TESWeather* pWeather = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &pWeather) && pRegion && IS_TYPE(pRegion, TESRegion) && pWeather && IS_TYPE(pWeather, TESWeather)) {
@@ -223,7 +223,7 @@ bool Cmd_RemoveRegionWeather_Execute(COMMAND_ARGS) {
 					pIter->RemoveHead();
 					if (Script::GetConsoleOuput())
 						Interface::PrintLine("The weather is removed from Region Data");
-					*result = 1;
+					arResult.dVal = 1;
 					return true;
 				}
 
@@ -237,7 +237,7 @@ bool Cmd_RemoveRegionWeather_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_AddRegionWeather_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	TESWeather* pWeather = nullptr;
 	uint32_t uiChance = 0;
@@ -259,7 +259,7 @@ bool Cmd_AddRegionWeather_Execute(COMMAND_ARGS) {
 			pEntry->pChanceVar = pChanceVar;
 			pEntry->pWeather = pWeather;
 			pWeatherData->kWeatherList.AddHead(pEntry);
-			*result = 1;
+			arResult.dVal = 1;
 		}
 	}
 	return true;

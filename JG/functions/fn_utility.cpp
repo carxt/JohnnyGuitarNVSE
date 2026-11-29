@@ -30,55 +30,55 @@
 extern DWORD dwGameStartTimestamp;
 
 SPEC_INLINE bool Cmd_GameGetSecondsPassed_Eval(COMMAND_ARGS_EVAL) {
-	*result = ThisCall<float>(0x07013E0, (void*)0x11F6394);
+	arResult.dVal = ThisCall<float>(0x07013E0, (void*)0x11F6394);
 	return true;
 }
 
 bool Cmd_GameGetSecondsPassed_Execute(COMMAND_ARGS) {
-	Cmd_GameGetSecondsPassed_Eval(thisObj, 0, 0, result);
+	Cmd_GameGetSecondsPassed_Eval(apCallerRef, 0, 0, arResult);
 	if (Script::GetConsoleOuput())
-		Interface::PrintLine("GameGetSecondsPassed >> %0.2f", *result);
+		Interface::PrintLine("GameGetSecondsPassed >> %0.2f", arResult);
 	return true;
 }
 
 bool Cmd_NullNoArgs_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	return true;
 }
 
 bool Cmd_NullArgs_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	return true;
 }
 
 bool Cmd_GetAllGameRadios_Execute(COMMAND_ARGS) {
-	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, scriptObj);
+	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
 	auto pIter = BGSTalkingActivator::kAllRadioStations->GetHead();
 	for (; pIter && !pIter->IsEmpty(); pIter = pIter->GetNext()) {
 		TESObjectREFR* pRef = pIter->GetItem();
 		if (pRef)
 			g_arrInterface->AppendElement(pArray, NVSEArrayElement(pRef));
 	}
-	g_arrInterface->AssignCommandResult(pArray, result);
+	g_arrInterface->AssignCommandResult(pArray, arResult);
 	return true;
 }
 
 
 bool Cmd_GetAvailableRadios_Execute(COMMAND_ARGS) {
-	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, scriptObj);
+	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
 	BSSimpleList<TESObjectREFR*> kRadios;
-	BGSTalkingActivator::GetRadioStationsInRangeOfRef(thisObj, &kRadios, nullptr);
+	BGSTalkingActivator::GetRadioStationsInRangeOfRef(apCallerRef, &kRadios, nullptr);
 	for (auto pIter = kRadios.GetHead(); pIter && !pIter->IsEmpty(); pIter = pIter->GetNext()) {
 		TESObjectREFR* pRef = pIter->GetItem();
 		if (pRef && CdeclCall<bool>(0x79BE30, pRef) && JohnnyRadios::IsAvailable(pRef->GetFormID()))
 			g_arrInterface->AppendElement(pArray, NVSEArrayElement(pRef));
 	}
-	g_arrInterface->AssignCommandResult(pArray, result);
+	g_arrInterface->AssignCommandResult(pArray, arResult);
 	return true;
 }
 
 bool Cmd_RollCredits_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	CdeclCall<bool>(0x75F2A0);
 	return true;
 }
@@ -89,7 +89,7 @@ bool Cmd_DumpIconMap_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_UpdateCrosshairPrompt_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	HUDMainMenu::RefreshInfoForRef();
 	return true;
 }
@@ -108,11 +108,11 @@ enum EType {
 };
 
 bool Cmd_RefreshIdle_Execute(COMMAND_ARGS) {
-	*result = 0;
-	if (!thisObj->IsActor())
+	arResult.Reset();
+	if (!apCallerRef->IsActor())
 		return true;
 
-	Actor* pActor = static_cast<Actor*>(thisObj);
+	Actor* pActor = static_cast<Actor*>(apCallerRef);
 	BaseProcess* pAIProcess = pActor->GetCurrentAIProcess();
 	if (!pAIProcess)
 		return true;
@@ -127,13 +127,13 @@ bool Cmd_RefreshIdle_Execute(COMMAND_ARGS) {
 			if (pAnim)
 				pAnim->SpecialIdleFree(true, true);
 		}
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 }
 
 bool Cmd_IsDLLLoaded_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	int checkOutsideOfGameFolder = 0;
 	char dllName[MAX_PATH] = {};
 	char dllPath[MAX_PATH] = {};
@@ -146,19 +146,19 @@ bool Cmd_IsDLLLoaded_Execute(COMMAND_ARGS) {
 				GetModuleFileNameA(module, dllPath, MAX_PATH);
 				GetModuleFileNameA(nullptr, fnvPath, MAX_PATH);
 				fnvPath[strlen(fnvPath) - 13] = '\0';
-				if (strstr(dllPath, fnvPath) != nullptr) *result = 1;
+				if (strstr(dllPath, fnvPath) != nullptr) arResult.dVal = 1;
 			}
 			else {
-				*result = 1;
+				arResult.dVal = 1;
 			}
 		}
-		if (Script::GetConsoleOuput()) Interface::PrintLine("IsDLLLoaded \"%s\" >> %.f", dllName, *result);
+		if (Script::GetConsoleOuput()) Interface::PrintLine("IsDLLLoaded \"%s\" >> %.f", dllName, arResult);
 	}
 	return true;
 }
 
 bool Cmd_ar_IsFormInList_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	uint32_t uiArrayID = 0;
 	BOOL bFullMatch = FALSE;
 	const BGSListForm* pFormList = nullptr;
@@ -190,7 +190,7 @@ bool Cmd_ar_IsFormInList_Execute(COMMAND_ARGS) {
 			if (pIter->Find(pForm))
 				++uiFoundItems;
 		}
-		*result = uiFoundItems == uiArraySize;
+		arResult.dVal = uiFoundItems == uiArraySize;
 	}
 	else {
 		for (uint32_t i = 0; i < uiArraySize; i++) {
@@ -199,7 +199,7 @@ bool Cmd_ar_IsFormInList_Execute(COMMAND_ARGS) {
 				continue;
 
 			if (pIter->Find(pForm)) {
-				*result = 1;
+				arResult.dVal = 1;
 				return true;
 			}
 		}
@@ -209,12 +209,12 @@ bool Cmd_ar_IsFormInList_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_SetUIUpdateSound_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESSound* pSound = nullptr;
 	uint32_t uiType = 0;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSound, &uiType) && pSound && IS_TYPE(pSound, TESSound) && uiType >= 1 && uiType <= 4) {
 		ExtraUISounds::SetQuestSound(pSound, QuestUpdateManager::UpdateType(uiType - 1));
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 }
@@ -230,13 +230,13 @@ private:
 };
 
 bool Cmd_ar_SortEditor_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	uint32_t arrID;
 	uint32_t isReverse = 0;
 	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &arrID, &isReverse)) return true;
 	NVSEArrayVar* inArr = g_arrInterface->LookupArrayByID(arrID);
 	if (!inArr) return true;
-	NVSEArrayVar* outArr = g_arrInterface->CreateArray(nullptr, 0, scriptObj);
+	NVSEArrayVar* outArr = g_arrInterface->CreateArray(nullptr, 0, apScript);
 	uint32_t size = g_arrInterface->GetArraySize(inArr);
 	BSScrapBuffer<NVSEArrayElement> elements(size);
 	g_arrInterface->GetElements(inArr, elements.get(), nullptr);
@@ -249,17 +249,17 @@ bool Cmd_ar_SortEditor_Execute(COMMAND_ARGS) {
 		g_arrInterface->AppendElement(outArr, NVSEArrayElement(it->second));
 	}
 
-	g_arrInterface->AssignCommandResult(outArr, result);
+	g_arrInterface->AssignCommandResult(outArr, arResult);
 	return true;
 }
 
 SPEC_NOINLINE bool Cmd_GetSequenceAnimGroup_Eval(COMMAND_ARGS_EVAL) {
-	*result = -1;
-	const ANIM_GROUP_SECTION eSequence = static_cast<ANIM_GROUP_SECTION>(reinterpret_cast<uint32_t>(arg1));
-	if (thisObj && eSequence < ANIM_GROUP_SECTION::COUNT) {
-		const Animation* pAnim = thisObj->GetAnimation();
+	arResult.dVal = -1;
+	const ANIM_GROUP_SECTION eSequence = static_cast<ANIM_GROUP_SECTION>(aParam1.As<uint32_t>());
+	if (apCallerRef && eSequence < ANIM_GROUP_SECTION::COUNT) {
+		const Animation* pAnim = apCallerRef->GetAnimation();
 		if (pAnim && pAnim->GetCurrentSequence(eSequence)) {
-			*result = AnimGroup_View(pAnim->usGroups[eSequence]).GetType();
+			arResult.dVal = AnimGroup_View(pAnim->usGroups[eSequence]).GetType();
 		}
 	}
 	return true;
@@ -268,36 +268,36 @@ SPEC_NOINLINE bool Cmd_GetSequenceAnimGroup_Eval(COMMAND_ARGS_EVAL) {
 bool Cmd_GetSequenceAnimGroup_Execute(COMMAND_ARGS) {
 	uint32_t uiSequence = UINT32_MAX;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &uiSequence);
-	return Cmd_GetSequenceAnimGroup_Eval(thisObj, reinterpret_cast<void*>(uiSequence), nullptr, result);
+	return Cmd_GetSequenceAnimGroup_Eval(apCallerRef, reinterpret_cast<void*>(uiSequence), nullptr, arResult);
 }
 
 bool Cmd_GetFormOverrideIndex_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESForm* pForm = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pForm) && pForm) {
 		TESFile* pFile = pForm->GetFile(-1);
 		if (pFile)
-			*result = pFile->ucCompileIndex;
+			arResult.dVal = pFile->ucCompileIndex;
 		else
-			*result = 0xFF;
+			arResult.dVal = 0xFF;
 
 		if (Script::GetConsoleOuput()) 
-			Interface::PrintLine("GetFormOverrideIndex >> %.f", *result);
+			Interface::PrintLine("GetFormOverrideIndex >> %.f", arResult);
 	}
 	return true;
 }
 
 SPEC_NOINLINE bool Cmd_GetPipBoyMode_Eval(COMMAND_ARGS_EVAL) {
-	*result = 0;
+	arResult.Reset();
 	if (InterfaceManager::GetSingleton())
-		*result = InterfaceManager::GetSingleton()->pipBoyMode;
+		arResult.dVal = InterfaceManager::GetSingleton()->pipBoyMode;
 	return true;
 }
 
 bool Cmd_GetPipBoyMode_Execute(COMMAND_ARGS) {
-	Cmd_GetPipBoyMode_Eval(nullptr, nullptr, nullptr, result);
+	Cmd_GetPipBoyMode_Eval(nullptr, nullptr, nullptr, arResult);
 	if (Script::GetConsoleOuput())
-		Interface::PrintLine("GetPipBoyMode >> %.2f", *result);
+		Interface::PrintLine("GetPipBoyMode >> %.2f", arResult);
 	return true;
 }
 
@@ -305,7 +305,7 @@ bool Cmd_GetLinearVelocity_Execute(COMMAND_ARGS) {
 	char X_outS[VAR_NAME_SIZE] = {}, Y_outS[VAR_NAME_SIZE] = {}, Z_outS[VAR_NAME_SIZE] = {};
 	char nodeName[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &nodeName, &X_outS, &Y_outS, &Z_outS)) {
-		NiAVObject* pObject = BSUtilities::GetObjectByName(thisObj->Get3DVerySimple(), nodeName);
+		NiAVObject* pObject = BSUtilities::GetObjectByName(apCallerRef->Get3DVerySimple(), nodeName);
 		if (!pObject)
 			return true;
 
@@ -333,30 +333,30 @@ bool Cmd_GetLinearVelocity_Execute(COMMAND_ARGS) {
 
 bool Cmd_GetDefaultHeapSize_Execute(COMMAND_ARGS) {
 	const uint32_t uiHeapSize = *(reinterpret_cast<uint32_t*>(0x866E9F + 1));
-	*result = uiHeapSize / 1024.f / 1024.f;
+	arResult.dVal = uiHeapSize / 1024.f / 1024.f;
 	if (Script::GetConsoleOuput())
-		Interface::PrintLine("DefaultHeapInitialAllocMB >> `%f", *result);
+		Interface::PrintLine("DefaultHeapInitialAllocMB >> `%f", arResult);
 	return true;
 }
 
 bool Cmd_EditorIDToFormID_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	char cEDID[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cEDID) && cEDID[0]) {
 		const TESForm* pForm = TESForm::GetFormByEditorID(cEDID);
 		if (pForm)
-			*reinterpret_cast<FormID*>(result) = pForm->GetFormID();
+			arResult.SetForm(pForm);
 
 		if (Script::GetConsoleOuput())
-			Interface::PrintLine("EditorIDToFormID >> 0x%08X", *result);
+			Interface::PrintLine("EditorIDToFormID >> 0x%08X", arResult);
 	}
 	return true;
 }
 
 bool Cmd_RefAddr_Execute(COMMAND_ARGS) {
 	TESForm* pForm = nullptr;
-	if (thisObj) 
-		Interface::PrintLine("0x%08X", thisObj);
+	if (apCallerRef) 
+		Interface::PrintLine("0x%08X", apCallerRef);
 	else if (ExtractArgsEx(EXTRACT_ARGS_EX, &pForm) && pForm) 
 		Interface::PrintLine("0x%08X", pForm);
 	return true;
@@ -364,9 +364,9 @@ bool Cmd_RefAddr_Execute(COMMAND_ARGS) {
 
 bool Cmd_RefAddrxData_Execute(COMMAND_ARGS) {
 	uint32_t eType;
-	if (thisObj && ExtractArgsEx(EXTRACT_ARGS_EX, &eType)) {
+	if (apCallerRef && ExtractArgsEx(EXTRACT_ARGS_EX, &eType)) {
 		if (eType < EXTRA_DATA_TYPE::COUNT) {
-			BSExtraData* pData = thisObj->GetExtra()->GetExtraData(eType);
+			BSExtraData* pData = apCallerRef->GetExtra()->GetExtraData(eType);
 			if (pData) {
 				Interface::PrintLine("0x%08X", pData);
 				return true;
@@ -383,21 +383,21 @@ bool Cmd_AsmBreak_Execute(COMMAND_ARGS) {
 }
 
 SPEC_NOINLINE bool Cmd_GetTimePlayed_Eval(COMMAND_ARGS_EVAL) {
-	const uint32_t uiType = reinterpret_cast<uint32_t>(arg1);
+	const uint32_t uiType = aParam1.As<uint32_t>();
 	const DWORD dwTickCount = GetTickCount();
 	const double dTimePlayed = dwTickCount - dwGameStartTimestamp;
 	switch (uiType) {
 	case 0:
-		*result = dTimePlayed;
+		arResult.dVal = dTimePlayed;
 		break;
 	case 1:
-		*result = dTimePlayed / 1000;
+		arResult.dVal = dTimePlayed / 1000;
 		break;
 	case 2:
-		*result = dTimePlayed / 60000;
+		arResult.dVal = dTimePlayed / 60000;
 		break;
 	default:
-		*result = 0;
+		arResult.Reset();
 		break;
 	}
 	return true;
@@ -406,15 +406,15 @@ SPEC_NOINLINE bool Cmd_GetTimePlayed_Eval(COMMAND_ARGS_EVAL) {
 bool Cmd_GetTimePlayed_Execute(COMMAND_ARGS) {
 	uint32_t uiType = 0;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &uiType);
-	Cmd_GetTimePlayed_Eval(nullptr, reinterpret_cast<void*>(uiType), nullptr, result);
+	Cmd_GetTimePlayed_Eval(nullptr, reinterpret_cast<void*>(uiType), nullptr, arResult);
 	if (Script::GetConsoleOuput())
-		Interface::PrintLine("GetTimePlayed >> %f", *result);
+		Interface::PrintLine("GetTimePlayed >> %f", arResult);
 	return true;
 }
 
 
 SPEC_NOINLINE bool Cmd_GetJohnnyPatch_Eval(COMMAND_ARGS_EVAL) {
-	const uint32_t uiPatch = reinterpret_cast<uint32_t>(arg1);
+	const uint32_t uiPatch = aParam1.As<uint32_t>();
 	bool bEnabled = false;
 	switch (uiPatch) {
 		case 1:
@@ -441,17 +441,17 @@ SPEC_NOINLINE bool Cmd_GetJohnnyPatch_Eval(COMMAND_ARGS_EVAL) {
 		default:
 			break;
 	}
-	*result = bEnabled;
+	arResult.dVal = bEnabled;
 	return true;
 }
 
 bool Cmd_GetJohnnyPatch_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	uint32_t uiPatch = 0;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &uiPatch)) {
-		Cmd_GetJohnnyPatch_Eval(nullptr, reinterpret_cast<void*>(uiPatch), nullptr, result);
+		Cmd_GetJohnnyPatch_Eval(nullptr, reinterpret_cast<void*>(uiPatch), nullptr, arResult);
 		if (Script::GetConsoleOuput())
-			Interface::PrintLine("GetJohnnyPatch %d >> %d", uiPatch, *result);
+			Interface::PrintLine("GetJohnnyPatch %d >> %d", uiPatch, arResult);
 	}
 	return true;
 }
@@ -461,7 +461,7 @@ bool Cmd_GetEditorID_Execute(COMMAND_ARGS) {
 	const char* pEDID = "";
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pForm)) {
 		if (!pForm)
-			pForm = thisObj;
+			pForm = apCallerRef;
 		
 		if (pForm)
 			pEDID = pForm->GetFormEditorID();
@@ -480,23 +480,23 @@ bool Cmd_ExitGameAlt_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_SetOptionalBone_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	BIPED_BONE eBone = BIPED_BONE::NONE;
 	char cObjectName[MAX_PATH] = {};
-	if (thisObj->IsCharacter() && ExtractArgsEx(EXTRACT_ARGS_EX, eBone, &cObjectName) && ScriptUtils::InRange(eBone)) {
-		auto ChangeBone = [eBone, &cObjectName, &result](BipedAnim* apAnim) {
+	if (apCallerRef->IsCharacter() && ExtractArgsEx(EXTRACT_ARGS_EX, eBone, &cObjectName) && ScriptUtils::InRange(eBone)) {
+		auto ChangeBone = [eBone, &cObjectName, &arResult](BipedAnim* apAnim) {
 			if (apAnim && apAnim->pRoot && apAnim->pRoot->IsNode()) {
 				NiAVObject* pObject = BSUtilities::GetObjectByName(apAnim->pRoot, cObjectName);
 				if (pObject && pObject->IsNode()) {
 					apAnim->kBones[eBone].pParent = static_cast<NiNode*>(pObject);
-					*result = 1;
+					arResult.dVal = 1;
 				}
 			}
 		};
 		
-		ChangeBone(static_cast<Character*>(thisObj)->pBipedAnim);
-		if (thisObj == PlayerCharacter::GetSingleton()) {
-			ChangeBone(static_cast<PlayerCharacter*>(thisObj)->p1stPersonBipedAnim);
+		ChangeBone(static_cast<Character*>(apCallerRef)->pBipedAnim);
+		if (apCallerRef == PlayerCharacter::GetSingleton()) {
+			ChangeBone(static_cast<PlayerCharacter*>(apCallerRef)->p1stPersonBipedAnim);
 		}
 	}
 	return true;
@@ -504,8 +504,8 @@ bool Cmd_SetOptionalBone_Execute(COMMAND_ARGS) {
 
 bool Cmd_GetOptionalBone_Execute(COMMAND_ARGS) {
 	BIPED_BONE eBone = BIPED_BONE::NONE;
-	if (thisObj->IsCharacter() && ExtractArgsEx(EXTRACT_ARGS_EX, &eBone) && ScriptUtils::InRange(eBone)) {
-		const BipedAnim* pAnim = static_cast<Character*>(thisObj)->pBipedAnim;
+	if (apCallerRef->IsCharacter() && ExtractArgsEx(EXTRACT_ARGS_EX, &eBone) && ScriptUtils::InRange(eBone)) {
+		const BipedAnim* pAnim = static_cast<Character*>(apCallerRef)->pBipedAnim;
 		const NiNode* pBone = pAnim ? pAnim->GetParentBone(eBone) : nullptr;
 		if (pBone) {
 			g_strInterface->Assign(PASS_COMMAND_ARGS, pBone->GetName());
@@ -577,10 +577,10 @@ bool Cmd_TriggerScreenSplatterEx_Execute(COMMAND_ARGS) {
 		ScreenCustomSplatter::bSecondsForFade = uiNoFade;
 
 		ActivateSplatter(uiCount, fDuration, fSizeMult, fOpacityMult, spAlphaTex, spColorTex, spFlareTex);
-		*result = 1;
+		arResult.dVal = 1;
 		return true;
 	}
-	*result = 0;
+	arResult.Reset();
 	return false;
 }
 
@@ -588,15 +588,15 @@ bool Cmd_SetViewmodelClipDistance_Execute(COMMAND_ARGS) {
 	float fDistance = 0.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fDistance)) {
 		JohnnyPatches::fViewmodelNearDistance = fDistance;
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 }
 
 bool Cmd_GetViewmodelClipDistance_Execute(COMMAND_ARGS) {
-	*result = JohnnyPatches::fViewmodelNearDistance;
+	arResult.dVal = JohnnyPatches::fViewmodelNearDistance;
 	if (Script::GetConsoleOuput())
-		Interface::PrintLine("GetViewmodelClipDistance >> %.3f", *result);
+		Interface::PrintLine("GetViewmodelClipDistance >> %.3f", arResult);
 	return true;
 }
 
@@ -649,19 +649,19 @@ bool Cmd_ar_Shuffle_Execute(COMMAND_ARGS) {
 			}
 		}
 
-		pOutArray = g_arrInterface->CreateArray(kArrayElements.get(), uiArraySize, scriptObj);
+		pOutArray = g_arrInterface->CreateArray(kArrayElements.get(), uiArraySize, apScript);
 	}
 
 EXIT:
 	if (!pOutArray) [[unlikely]]
-		pOutArray = g_arrInterface->CreateArray(nullptr, 0, scriptObj);
+		pOutArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
 
-	g_arrInterface->AssignCommandResult(pOutArray, result);
+	g_arrInterface->AssignCommandResult(pOutArray, arResult);
 	return true;
 }
 
 bool Cmd_GetCurrentSkyColor_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	ScriptVar* pRed = nullptr;
 	ScriptVar* pGreen = nullptr;
 	ScriptVar* pBlue = nullptr;
@@ -675,7 +675,7 @@ bool Cmd_GetCurrentSkyColor_Execute(COMMAND_ARGS) {
 		pBlue->data = rColor.b;
 		if (Script::GetConsoleOuput()) 
 			Interface::PrintLine("GetCurrentSkyColor %d >> %f %f %f", eColorType, rColor.r, rColor.g, rColor.b);
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 }
@@ -697,24 +697,24 @@ bool Cmd_StopIdleLoop_Execute(COMMAND_ARGS) {
 		if (eGroup != ANIM_GROUP_SECTION::NONE && !ScriptUtils::InRange(eGroup))
 			return true;
 
-		if (thisObj == PlayerCharacter::GetSingleton()) {
-			PlayerCharacter* pPlayer = static_cast<PlayerCharacter*>(thisObj);
+		if (apCallerRef == PlayerCharacter::GetSingleton()) {
+			PlayerCharacter* pPlayer = static_cast<PlayerCharacter*>(apCallerRef);
 			Animation* pAnimation = pPlayer->GetAnimation(true);
 			if (pAnimation) {
 				StopAnimLoop(pAnimation, eGroup);
-				*result = 1;
+				arResult.dVal = 1;
 			}
 			pAnimation = pPlayer->GetAnimation(false);
 			if (pAnimation) {
 				StopAnimLoop(pAnimation, eGroup);
-				*result = 1;
+				arResult.dVal = 1;
 			}
 		}
 		else {
-			Animation* pAnimation = thisObj->GetAnimation();
+			Animation* pAnimation = apCallerRef->GetAnimation();
 			if (pAnimation) {
 				StopAnimLoop(pAnimation, eGroup);
-				*result = 1;
+				arResult.dVal = 1;
 			}
 		}
 
@@ -723,7 +723,7 @@ bool Cmd_StopIdleLoop_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_GetControllerStickRaw_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	uint32_t uiStick = 0;
 	uint32_t eAxis = Controls::JoystickAxis::NONE;
 	BOOL bRawInt = FALSE;
@@ -750,7 +750,7 @@ bool Cmd_GetControllerStickRaw_Execute(COMMAND_ARGS) {
 			return true;
 
 		if (bRawInt || eAxis < Controls::JoystickAxis::L_THUMB_X) {
-			*result = iValue;
+			arResult.dVal = iValue;
 		}
 		else {
 			// -32768 to 32767
@@ -758,7 +758,7 @@ bool Cmd_GetControllerStickRaw_Execute(COMMAND_ARGS) {
 			constexpr double CTRL_MIN = 32768.0;
 
 			const double dDiv = iValue > 0 ? CTRL_MAX : CTRL_MIN;
-			*result = iValue / dDiv;
+			arResult.dVal = iValue / dDiv;
 		}
 	}
 	return true;

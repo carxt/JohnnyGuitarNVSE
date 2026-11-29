@@ -41,7 +41,7 @@ using ScrapVector = std::vector<T, BSScrapAllocator<T>>;
 
 bool Cmd_PushUIQuestToTop_Execute(COMMAND_ARGS) {
 	TESQuest* pQuest = nullptr;
-	*result = 0;
+	arResult.Reset();
 	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &pQuest) || !PlayerCharacter::GetSingleton())
 		return true;
 
@@ -85,12 +85,12 @@ bool Cmd_PushUIQuestToTop_Execute(COMMAND_ARGS) {
 		pMapMenu->questList.usNextIndex = 0;
 	}
 
-	*result = 1;
+	arResult.dVal = 1;
 	return true;
 }
 
 bool Cmd_ShowBarberMenuEx_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	uint32_t uiFlags = 0;
 	BGSListForm* pFormList = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &uiFlags, &pFormList)) {
@@ -98,16 +98,16 @@ bool Cmd_ShowBarberMenuEx_Execute(COMMAND_ARGS) {
 			pFormList = nullptr;
 
 		FilteredBarberMenu::ShowMenu(uiFlags, pFormList);
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 }
 
 bool Cmd_InitExtraMiscStat_Execute(COMMAND_ARGS) {
 	char name[MAX_PATH] = {};
-	*result = 0;
+	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &name)) {
-		*result = ExtraMiscStats::InitStat(name);
+		arResult.dVal = ExtraMiscStats::InitStat(name);
 	}
 	return true;
 }
@@ -115,25 +115,25 @@ bool Cmd_InitExtraMiscStat_Execute(COMMAND_ARGS) {
 bool Cmd_ModExtraMiscStat_Execute(COMMAND_ARGS) {
 	char name[MAX_PATH] = {};
 	int mod;
-	*result = 0;
+	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &name, &mod)) {
-		*result = ExtraMiscStats::ModStat(name, mod);
+		arResult.dVal = ExtraMiscStats::ModStat(name, mod);
 	}
 	return true;
 }
 
 bool Cmd_GetExtraMiscStat_Execute(COMMAND_ARGS) {
 	char name[MAX_PATH] = {};
-	*result = 0;
+	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &name)) {
-		*result = ExtraMiscStats::GetStat(name);
-		if (Script::GetConsoleOuput()) Interface::PrintLine("GetExtraMiscStat \"%s\": %.f", name, *result);
+		arResult.dVal = ExtraMiscStats::GetStat(name);
+		if (Script::GetConsoleOuput()) Interface::PrintLine("GetExtraMiscStat \"%s\": %.f", name, arResult);
 	}
 	return true;
 }
 
 bool Cmd_SetCustomReputationChangeIcon_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESReputation* pReputation = nullptr;
 	int32_t iTier = 0;
 	char cPath[MAX_PATH] = {};
@@ -141,13 +141,13 @@ bool Cmd_SetCustomReputationChangeIcon_Execute(COMMAND_ARGS) {
 		const ExtraReputationIcons::Tier eTier = static_cast<ExtraReputationIcons::Tier>(iTier - 1);
 		assert(ScriptUtils::InRange(eTier));
 		ExtraReputationIcons::Set(pReputation, eTier, cPath);
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 }
 
 bool Cmd_GetCustomReputationChangeIcon_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESReputation* pReputation = nullptr;
 	int32_t iTier = 0;
 	const char* pIcon = "";
@@ -173,7 +173,7 @@ bool Cmd_GetCustomReputationChangeIcon_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_GetSystemColorAlt_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	ScriptVar* rOut, * gOut, * bOut;
 	uint32_t type;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &type, &rOut, &gOut, &bOut) && type > 0 && type <= 5) {
@@ -191,7 +191,7 @@ bool Cmd_GetSystemColor_Execute(COMMAND_ARGS) {
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &type) && type > 0 && type <= 5) {
 		SystemColorManager* colorMgr = SystemColorManager::GetSingleton();
 		uint32_t color = (colorMgr->GetColor(type) >> 0x8);
-		*result = color;
+		arResult.dVal = color;
 		if (Script::GetConsoleOuput()) Interface::PrintLine("GetSystemColor %d >> 0x%X", type, color);
 	}
 	return true;
@@ -200,10 +200,10 @@ bool Cmd_GetSystemColor_Execute(COMMAND_ARGS) {
 bool Cmd_QueueObjectiveText_Execute(COMMAND_ARGS) {
 	char text[MAX_PATH] = {};
 	uint32_t isCompleted, allowDisplayMultiple;
-	*result = 0;
+	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &text, &isCompleted, &allowDisplayMultiple)) {
 		CdeclCall(0x77A5B0, text, isCompleted, allowDisplayMultiple == 0);
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 };
@@ -225,14 +225,14 @@ bool Cmd_QueueCinematicText_Execute(COMMAND_ARGS) {
 	uint32_t queuePriority = kPriorityAppend;
 	uint32_t justification = kJustifyLeft;
 	int titleFont = -1, subTitleFont = -1;
-	*result = 0;
+	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &title, &subtitle, &soundEdid, &queuePriority, &justification, &titleFont, &subTitleFont)) {
 		if (justification > kJustifyRight) justification = kJustifyRight;
 
 		if (queuePriority == kPriorityClearQueueShowNow) CdeclCall(0x77F500); // HUDMainMenu::HideQuestLocationText
 
 		CdeclCall(0x76B960, title, subtitle, queuePriority == kPriorityAppend, justification, titleFont, subTitleFont, soundEdid); // QuestUpdateManager::SetCustomQuestText
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 };
@@ -241,13 +241,13 @@ bool Cmd_SetBipedIconPathAlt_Execute(COMMAND_ARGS) {
 	BOOL bFemale = FALSE;
 	TESForm* pForm = nullptr;
 	char cPath[MAX_PATH] = {};
-	*result = 0;
+	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath, &bFemale, &pForm) && pForm) {
 		TESBipedModelForm* pBipedModel = TESBipedModelForm::GetFormAsBipedModel(pForm);
 		if (pBipedModel) {
 			const SEX eSex = bFemale ? SEX::FEMALE : SEX::MALE;
 			pBipedModel->SetIcon(eSex, cPath);
-			*result = 1;
+			arResult.dVal = 1;
 		}
 	}
 
@@ -255,27 +255,27 @@ bool Cmd_SetBipedIconPathAlt_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_GetCustomMapMarker_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESObjectREFR* markerRef = ThisCall<TESObjectREFR*>(0x77A400, PlayerCharacter::GetSingleton());
 	if (markerRef) {
-		*(FormID*)result = markerRef->GetFormID();
+		arResult.SetForm(markerRef);
 	}
 	return true;
 }
 
 bool Cmd_SetWorldSpaceMapTexture_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESWorldSpace* pWorldSpace = nullptr;
 	char cPath[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pWorldSpace, &cPath) && pWorldSpace && IS_TYPE(pWorldSpace, TESWorldSpace)) {
 		pWorldSpace->SetTextureName(cPath);
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 }
 
 bool Cmd_GetWorldSpaceMapTexture_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESWorldSpace* pWorldSpace = nullptr;
 	char cPath[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pWorldSpace) && pWorldSpace && IS_TYPE(pWorldSpace, TESWorldSpace) && pWorldSpace->GetTextureNameLength()) {
@@ -312,14 +312,14 @@ bool Cmd_SetCustomMapMarkerIcon_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_GetCustomMapMarkerIcon_Execute(COMMAND_ARGS) {
-	if (!thisObj || (!thisObj->IsReference() || !thisObj->IsMapMarker()))
+	if (!apCallerRef || (!apCallerRef->IsReference() || !apCallerRef->IsMapMarker()))
 		return true;
 
-	ExtraMapMarker* mapMarkerExtra = thisObj->GetExtra()->GetExtraData<ExtraMapMarker>();
+	ExtraMapMarker* mapMarkerExtra = apCallerRef->GetExtra()->GetExtraData<ExtraMapMarker>();
 	if (!mapMarkerExtra || !mapMarkerExtra->pData)
 		return true;
 
-	const char* resStr = ExtraMarkerIcons::GetMapMarker(thisObj, mapMarkerExtra->pData->usType);
+	const char* resStr = ExtraMarkerIcons::GetMapMarker(apCallerRef, mapMarkerExtra->pData->usType);
 	g_strInterface->Assign(PASS_COMMAND_ARGS, resStr);
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("GetCustomMapMarkerIcon >> %s", resStr);
@@ -327,11 +327,11 @@ bool Cmd_GetCustomMapMarkerIcon_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_GetSleepWaitMenuState_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	SleepWaitMenu* swMenu = SleepWaitMenu::Get();
 	if (!swMenu) return true;
-	*result = DWORD(swMenu->isRest) + 1;
-	if (Script::GetConsoleOuput()) Interface::PrintLine("GetSleepWaitMenuState >> %.f", *result);
+	arResult.dVal = DWORD(swMenu->isRest) + 1;
+	if (Script::GetConsoleOuput()) Interface::PrintLine("GetSleepWaitMenuState >> %.f", arResult);
 	return true;
 }
 
@@ -342,7 +342,7 @@ bool Cmd_SetHUDVisibilityOverride_Execute(COMMAND_ARGS) {
 		if (hud) {
 			hud->visibilityOverrides = visFlags;
 			CdeclCall(0x771700, HUDMainMenu::kHUDState_RECALCULATE);
-			*result = 1;
+			arResult.dVal = 1;
 		}
 	}
 
@@ -350,28 +350,28 @@ bool Cmd_SetHUDVisibilityOverride_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_GetHUDVisibilityOverride_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	HUDMainMenu* hud = HUDMainMenu::GetSingleton();
 	if (hud) {
-		*result = hud->visibilityOverrides;
+		arResult.dVal = hud->visibilityOverrides;
 	}
 	return true;
 }
 
 // To be hooked by RTM
 SPEC_NOINLINE bool Cmd_IsMenuPaused_Eval(COMMAND_ARGS_EVAL) {
-	*result = 1.0;
-	uint32_t uiMenuID = reinterpret_cast<uint32_t>(arg1);
+	arResult.dVal = 1.0;
+	uint32_t uiMenuID = aParam1.As<uint32_t>();
 	if (uiMenuID == 0)
-		*result = InterfaceManager::GetSingleton()->currentMode != 1;
+		arResult.dVal = InterfaceManager::GetSingleton()->currentMode != 1;
 	return true;
 }
 
 bool Cmd_IsMenuPaused_Execute(COMMAND_ARGS) {
-	*result = 1;
+	arResult.dVal = 1;
 	uint32_t uiMenuID = 0;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &uiMenuID);
-	return Cmd_IsMenuPaused_Eval(thisObj, reinterpret_cast<void*>(uiMenuID), nullptr, result);
+	return Cmd_IsMenuPaused_Eval(apCallerRef, reinterpret_cast<void*>(uiMenuID), nullptr, arResult);
 }
 
 float CalculateRepairedHealth(ItemChange* target, ItemChange* repairItem) {
@@ -380,12 +380,12 @@ float CalculateRepairedHealth(ItemChange* target, ItemChange* repairItem) {
 	float repairItemHealth = repairItem->GetItemHealth(true);
 	int repairSkill = PlayerCharacter::GetSingleton()->GetActorValueI(ActorValue::Index::REPAIR);
 	int outParam = -1;
-	double result = CdeclCall<double>(0x648090, repairSkill, targetHealth, repairItemHealth, &outParam);
-	return (float)(result / 100.0);
+	double dResult = CdeclCall<double>(0x648090, repairSkill, targetHealth, repairItemHealth, &outParam);
+	return (float)(dResult / 100.0);
 }
 
 bool Cmd_UpdateRepairMenu_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	RepairMenu* rm = *(RepairMenu**)0x11DA75C;
 	if (!rm) return true;
 	ItemChange* target = *(ItemChange**)0x11DA760;
@@ -399,7 +399,7 @@ bool Cmd_UpdateRepairMenu_Execute(COMMAND_ARGS) {
 			listItem->pTile->SetFloat(TILE_TRAIT::USER0, repairedHealth);
 		}
 	} while ((iter = iter->GetNext()));
-	*result = 1;
+	arResult.dVal = 1;
 	return true;
 }
 
@@ -417,7 +417,7 @@ bool Cmd_SetWeaponScopeUIModel_Execute(COMMAND_ARGS) {
 			StackObject<TESModel, 0x488F50, 0x489070> kScopeModel;
 			kScopeModel->SetModel(cScopePath);
 			Interface::InitGunScope(kScopeModel.GetPtr());
-			*result = 1;
+			arResult.dVal = 1;
 		}
 	}
 	return true;
@@ -427,7 +427,7 @@ bool Cmd_ToggleWeaponScopeUIModel_Execute(COMMAND_ARGS) {
 	BOOL bVisible = FALSE;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &bVisible)) {
 		Interface::SetGunScopeVisible(bVisible);
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 }
@@ -440,7 +440,7 @@ bool Cmd_ClearWeaponScopeUIModel_Execute(COMMAND_ARGS) {
 
 
 bool Cmd_GetMenuItemListIndex_Execute(COMMAND_ARGS) {
-	*result = -1;
+	arResult.dVal = -1;
 
 	if (!InterfaceManager::GetSingleton())
 		return true;
@@ -480,7 +480,7 @@ bool Cmd_GetMenuItemListIndex_Execute(COMMAND_ARGS) {
 		if (!pListBox)
 			return true;
 
-		InventoryRef* pInvRef = InventoryRefGetForID(thisObj->GetFormID());
+		InventoryRef* pInvRef = InventoryRefGetForID(apCallerRef->GetFormID());
 		if (!pInvRef)
 			return true;
 
@@ -519,7 +519,7 @@ bool Cmd_GetMenuItemListIndex_Execute(COMMAND_ARGS) {
 				while (kIter) {
 					Tile* pChild = pParent->kChildren.GetNext(kIter);
 					if (pChild == pEntryTile) {
-						*result = uiIndex;
+						arResult.dVal = uiIndex;
 						if (Script::GetConsoleOuput())
 							Interface::PrintLine("GetMenuItemListIndex >> %d", uiIndex);
 						return true;
@@ -533,7 +533,7 @@ bool Cmd_GetMenuItemListIndex_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_SelectMenuItemListIndex_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 
 	if (!InterfaceManager::GetSingleton())
 		return true;
@@ -580,7 +580,7 @@ bool Cmd_SelectMenuItemListIndex_Execute(COMMAND_ARGS) {
 			Tile* tile = pListBox->GetTileAt(uiTileIndex, true);
 			pListBox->Highlight(tile);
 			pListBox->ScrollToHighlight();
-			*result = 1;
+			arResult.dVal = 1;
 		}
 	}
 	return true;

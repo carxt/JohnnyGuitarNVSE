@@ -5,21 +5,21 @@
 #include "Obsidian/AudioMarkerInfo.hpp"
 
 bool Cmd_GetAcousticSpace_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESObjectCELL* pCell = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCell) && pCell && IS_TYPE(pCell, TESObjectCELL)) {
 		BGSAcousticSpace* pAcousticSpace = pCell->GetAcousticSpace();
 		if (pAcousticSpace)
-			*reinterpret_cast<FormID*>(result) = pAcousticSpace->GetFormID();
+			arResult.SetForm(pAcousticSpace);
 
 		if (Script::GetConsoleOuput())
-			Interface::PrintLine("GetAcousticSpace  >> 0x%lx", *reinterpret_cast<FormID*>(result));
+			Interface::PrintLine("GetAcousticSpace  >> 0x%08X", arResult.uiFormID);
 	}
 	return true;
 }
 
 bool Cmd_SetAcousticSpace_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESObjectCELL* pCell = nullptr;
 	BGSAcousticSpace* pAcousticSpace = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCell, pAcousticSpace) && pCell) {
@@ -41,37 +41,37 @@ bool Cmd_SetAcousticSpace_Execute(COMMAND_ARGS) {
 }
 
 SPEC_NOINLINE bool Cmd_AudioMarkerGetCurrent_Eval(COMMAND_ARGS_EVAL) {
-	*result = 0;
+	arResult.Reset();
 	if (PlayerCharacter::GetSingleton() && PlayerCharacter::GetSingleton()->pCurrMusicMarker) {
 		if (TESObjectREFR* pMarkerRef = PlayerCharacter::GetSingleton()->pCurrMusicMarker->pReference)
-			*reinterpret_cast<FormID*>(result) = pMarkerRef->GetFormID();
+			arResult.SetForm(pMarkerRef);
 	}
 	return true;
 }
 
 bool Cmd_AudioMarkerGetCurrent_Execute(COMMAND_ARGS) {
-	return Cmd_AudioMarkerGetCurrent_Eval(thisObj, nullptr, nullptr, result);
+	return Cmd_AudioMarkerGetCurrent_Eval(apCallerRef, nullptr, nullptr, arResult);
 }
 
 SPEC_NOINLINE bool Cmd_AudioMarkerGetController_Eval(COMMAND_ARGS_EVAL) {
-	*result = 0;
-	if (thisObj) {
-		AudioMarkerData* pMarkerData = thisObj->GetAudioMarkerData();
+	arResult.Reset();
+	if (apCallerRef) {
+		AudioMarkerData* pMarkerData = apCallerRef->GetAudioMarkerData();
 		if (pMarkerData) {
 			FormID uiCtrlFormID = pMarkerData->uiMediaLocationController;
 			TESForm* pFoundForm = TESForm::GetFormByNumericID(uiCtrlFormID);
 			if (pFoundForm->GetFormType() == FORM_TYPE::MediaLocationController)
-				*reinterpret_cast<FormID*>(result) = pFoundForm->GetFormID();
+				arResult.SetForm(pFoundForm);
 		}
 	}
 	return true;
 }
 
 bool Cmd_AudioMarkerGetController_Execute(COMMAND_ARGS) {
-	Cmd_AudioMarkerGetController_Eval(thisObj, nullptr, nullptr, result);
-	if (thisObj && Script::GetConsoleOuput()) {
-		if (*result)
-			Interface::PrintLine("AudioMarkerGetController >> 0x%08X", *reinterpret_cast<FormID*>(result));
+	Cmd_AudioMarkerGetController_Eval(apCallerRef, nullptr, nullptr, arResult);
+	if (apCallerRef && Script::GetConsoleOuput()) {
+		if (arResult)
+			Interface::PrintLine("AudioMarkerGetController >> 0x%08X", arResult.uiFormID);
 		else
 			Interface::PrintLine("Calling reference is not an AudioMarker");
 	}
@@ -81,8 +81,8 @@ bool Cmd_AudioMarkerGetController_Execute(COMMAND_ARGS) {
 
 bool Cmd_AudioMarkerSetController_Execute(COMMAND_ARGS) {
 	MediaLocationController* pController;
-	if (thisObj && ExtractArgsEx(EXTRACT_ARGS_EX, &pController) && pController && IS_TYPE(pController, MediaLocationController)) {
-		AudioMarkerData* pMarkerData = thisObj->GetAudioMarkerData();
+	if (apCallerRef && ExtractArgsEx(EXTRACT_ARGS_EX, &pController) && pController && IS_TYPE(pController, MediaLocationController)) {
+		AudioMarkerData* pMarkerData = apCallerRef->GetAudioMarkerData();
 		if (pMarkerData) {
 			pMarkerData->uiMediaLocationController = pController->GetFormID();
 			if (Script::GetConsoleOuput())
@@ -106,12 +106,12 @@ bool Cmd_AudioMarkerSetProperty_Execute(COMMAND_ARGS) {
 		kLayer3,
 		kFlags
 	};
-	if (thisObj && ExtractArgsEx(EXTRACT_ARGS_EX, &uiTrait, &fValue)) {
-		AudioMarkerData* pMarkerData = thisObj->GetAudioMarkerData();
+	if (apCallerRef && ExtractArgsEx(EXTRACT_ARGS_EX, &uiTrait, &fValue)) {
+		AudioMarkerData* pMarkerData = apCallerRef->GetAudioMarkerData();
 		if (pMarkerData) {
 			switch (uiTrait) {
 				case kRadius:
-					thisObj->GetExtra()->SetRadius(fValue);
+					apCallerRef->GetExtra()->SetRadius(fValue);
 					break;
 				case kLayer2:
 					pMarkerData->fSecondLayerPercent = fValue;
@@ -124,7 +124,7 @@ bool Cmd_AudioMarkerSetProperty_Execute(COMMAND_ARGS) {
 					break;
 			}
 			if (Script::GetConsoleOuput())
-				Interface::PrintLine("AudioMarkerSetProperty >> %s, %d, %.2f", thisObj->GetFormEditorID(), uiTrait, fValue);
+				Interface::PrintLine("AudioMarkerSetProperty >> %s, %d, %.2f", apCallerRef->GetFormEditorID(), uiTrait, fValue);
 		}
 		else if (Script::GetConsoleOuput()) {
 			Interface::PrintLine("Calling reference is not an AudioMarker");
@@ -141,26 +141,26 @@ bool Cmd_AudioMarkerGetProperty_Execute(COMMAND_ARGS) {
 		kLayer3,
 		kFlags
 	};
-	if (thisObj && ExtractArgsEx(EXTRACT_ARGS_EX, &type)) {
-		AudioMarkerData* pMarkerData = thisObj->GetAudioMarkerData();
+	if (apCallerRef && ExtractArgsEx(EXTRACT_ARGS_EX, &type)) {
+		AudioMarkerData* pMarkerData = apCallerRef->GetAudioMarkerData();
 		if (pMarkerData) {
 			switch (type) {
 				case kRadius:
-					*result = thisObj->GetExtra()->GetRadius();
+					arResult.dVal = apCallerRef->GetExtra()->GetRadius();
 					break;
 				case kLayer2:
-					*result = pMarkerData->fSecondLayerPercent;
+					arResult.dVal = pMarkerData->fSecondLayerPercent;
 					break;
 				case kLayer3:
-					*result = pMarkerData->fThirdLayerPercent;
+					arResult.dVal = pMarkerData->fThirdLayerPercent;
 					break;
 				case kFlags:
-					*result = pMarkerData->bUseController;
+					arResult.dVal = pMarkerData->bUseController;
 					break;
 	
 			}
 			if (Script::GetConsoleOuput())
-				Interface::PrintLine("AudioMarkerGetProperty >> %s, %d, %.2f", thisObj->GetFormEditorID(), type, *result);
+				Interface::PrintLine("AudioMarkerGetProperty >> %s, %d, %.2f", apCallerRef->GetFormEditorID(), type, arResult);
 		}
 		else if (Script::GetConsoleOuput()) {
 			Interface::PrintLine("Calling reference is not an AudioMarker");
@@ -170,13 +170,13 @@ bool Cmd_AudioMarkerGetProperty_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_GetMediaSetTraitNumeric_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	int32_t iTrait = -1;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &iTrait) && pMediaSet && IS_TYPE(pMediaSet, MediaSet)) {
 		switch (iTrait) {
 		case 0:
-			*result = pMediaSet->GetType();
+			arResult.dVal = pMediaSet->GetType();
 			break;
 		case 1:
 		case 2:
@@ -184,7 +184,7 @@ bool Cmd_GetMediaSetTraitNumeric_Execute(COMMAND_ARGS) {
 		case 4:
 		case 5:
 		case 6:
-			*result = pMediaSet->kLayers[iTrait - 1].fAttenuation;
+			arResult.dVal = pMediaSet->kLayers[iTrait - 1].fAttenuation;
 			break;
 		case 7:
 		case 8:
@@ -192,38 +192,38 @@ bool Cmd_GetMediaSetTraitNumeric_Execute(COMMAND_ARGS) {
 		case 10:
 		case 11:
 		case 12:
-			*result = pMediaSet->kLayers[iTrait - 7].fPercent;
+			arResult.dVal = pMediaSet->kLayers[iTrait - 7].fPercent;
 			break;
 		case 13:
-			*result = pMediaSet->ucEnableFlags;
+			arResult.dVal = pMediaSet->ucEnableFlags;
 			break;
 		case 14:
-			*result = pMediaSet->fWaitTime;
+			arResult.dVal = pMediaSet->fWaitTime;
 			break;
 		case 15:
-			*result = pMediaSet->fLoopFadeOut;
+			arResult.dVal = pMediaSet->fLoopFadeOut;
 			break;
 		case 16:
-			*result = pMediaSet->fRecoveryTime;
+			arResult.dVal = pMediaSet->fRecoveryTime;
 			break;
 		case 17:
-			*result = pMediaSet->fNightTimeMax;
+			arResult.dVal = pMediaSet->fNightTimeMax;
 			break;
 		}
 
 		if (Script::GetConsoleOuput())
-			Interface::PrintLine("GetMediaSetTraitNumeric %d >> %.2f", iTrait, *result);
+			Interface::PrintLine("GetMediaSetTraitNumeric %d >> %.2f", iTrait, arResult);
 	}
 	return true;
 }
 
 bool Cmd_SetMediaSetTraitNumeric_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	int32_t iTrait = -1;
 	float fValue = -1;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &iTrait, &fValue) && pMediaSet && IS_TYPE(pMediaSet, MediaSet)) {
-		*result = 1;
+		arResult.dVal = 1;
 		switch (iTrait) {
 		case 0:
 			pMediaSet->SetType(MediaSet::Type(fValue));
@@ -260,7 +260,7 @@ bool Cmd_SetMediaSetTraitNumeric_Execute(COMMAND_ARGS) {
 			pMediaSet->fNightTimeMax = fValue;
 			break;
 		default:
-			*result = 0;
+			arResult.Reset();
 			break;
 		}
 	}
@@ -268,7 +268,7 @@ bool Cmd_SetMediaSetTraitNumeric_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_GetMediaSetTraitSound_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	int32_t iSoundType = -1;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &iSoundType) && pMediaSet && IS_TYPE(pMediaSet, MediaSet)) {
@@ -283,13 +283,13 @@ bool Cmd_GetMediaSetTraitSound_Execute(COMMAND_ARGS) {
 		}
 
 		if (pSound)
-			*reinterpret_cast<FormID*>(result) = pSound->GetFormID();
+			arResult.SetForm(pSound);
 	}
 	return true;
 }
 
 bool Cmd_SetMediaSetTraitSound_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	TESSound* pSound = nullptr;
 	int32_t iSoundType = -1;
@@ -300,11 +300,11 @@ bool Cmd_SetMediaSetTraitSound_Execute(COMMAND_ARGS) {
 		switch (iSoundType) {
 		case 0:
 			pMediaSet->SetSoundA(pSound);
-			*result = 1;
+			arResult.dVal = 1;
 			break;
 		case 1:
 			pMediaSet->SetSoundB(pSound);
-			*result = 1;
+			arResult.dVal = 1;
 			break;
 		}
 	}
@@ -312,7 +312,7 @@ bool Cmd_SetMediaSetTraitSound_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_GetMediaSetTraitString_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	uint32_t uiLayer = UINT_MAX;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &uiLayer) && pMediaSet && IS_TYPE(pMediaSet, MediaSet)) {
@@ -327,14 +327,14 @@ bool Cmd_GetMediaSetTraitString_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_SetMediaSetTraitString_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	uint32_t uiLayer = UINT_MAX;
 	char cName[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &uiLayer, &cName) && pMediaSet && IS_TYPE(pMediaSet, MediaSet)) {
 		if (uiLayer < 6) {
 			pMediaSet->kLayers[uiLayer].strName.Set(cName);
-			*result = 1;
+			arResult.dVal = 1;
 		}
 	}
 	return true;

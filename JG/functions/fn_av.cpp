@@ -11,21 +11,21 @@ inline pfnScriptExecute_t Cmd_RestoreAV	= reinterpret_cast<pfnScriptExecute_t>(0
 inline pfnScriptExecute_t Cmd_GetBaseAV	= reinterpret_cast<pfnScriptExecute_t>(0x5BE6E0);
 
 bool Cmd_GetThresholdedActorValue_Eval(COMMAND_ARGS_EVAL) {
-	*result = 0;
-	if (thisObj && thisObj->IsActor()) {
-		const ActorValue::Index eActorValue = static_cast<ActorValue::Index>(reinterpret_cast<uint32_t>(arg1));
-		*result = static_cast<Actor*>(thisObj)->GetClampedActorValueF(eActorValue);
+	arResult.Reset();
+	if (apCallerRef && apCallerRef->IsActor()) {
+		const ActorValue::Index eActorValue = aParam1.As<ActorValue::Index>();
+		arResult.dVal = static_cast<Actor*>(apCallerRef)->GetClampedActorValueF(eActorValue);
 	}
 	return true;
 }
 
 bool Cmd_GetThresholdedActorValue_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	ActorValue::Index eActorValue = ActorValue::Index::NONE;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &eActorValue) && thisObj->IsActor()) {
-		Cmd_GetThresholdedActorValue_Eval(thisObj, (void*)eActorValue, nullptr, result);
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &eActorValue) && apCallerRef->IsActor()) {
+		Cmd_GetThresholdedActorValue_Eval(apCallerRef, eActorValue, nullptr, arResult);
 		if (Script::GetConsoleOuput())
-			Interface::PrintLine("GetThresholdAV %s >> %.2f", ActorValue::GetActorValueName(eActorValue), *result);
+			Interface::PrintLine("GetThresholdAV %s >> %.2f", ActorValue::GetActorValueName(eActorValue), arResult);
 	}
 	return true;
 }

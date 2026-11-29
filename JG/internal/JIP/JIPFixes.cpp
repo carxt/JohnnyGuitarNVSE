@@ -956,21 +956,21 @@ namespace JIPFixes {
 				return true;
 
 			constexpr uint32_t uiDisallowedFlags = TESForm::FormFlags::STILL_LOADING | TESForm::FormFlags::DELETED | TESForm::FormFlags::DISABLED;
-			if (thisObj->uiFormFlags.Get(uiDisallowedFlags) || !thisObj->IsCharacter())
+			if (apCallerRef->uiFormFlags.Get(uiDisallowedFlags) || !apCallerRef->IsCharacter())
 				return true;
 
-			Actor* pActor = static_cast<Actor*>(thisObj);
+			Actor* pActor = static_cast<Actor*>(apCallerRef);
 			BaseProcess* pProcess = pActor->GetCurrentAIProcess();
 			if (!pProcess || pProcess->GetProcessLevel() != PROCESS_TYPE::HIGH)
 				return true;
 
-			const NiAVObject* pRoot = thisObj->Get3DVerySimple();
-			BipedAnim* pBiped = thisObj->GetBiped();
+			const NiAVObject* pRoot = apCallerRef->Get3DVerySimple();
+			BipedAnim* pBiped = apCallerRef->GetBiped();
 			if (!pRoot || !pBiped)
 				return true;
 
 			int32_t iTargetObject = BIPED_OBJECT::NONE;
-			if (scriptData[*opcodeOffsetPtr - 2] && scriptData[*opcodeOffsetPtr]) {
+			if (apScriptData[arOffset - 2] && apScriptData[arOffset]) {
 				int32_t iArgSlot;
 				if (!ExtractArgsEx(EXTRACT_ARGS_EX, &iArgSlot))
 					return true;
@@ -1011,7 +1011,7 @@ namespace JIPFixes {
 					}
 				}
 
-				thisObj->ReplaceModel();
+				apCallerRef->ReplaceModel();
 
 				if (bPlayer) {
 					if (uiValidParts.GetBit(BIPED_OBJECT::WEAPON)) {
@@ -1405,7 +1405,7 @@ namespace JIPFixes {
 						ExtraDataList* pExtraList = pHotkeyItem->pExtraLists ? pHotkeyItem->pExtraLists->GetItem() : nullptr;
 						TESObjectREFR* pInvRef = InventoryRefCreateEntry(PlayerCharacter::GetSingleton(), pHotkeyItem->pObject, pHotkeyItem->iNumber, pExtraList);
 						if (pInvRef)
-							*reinterpret_cast<FormID*>(result) = pInvRef->GetFormID();
+							arResult.SetForm(pInvRef);
 					}
 					delete pHotkeyItem;
 				}
@@ -1416,7 +1416,7 @@ namespace JIPFixes {
 		static bool Cmd_SetHotkeyItemRef_Execute(COMMAND_ARGS) {
             int32_t iHotkey = 0;
             if (ExtractArgsEx(EXTRACT_ARGS_EX, &iHotkey) && iHotkey > 0) {
-                InventoryRef* pInvRef = InventoryRefGetForID(thisObj->GetFormID());
+                InventoryRef* pInvRef = InventoryRefGetForID(apCallerRef->GetFormID());
                 if (!pInvRef || pInvRef->pContainerRef != PlayerCharacter::GetSingleton())
                     return true;
 
@@ -1443,7 +1443,7 @@ namespace JIPFixes {
 
                     delete pHotkeyItem;
 
-                    *result = 1;
+                    arResult.dVal = 1;
                 }
             }
             return true;
@@ -1469,12 +1469,12 @@ namespace JIPFixes {
 	namespace TriggerLightningFXFix {
 
 		static bool Cmd_TriggerLightningFX_Execute(COMMAND_ARGS) {
-			*result = 0;
+			arResult.Reset();
 			Sky* pSky = Sky::GetSingleton();
 			if (pSky && pSky->IsRaining()) {
 				pSky->fFlash = 1;
 				pSky->uiFlashTime = TimeGlobal::GetSingleton()->uiLastTime;
-				*result = 1;
+				arResult.dVal = 1;
 			}
 			return true;
 		}
@@ -1490,7 +1490,7 @@ namespace JIPFixes {
 	namespace LeveledListFixes {
 
 		static bool Cmd_LeveledListRemoveForm_Execute(COMMAND_ARGS) {
-			*result = 0;
+			arResult.Reset();
 			TESForm* pListForm = nullptr;
 			TESForm* pForm = nullptr;
 			if (!ExtractArgsEx(EXTRACT_ARGS_EX, &pListForm, &pForm))
@@ -1527,12 +1527,12 @@ namespace JIPFixes {
 			if (bHadScriptObjects && pList->kScriptAddedObjects.IsEmpty())
 				pListForm->RemoveChange(BGSChangeFlag::LEVELED_LIST_ADDED_OBJECT);
 
-			*result = uiDeletedCount;
+			arResult.dVal = uiDeletedCount;
 			return true;
 		}
 
 		static bool Cmd_LeveledListClear_Execute(COMMAND_ARGS) {
-			*result = 0;
+			arResult.Reset();
 			TESForm* pListForm = nullptr;
 			if (!ExtractArgsEx(EXTRACT_ARGS_EX, &pListForm))
 				return true;
@@ -1568,12 +1568,12 @@ namespace JIPFixes {
 			if (bHadScriptObjects && pList->kScriptAddedObjects.IsEmpty())
 				pListForm->RemoveChange(BGSChangeFlag::LEVELED_LIST_ADDED_OBJECT);
 
-			*result = uiDeletedCount;
+			arResult.dVal = uiDeletedCount;
 			return true;
 		}
 
 		static bool Cmd_RemoveNthLevItem_Execute(COMMAND_ARGS) {
-			*result = 0;
+			arResult.Reset();
 			TESForm* pListForm = nullptr;
 			uint32_t uiIndex = 0;
 			if (!ExtractArgsEx(EXTRACT_ARGS_EX, &pListForm, &uiIndex))
@@ -1600,7 +1600,7 @@ namespace JIPFixes {
 
 						delete pItem;
 						pIter->RemoveHead();
-						*result = 1;
+						arResult.dVal = 1;
 					}
 					break;
 				}
@@ -1888,11 +1888,11 @@ namespace JIPFixes {
 		// ...Yea
 
 		static bool Cmd_SetAnimSequenceFrequency_Execute(COMMAND_ARGS) {
-			*result = 0;
-			if (thisObj->IsActor() && static_cast<Actor*>(thisObj)->GetLifeState() == ACTOR_LIFE_STATE::DYING) [[unlikely]]
+			arResult.Reset();
+			if (apCallerRef->IsActor() && static_cast<Actor*>(apCallerRef)->GetLifeState() == ACTOR_LIFE_STATE::DYING) [[unlikely]]
 				return true;
 
-			NiPointer<NiAVObject> spRoot = thisObj->Get3D();
+			NiPointer<NiAVObject> spRoot = apCallerRef->Get3D();
 			if (!spRoot) [[unlikely]]
 				return true;
 
@@ -1913,14 +1913,14 @@ namespace JIPFixes {
 						if (pSeq) [[likely]]
 							pSeq->m_fFrequency = fFrequency;
 					}
-					*result = 1;
+					arResult.dVal = 1;
 				}
 				else {
 					for (uint32_t i = 0; i < uiCount; ++i) {
 						NiControllerSequence* pSeq = spMgr->GetSequenceAt(i);
 						if (pSeq && StrEqualCI(pSeq->GetName().c_str(), cSequenceName)) {
 							pSeq->m_fFrequency = fFrequency;
-							*result = 1;
+							arResult.dVal = 1;
 							break;
 						}
 					}
@@ -1949,7 +1949,7 @@ namespace JIPFixes {
 		}
 
 		bool Cmd_SetPosEx_Execute(COMMAND_ARGS) {
-			if (thisObj != PlayerCharacter::GetSingleton())
+			if (apCallerRef != PlayerCharacter::GetSingleton())
 				return SetPosEx(PASS_COMMAND_ARGS);
 
 			NiPoint3 kPosition;
@@ -1960,12 +1960,12 @@ namespace JIPFixes {
 					case 1:
 						{
 							__m128 kPosVec = reinterpret_cast<__m128&>(kPosition);
-							__m128 kTranslatedPosVec = GetTranslatedPos(thisObj, kPosVec);
+							__m128 kTranslatedPosVec = GetTranslatedPos(apCallerRef, kPosVec);
 							kFinalPos = { kTranslatedPosVec.m128_f32[0], kTranslatedPosVec.m128_f32[1], kTranslatedPosVec.m128_f32[2] };
 						}
 						break;
 					case 2:
-						kFinalPos += thisObj->GetPosition();
+						kFinalPos += apCallerRef->GetPosition();
 						break;
 					default:
 						break;
@@ -1973,20 +1973,20 @@ namespace JIPFixes {
 
 				TESObjectCELL* pTargetCell = TES::GetSingleton()->GetCellForPoint(kFinalPos);
 				if (pTargetCell) {
-					thisObj->SetLocationOnReference(kFinalPos);
-					thisObj->Update3DPosition();
+					apCallerRef->SetLocationOnReference(kFinalPos);
+					apCallerRef->Update3DPosition();
 				}
 				else {
 					PlayerCharacter::PositionRequest* pPosRequest = new PlayerCharacter::PositionRequest();
-					TESObjectCELL* pCell = thisObj->GetParentCell();
-					TESWorldSpace* pWorld = thisObj->GetWorldSpace();
+					TESObjectCELL* pCell = apCallerRef->GetParentCell();
+					TESWorldSpace* pWorld = apCallerRef->GetWorldSpace();
 					if (pWorld)
 						pPosRequest->pWorld = pWorld;
 					else if (pCell && pCell->GetInterior())
 						pPosRequest->pInterior = pCell;
 					pPosRequest->bResetWeather = true;
 					pPosRequest->kPos = kFinalPos;
-					pPosRequest->kRot = thisObj->GetRotation();
+					pPosRequest->kRot = apCallerRef->GetRotation();
 					PlayerCharacter::GetSingleton()->RequestPositionPlayer(pPosRequest);
 					Interface::CloseConsole();
 				}
@@ -2432,19 +2432,19 @@ namespace JIPFixes {
 		static pfnScriptCompile_t Cmd_Search_Org_Parse = nullptr;
 		static bool Cmd_Search_JG_Parse(COMMAND_ARGS_COMPILE) {
 			// Replace "" with " " because obsnig is stupid and doesn't allow empty strings as params
-			const char* pText = lineBuf->cInput;
+			const char* pText = apLine->cInput;
 			char cNewText[512] = { 0 };
 			uint32_t uiNewTextLen = 0;
-			for (uint32_t i = 0; i < lineBuf->uiInputSize; i++) {
+			for (uint32_t i = 0; i < apLine->uiInputSize; i++) {
 				cNewText[uiNewTextLen++] = pText[i];
 				if (pText[i] == '"' && pText[i + 1] == '"') {
 					cNewText[uiNewTextLen] = ' ';
 					uiNewTextLen++;
 				}
 			}
-			strcpy_s(lineBuf->cInput, cNewText);
-			lineBuf->uiInputSize = uiNewTextLen;
-			return Cmd_Search_Org_Parse(numParams, paramInfo, lineBuf, scriptBuf);
+			strcpy_s(apLine->cInput, cNewText);
+			apLine->uiInputSize = uiNewTextLen;
+			return Cmd_Search_Org_Parse(ausParamCount, apParameters, apLine, apCompileData);
 		}
 #endif
 
@@ -2470,7 +2470,7 @@ namespace JIPFixes {
 		static bool* pbHUDCursorMode = nullptr;
 
 		static bool Cmd_GetCursorPos_Execute(COMMAND_ARGS) {
-			*result = 0;
+			arResult.Reset();
 			char cAxis;
 			BOOL bUICoordinates = FALSE;
 			if (ExtractArgsEx(EXTRACT_ARGS_EX, &cAxis, &bUICoordinates)) {
@@ -2479,14 +2479,14 @@ namespace JIPFixes {
 					const float fUIPixelSize = *reinterpret_cast<float*>(0x11D8A48);
 					fCursorPos *= fUIPixelSize;
 				}
-				*result = fCursorPos;
+				arResult.dVal = fCursorPos;
 			}
 
 			return true;
 		}
 
 		static bool Cmd_SetCursorPos_Execute(COMMAND_ARGS) {
-			*result = 0;
+			arResult.Reset();
 			float fPosX, fPosY;
 			BOOL bUICoordinates = FALSE;
 			InterfaceManager* pUIMgr = InterfaceManager::GetSingleton();
@@ -2502,7 +2502,7 @@ namespace JIPFixes {
 				pUIMgr->cursorY = fPosY;
 				pUIMgr->cursor->GetModel()->m_kLocal.m_kTranslate.x = (fPosX * fUIPixelSize) - fScreenWidth;
 				pUIMgr->cursor->GetModel()->m_kLocal.m_kTranslate.z = fScreenHeight - (fPosY * fUIPixelSize);
-				*result = 1;
+				arResult.dVal = 1;
 			}
 
 			return true;
@@ -2541,7 +2541,7 @@ namespace JIPFixes {
 #ifdef GAME
 		STACK_FRAME_OPT_ENABLE
 		static bool Cmd_GetPCCanUsePowerArmor_Eval(COMMAND_ARGS_EVAL) {
-			*result = PlayerCharacter::GetSingleton()->bCanUsePowerArmor;
+			arResult.dVal = PlayerCharacter::GetSingleton()->bCanUsePowerArmor;
 			return true;
 		}
 		STACK_FRAME_OPT_RESET

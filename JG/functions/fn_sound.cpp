@@ -20,7 +20,7 @@ static SPEC_NOINLINE void __fastcall RemoveSoundExtra(NiAVObject* apObject, uint
 }
 
 bool Cmd_StopSoundAlt_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESSound* pSoundForm = nullptr;
 	TESObjectREFR* pSourceRef = nullptr;
 	float fFadeOutTime = -1.f;
@@ -50,7 +50,7 @@ bool Cmd_StopSoundAlt_Execute(COMMAND_ARGS) {
 
 				RemoveSoundExtra(spObject, pSound->GetID());
 
-				*result = 1;
+				arResult.dVal = 1;
 			}
 		}
 	}
@@ -58,7 +58,7 @@ bool Cmd_StopSoundAlt_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_StopSoundLooping_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESSound* pSoundForm = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSoundForm) && pSoundForm && IS_TYPE(pSoundForm, TESSound)) {
 		BSAudioManager* pMgr = BSAudioManager::GetSingleton();
@@ -75,7 +75,7 @@ bool Cmd_StopSoundLooping_Execute(COMMAND_ARGS) {
 
 			BSSoundHandle hSound(pSound->GetID());
 			hSound.Stop();
-			*result = 1;
+			arResult.dVal = 1;
 		}
 	}
 
@@ -83,12 +83,12 @@ bool Cmd_StopSoundLooping_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_PlaySoundFade_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	TESSound* pSoundForm = nullptr;
 	float fTime = -1.f;
 	uint32_t uiSeekPos = 0;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSoundForm, &fTime, &uiSeekPos) && pSoundForm && IS_TYPE(pSoundForm, TESSound)) {
-		TESObjectREFR* pRef = thisObj;
+		TESObjectREFR* pRef = apCallerRef;
 		if (!pRef)
 			pRef = PlayerCharacter::GetSingleton();
 
@@ -108,7 +108,7 @@ bool Cmd_PlaySoundFade_Execute(COMMAND_ARGS) {
 				else
 					hSound.Play(false);
 
-				*result = 1;
+				arResult.dVal = 1;
 			}
 		}
 	}
@@ -116,7 +116,7 @@ bool Cmd_PlaySoundFade_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_PlaySoundFile_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	BOOL bForce = FALSE;
 	BOOL bLoop = FALSE;
@@ -124,19 +124,19 @@ bool Cmd_PlaySoundFile_Execute(COMMAND_ARGS) {
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath, &bForce, &bLoop, &bPlayInMainMenu) && cPath[0]) {
 		const FalloutAudioMedia::Type eType = bPlayInMainMenu > 0 ? FalloutAudioMedia::Type::MAIN_MENU : FalloutAudioMedia::Type::SPECIAL;
 		FalloutAudioMedia::MediaOpen(eType, cPath, 1000, bLoop, bForce, 0.f, 0);
-		*result = 1;
+		arResult.dVal = 1;
 	}
 	return true;
 }
 
 bool Cmd_StopSoundFile_Execute(COMMAND_ARGS) {
 	FalloutAudioMedia::MediaClose();
-	*result = 1;
+	arResult.dVal = 1;
 	return true;
 }
 
 bool Cmd_PlaySoundFromPath_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	float fFadeInTime = -1.f;
 	BOOL bVoice = FALSE;
@@ -161,14 +161,14 @@ bool Cmd_PlaySoundFromPath_Execute(COMMAND_ARGS) {
 			else
 				hSound.FadeInPlay(fFadeInTime * 1000);
 
-			*result = 1;
+			arResult.dVal = 1;
 		}
 	}
 	return true;
 }
 
 bool Cmd_PlaySound3DFromPath_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	float fFadeInTime = -1.f;
 	BOOL bVoice = FALSE;
@@ -176,7 +176,7 @@ bool Cmd_PlaySound3DFromPath_Execute(COMMAND_ARGS) {
 	BOOL bDontCache = FALSE;
 	uint32_t uiSeekPos = 0;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath, &fFadeInTime, &bVoice, &bLoop, &bDontCache, &uiSeekPos) && cPath[0]) {
-		const TESObjectREFR* pRef = thisObj ? thisObj : PlayerCharacter::GetSingleton();
+		const TESObjectREFR* pRef = apCallerRef ? apCallerRef : PlayerCharacter::GetSingleton();
 
 		NiAVObject* pRef3D = pRef->Get3DVerySimple();
 		if (pRef3D) {
@@ -198,7 +198,7 @@ bool Cmd_PlaySound3DFromPath_Execute(COMMAND_ARGS) {
 				else
 					hSound.FadeInPlay(fFadeInTime * 1000);
 
-				*result = 1;
+				arResult.dVal = 1;
 			}
 		}
 	}
@@ -206,7 +206,7 @@ bool Cmd_PlaySound3DFromPath_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_StopSoundFromPath_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	float fFadeOutTime = -1.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath, &fFadeOutTime) && cPath[0]) {
@@ -225,7 +225,7 @@ bool Cmd_StopSoundFromPath_Execute(COMMAND_ARGS) {
 					hSound.Stop();
 				else
 					hSound.FadeOutAndRelease(fFadeOutTime * 1000);
-				*result = 1;
+				arResult.dVal = 1;
 			}
 		}
 	}
@@ -233,11 +233,11 @@ bool Cmd_StopSoundFromPath_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_StopSound3DFromPath_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	float fFadeOutTime = -1.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath, &fFadeOutTime) && cPath[0]) {
-		const TESObjectREFR* pRef = thisObj ? thisObj : PlayerCharacter::GetSingleton();
+		const TESObjectREFR* pRef = apCallerRef ? apCallerRef : PlayerCharacter::GetSingleton();
 
 		BSAudioManager* pMgr = BSAudioManager::GetSingleton();
 
@@ -267,7 +267,7 @@ bool Cmd_StopSound3DFromPath_Execute(COMMAND_ARGS) {
 
 				RemoveSoundExtra(spObject, pSound->GetID());
 
-				*result = 1;
+				arResult.dVal = 1;
 			}
 		}
 	}
@@ -275,7 +275,7 @@ bool Cmd_StopSound3DFromPath_Execute(COMMAND_ARGS) {
 }
 
 bool Cmd_IsSoundPlayingFromPath_Execute(COMMAND_ARGS) {
-	*result = 0;
+	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	TESObjectREFR* pRef = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath, &pRef) && cPath[0]) {
@@ -290,7 +290,7 @@ bool Cmd_IsSoundPlayingFromPath_Execute(COMMAND_ARGS) {
 			while (kIter) {
 				pMgr->kPlayingSounds.GetNext(kIter, uiKey, pSound);
 				if (pSound && _stricmp(pSound->GetFileName(), cPath) == 0) {
-					*result = 1;
+					arResult.dVal = 1;
 					return true;
 				}
 			}
@@ -307,7 +307,7 @@ bool Cmd_IsSoundPlayingFromPath_Execute(COMMAND_ARGS) {
 					continue;
 
 				if (pMgr->kPlayingSounds.GetAt(uiKey, pSound) && pSound && _stricmp(pSound->GetFileName(), cPath) == 0) {
-					*result = 1;
+					arResult.dVal = 1;
 					return true;
 				}
 			}

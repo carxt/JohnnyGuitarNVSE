@@ -481,7 +481,7 @@ struct NVSEArrayVarInterface
 	Array* (* CreateStringMap)(const char** keys, const NVSEArrayVarInterface::Element* values, uint32_t size, Script* callingScript);
 	Array* (* CreateMap)(const double* keys, const NVSEArrayVarInterface::Element* values, uint32_t size, Script* callingScript);
 
-	bool	(* AssignCommandResult)(Array* arr, double* dest);
+	bool	(* AssignCommandResult)(Array* arr, ScriptResult& dest);
 	void	(* SetElement)(Array* arr, const Element& key, const Element& value);
 	void	(* AppendElement)(Array* arr, const Element& value);
 
@@ -602,7 +602,7 @@ struct NVSEScriptInterface
 		NVSEArrayVarInterface::Element * result, uint8_t numArgs, ...);
 
 	uint32_t	(* GetFunctionParams)(Script* funcScript, uint8_t* paramTypesOut);
-	bool	(* ExtractArgsEx)(const ParamInfo * paramInfo, const uint8_t* scriptDataIn, uint32_t * scriptDataOffset, Script * scriptObj,
+	bool	(* ExtractArgsEx)(const ParamInfo * paramInfo, const uint8_t* scriptDataIn, uint32_t& scriptDataOffset, Script * scriptObj,
 		ScriptLocals * eventList, ...);
 	bool	(* ExtractFormatStringArgs)(uint32_t fmtStringPos, char* buffer, ParamInfo * paramInfo, void * scriptDataIn, 
 		uint32_t * scriptDataOffset, Script * scriptObj, ScriptLocals * eventList, uint32_t maxParams, ...);

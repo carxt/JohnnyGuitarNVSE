@@ -83,9 +83,38 @@ ASSERT_SIZE(Script, 0x54);
 ASSERT_SIZE(Script, 0x58);
 #endif
 
-#define COMMAND_ARGS			const ScriptParameter* paramInfo, const uint8_t* scriptData, TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* eventList, double* result, uint32_t* opcodeOffsetPtr
-#define COMMAND_ARGS_COMPILE	uint16_t numParams, const ScriptParameter* paramInfo, ScriptLine* lineBuf, ScriptCompileData* scriptBuf
-#define COMMAND_ARGS_EVAL		TESObjectREFR* thisObj, void* arg1, void* arg2, double* result
+union ScriptResult {
+	double		dVal = 0.0;
+	FormID		uiFormID;
+
+	constexpr operator bool() const noexcept { return dVal != 0.0; }
+
+	constexpr void SetForm(const TESForm* apForm) noexcept { uiFormID = apForm->GetFormID(); }
+
+	constexpr void Reset() noexcept { dVal = 0.0; }
+};
+ASSERT_SIZE(ScriptResult, sizeof(double));
+
+template<class T>
+concept ConditionParamValue = std::is_pointer_v<T> || ((std::integral<T> || std::is_enum_v<T>) && requires { sizeof(T) <= sizeof(uintptr_t); });
+
+union ConditionParameter {
+	void*		p = nullptr;
+	uint32_t	ui;
+	int32_t		i;
+
+	constexpr ConditionParameter(nullptr_t) noexcept : p(nullptr) {}
+	template<ConditionParamValue T>
+	constexpr ConditionParameter(const T aValue) noexcept : p(std::bit_cast<void*>(aValue)) {}
+
+	template<ConditionParamValue T>
+	constexpr T As() const noexcept { return *const_cast<T*>(reinterpret_cast<const T*>(&p)); }
+};
+ASSERT_SIZE(ConditionParameter, sizeof(uintptr_t));
+
+#define COMMAND_ARGS			const ScriptParameter* apParameters, const uint8_t* apScriptData, TESObjectREFR* apCallerRef, TESObjectREFR* apContainerRef, Script* apScript, ScriptLocals* apLocals, ScriptResult& arResult, uint32_t& arOffset
+#define COMMAND_ARGS_COMPILE	uint16_t ausParamCount, const ScriptParameter* apParameters, ScriptLine* apLine, ScriptCompileData* apCompileData
+#define COMMAND_ARGS_EVAL		TESObjectREFR* apCallerRef, const ConditionParameter aParam1, const ConditionParameter aParam2, ScriptResult& arResult
 
 using pfnScriptExecute_t	= bool(__cdecl*)(COMMAND_ARGS);
 using pfnScriptCompile_t	= bool(__cdecl*)(COMMAND_ARGS_COMPILE);
