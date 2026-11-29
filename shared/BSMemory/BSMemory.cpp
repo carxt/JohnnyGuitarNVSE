@@ -14,105 +14,28 @@
 
 namespace BSMemory {
 
-	// -------------------------------------------------------------------------
-	// Internal globals and functions
-	// -------------------------------------------------------------------------
+	struct MemoryManager;
+
 	static INIT_ONCE		kInitOnce = INIT_ONCE_STATIC_INIT;
-	static void*			pMemoryManager = nullptr;
-	static void* __fastcall	InitAllocator(void* apThis, void*, size_t size);
+	static MemoryManager*	pMemoryManager = nullptr;
+	static void* __fastcall	InitAllocator(MemoryManager* apThis, void*, size_t size);
 
 	static constexpr bool	ASSERT_EMPTY_FREES = false;
 
 	namespace CurrentMemManager {
-		static void*	(__thiscall* Allocate)(void* apThis, size_t size) = reinterpret_cast<decltype(Allocate)>(InitAllocator);
-		static void*	(__thiscall* ReAllocate)(void* apThis, void* ptr, size_t new_size) = nullptr;
-		static void		(__thiscall* Deallocate)(void* apThis, void* ptr) = nullptr;
-		static size_t	(__thiscall* Size)(void* apThis, void* ptr) = nullptr;
 
-		static inline uint32_t GetMaxAllocSize() { return 0xFFFFFFF; }
+		static void*	(__thiscall* Allocate)(MemoryManager* apThis, size_t size) = reinterpret_cast<decltype(Allocate)>(InitAllocator);
+		static void*	(__thiscall* ReAllocate)(MemoryManager* apThis, void* ptr, size_t new_size) = nullptr;
+		static void		(__thiscall* Deallocate)(MemoryManager* apThis, void* ptr) = nullptr;
+		static size_t	(__thiscall* Size)(MemoryManager* apThis, void* ptr) = nullptr;
+
+		static constexpr uint32_t GetMaxAllocSize() { return 0xFFFFFFF; }
+
 	}
 
-	// -------------------------------------------------------------------------
-	// Functions made to be used by the user
-	// They are also used to replace new and delete operators
-	// -------------------------------------------------------------------------
-	__declspec(allocator) __declspec(restrict) void* __cdecl malloc(size_t size) {
-		assert(size <= CurrentMemManager::GetMaxAllocSize());
+}
 
-		return CurrentMemManager::Allocate(pMemoryManager, size);
-	}
-
-	__declspec(allocator) __declspec(restrict) void* __cdecl calloc(size_t num, size_t size) {
-		const size_t stSize = num * size;
-
-		void* pMemory = malloc(stSize);
-		assert(pMemory);
-
-		if (pMemory)
-			memset(pMemory, 0, stSize);
-
-		return pMemory;
-	}
-
-	__declspec(allocator) __declspec(restrict) void* __cdecl aligned_alloc(size_t alignment, size_t size) {
-		assert(alignment > 0 && alignment <= UINT8_MAX);
-
-		uint8_t* pMemory = static_cast<uint8_t*>(malloc(size + alignment));
-		const uint8_t ucAlignment = reinterpret_cast<uint8_t&>(alignment);
-		const uint8_t ucFinalAlignment = ucAlignment - (reinterpret_cast<uint8_t>(pMemory) & (ucAlignment - 1));
-		pMemory[ucFinalAlignment - 1] = ucFinalAlignment;
-		return &pMemory[ucFinalAlignment];
-	}
-
-	__declspec(allocator) __declspec(restrict) void* __cdecl realloc(void* ptr, size_t new_size) {
-		assert(pMemoryManager);
-		assert(new_size <= CurrentMemManager::GetMaxAllocSize());
-
-		return CurrentMemManager::ReAllocate(pMemoryManager, ptr, new_size);
-	}
-
-	__declspec(noalias) void __cdecl free(void* ptr) {
-		assert(pMemoryManager);
-
-		if (!ptr) {
-			assert(!ASSERT_EMPTY_FREES);
-			return;
-		}
-
-		CurrentMemManager::Deallocate(pMemoryManager, ptr);
-	}
-
-	__declspec(noalias) void __cdecl free_sized(void* ptr, size_t size) {
-		free(ptr);
-	}
-
-	__declspec(noalias) void __cdecl aligned_free(void* ptr) {
-		assert(pMemoryManager);
-
-		if (!ptr) {
-			assert(!ASSERT_EMPTY_FREES);
-			return;
-		}
-
-		uint8_t* pMemory = static_cast<uint8_t*>(ptr);
-		pMemory = pMemory - pMemory[-1];
-		free(pMemory);
-	}
-
-	__declspec(noalias) void __cdecl free_aligned_sized(void* ptr, size_t alignment, size_t size) {
-		return aligned_free(ptr);
-	}
-
-	__declspec(noalias) size_t __cdecl msize(void* ptr) {
-		assert(pMemoryManager);
-
-		return CurrentMemManager::Size(pMemoryManager, ptr);
-	}
-
-	// -------------------------------------------------------------------------
-	// Functions made to initialize the allocator
-	// Compatible with both game and GECK
-	// -------------------------------------------------------------------------
+namespace BSMemory {
 
 	// This function is used to create process's heap if it doesn't exist
 	// It's possible to load the plugin before program is even initialized (Game's NVSEPlugin_Preload and GECK's NVSEPlugin_Query/Load run before CRT initialization)
@@ -150,7 +73,7 @@ namespace BSMemory {
 		constexpr uint32_t uiMatchPattern = 0x56413F2E;
 		if (*reinterpret_cast<uint32_t*>(0xEB6610) == uiMatchPattern) {
 			// GECK
-			pMemoryManager					= reinterpret_cast<void*>(0xF21B5C);
+			pMemoryManager					= reinterpret_cast<MemoryManager*>(0xF21B5C);
 			CurrentMemManager::Allocate		= reinterpret_cast<decltype(CurrentMemManager::Allocate)>(0x8540A0);
 			CurrentMemManager::ReAllocate	= reinterpret_cast<decltype(CurrentMemManager::ReAllocate)>(0x8543B0);
 			CurrentMemManager::Deallocate	= reinterpret_cast<decltype(CurrentMemManager::Deallocate)>(0x8542C0);
@@ -159,7 +82,7 @@ namespace BSMemory {
 		}
 		else {
 			// Game
-			pMemoryManager					= reinterpret_cast<void*>(0x11F6238);
+			pMemoryManager					= reinterpret_cast<MemoryManager*>(0x11F6238);
 			CurrentMemManager::Allocate		= reinterpret_cast<decltype(CurrentMemManager::Allocate)>(0xAA3E40);
 			CurrentMemManager::ReAllocate	= reinterpret_cast<decltype(CurrentMemManager::ReAllocate)>(0xAA4150);
 			CurrentMemManager::Deallocate	= reinterpret_cast<decltype(CurrentMemManager::Deallocate)>(0xAA4060);
@@ -170,14 +93,92 @@ namespace BSMemory {
 		return TRUE;
 	}
 
+	static void* __fastcall InitAllocator(MemoryManager* apThis, void*, size_t size) {
+		initialize();
+		return CurrentMemManager::Allocate(pMemoryManager, size);
+	}
+
+}
+
+namespace BSMemory {
+
 	__declspec(noinline) bool initialize() {
 		return InitOnceExecuteOnce(&kInitOnce, BSAllocatorInitializer, nullptr, nullptr);
 	}
 
-	static void* __fastcall InitAllocator(void* apThis, void*, size_t size) {
-		initialize();
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl malloc(size_t size) {
+		assert(size <= CurrentMemManager::GetMaxAllocSize());
+
 		return CurrentMemManager::Allocate(pMemoryManager, size);
 	}
+
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl calloc(size_t num, size_t size) {
+		const size_t stSize = num * size;
+
+		void* pMemory = malloc(stSize);
+		assert(pMemory);
+
+		if (pMemory)
+			memset(pMemory, 0, stSize);
+
+		return pMemory;
+	}
+
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl aligned_alloc(size_t alignment, size_t size) {
+		assert(alignment > 0 && alignment <= UINT8_MAX);
+
+		uint8_t* pMemory = static_cast<uint8_t*>(malloc(size + alignment));
+		const uint8_t ucAlignment = reinterpret_cast<uint8_t&>(alignment);
+		const uint8_t ucFinalAlignment = ucAlignment - (reinterpret_cast<uint8_t>(pMemory) & (ucAlignment - 1));
+		pMemory[ucFinalAlignment - 1] = ucFinalAlignment;
+		return &pMemory[ucFinalAlignment];
+	}
+
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl realloc(void* ptr, size_t new_size) {
+		assert(pMemoryManager);
+		assert(new_size <= CurrentMemManager::GetMaxAllocSize());
+
+		return CurrentMemManager::ReAllocate(pMemoryManager, ptr, new_size);
+	}
+
+	__declspec(noinline) __declspec(noalias) void __cdecl free(void* ptr) {
+		assert(pMemoryManager);
+
+		if (!ptr) {
+			assert(!ASSERT_EMPTY_FREES);
+			return;
+		}
+
+		CurrentMemManager::Deallocate(pMemoryManager, ptr);
+	}
+
+	__declspec(noalias) void __cdecl free_sized(void* ptr, size_t size) {
+		free(ptr);
+	}
+
+	__declspec(noinline) __declspec(noalias) void __cdecl aligned_free(void* ptr) {
+		assert(pMemoryManager);
+
+		if (!ptr) {
+			assert(!ASSERT_EMPTY_FREES);
+			return;
+		}
+
+		uint8_t* pMemory = static_cast<uint8_t*>(ptr);
+		pMemory = pMemory - pMemory[-1];
+		free(pMemory);
+	}
+
+	__declspec(noalias) void __cdecl free_aligned_sized(void* ptr, size_t alignment, size_t size) {
+		return aligned_free(ptr);
+	}
+
+	__declspec(noinline) __declspec(noalias)size_t __cdecl msize(void* ptr) {
+		assert(pMemoryManager);
+
+		return CurrentMemManager::Size(pMemoryManager, ptr);
+	}
+
 }
 
 #pragma optimize("", on)
