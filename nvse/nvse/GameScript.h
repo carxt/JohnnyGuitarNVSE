@@ -63,19 +63,3 @@ struct QuestStageItem
 	uint32_t			logDate;		// 64
 	TESQuest		* owningQuest;	// 68;
 };
-
-// 41C
-struct ScriptLineBuffer
-{
-	static const uint32_t	kBufferSize = 0x200;
-
-	uint32_t				lineNumber;			// 000 counts blank lines too
-	char				paramText[0x200];	// 004 portion of line text following command
-	uint32_t				paramTextLen;		// 204
-	uint32_t				lineOffset;			// 208
-	uint8_t				dataBuf[0x200];		// 20C
-	uint32_t				dataOffset;			// 40C
-	uint32_t				cmdOpcode;			// 410 not initialized. Opcode of command being parsed
-	uint32_t				callingRefIndex;	// 414 not initialized. Zero if cmd not invoked with dot syntax
-	uint32_t				unk418;				// 418
-};

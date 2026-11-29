@@ -49,8 +49,8 @@
 #include <span>
 #include <mutex>
 
-inline Cmd_Execute Cmd_HighLightBodyPart = reinterpret_cast<Cmd_Execute>(0x5BB570);
-inline Cmd_Execute Cmd_DeactivateAllHighlights = reinterpret_cast<Cmd_Execute>(0x5BB6C0);
+inline pfnScriptExecute_t Cmd_HighLightBodyPart = reinterpret_cast<pfnScriptExecute_t>(0x5BB570);
+inline pfnScriptExecute_t Cmd_DeactivateAllHighlights = reinterpret_cast<pfnScriptExecute_t>(0x5BB6C0);
 
 #define NUM_ARGS *((uint8_t*)scriptData + *opcodeOffsetPtr)
 

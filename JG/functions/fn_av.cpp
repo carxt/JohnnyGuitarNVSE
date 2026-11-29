@@ -2,13 +2,13 @@
 #include "Bethesda/Actor.hpp"
 #include "Bethesda/Interface.hpp"
 
-inline Cmd_Execute Cmd_GetAV		= reinterpret_cast<Cmd_Execute>(0x5BD8A0);
-inline Cmd_Execute Cmd_SetAV		= reinterpret_cast<Cmd_Execute>(0x5BDCD0);
-inline Cmd_Execute Cmd_ForceAV		= reinterpret_cast<Cmd_Execute>(0x5BE190);
-inline Cmd_Execute Cmd_ModAV		= reinterpret_cast<Cmd_Execute>(0x5BDE40);
-inline Cmd_Execute Cmd_DamageAV		= reinterpret_cast<Cmd_Execute>(0x5BDF20);
-inline Cmd_Execute Cmd_RestoreAV	= reinterpret_cast<Cmd_Execute>(0x5BE080);
-inline Cmd_Execute Cmd_GetBaseAV	= reinterpret_cast<Cmd_Execute>(0x5BE6E0);
+inline pfnScriptExecute_t Cmd_GetAV		= reinterpret_cast<pfnScriptExecute_t>(0x5BD8A0);
+inline pfnScriptExecute_t Cmd_SetAV		= reinterpret_cast<pfnScriptExecute_t>(0x5BDCD0);
+inline pfnScriptExecute_t Cmd_ForceAV	= reinterpret_cast<pfnScriptExecute_t>(0x5BE190);
+inline pfnScriptExecute_t Cmd_ModAV		= reinterpret_cast<pfnScriptExecute_t>(0x5BDE40);
+inline pfnScriptExecute_t Cmd_DamageAV	= reinterpret_cast<pfnScriptExecute_t>(0x5BDF20);
+inline pfnScriptExecute_t Cmd_RestoreAV	= reinterpret_cast<pfnScriptExecute_t>(0x5BE080);
+inline pfnScriptExecute_t Cmd_GetBaseAV	= reinterpret_cast<pfnScriptExecute_t>(0x5BE6E0);
 
 bool Cmd_GetThresholdedActorValue_Eval(COMMAND_ARGS_EVAL) {
 	*result = 0;

@@ -1,10 +1,10 @@
 #pragma once
 
+#include "Bethesda/Script.hpp"
+
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
-struct ScriptLineBuffer;
-struct ScriptBuffer;
 struct PluginInfo;
 
 // for IsInventoryObjectType list, see GameForms.h
@@ -103,19 +103,8 @@ enum CommandReturnType : uint8_t
 	kRetnType_Max
 };
 
-struct CommandInfo;
-
-struct ParamInfo
-{
-	const char	* typeStr;	// can also be used to name the arg
-	uint32_t		typeID;		// ParamType
-	uint32_t		isOptional;	// do other bits do things?
-};
-
-#define COMMAND_ARGS		ParamInfo * paramInfo, void * scriptData, TESObjectREFR * thisObj, TESObjectREFR * containingObj, Script * scriptObj, ScriptLocals * eventList, double * result, uint32_t * opcodeOffsetPtr
-#define COMMAND_ARGS_EX		ParamInfo *paramInfo, void *scriptData, uint32_t *opcodeOffsetPtr, Script *scriptObj, ScriptLocals *eventList
+#define COMMAND_ARGS_EX		const ScriptParameter *paramInfo, const uint8_t *scriptData, uint32_t *opcodeOffsetPtr, Script *scriptObj, ScriptLocals *eventList
 #define PASS_COMMAND_ARGS	paramInfo, scriptData, thisObj, containingObj, scriptObj, eventList, result, opcodeOffsetPtr
-#define COMMAND_ARGS_EVAL	TESObjectREFR * thisObj, void * arg1, void * arg2, double * result
 #define PASS_CMD_ARGS_EVAL	thisObj, arg1, arg2, result
 #define EXTRACT_ARGS_EX		paramInfo, scriptData, opcodeOffsetPtr, scriptObj, eventList
 #define PASS_FMTSTR_ARGS	paramInfo, scriptData, opcodeOffsetPtr, scriptObj, eventList
@@ -123,13 +112,13 @@ struct ParamInfo
 
 consteval uint16_t GetParamCount(nullptr_t) { return 0; }
 template <uint16_t N>
-consteval uint16_t GetParamCount(const ParamInfo(&data)[N]) { return N; }
+consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 
-//Macro to make CommandInfo definitions a bit less tedious
+//Macro to make ScriptFunction definitions a bit less tedious
 
 #define DEFINE_CMD_FULL(name, altName, description, refRequired, numParams, paramInfo, parser) \
 	extern bool Cmd_ ## name ## _Execute(COMMAND_ARGS); \
-	static const CommandInfo (kCommandInfo_ ## name) = { \
+	static const ScriptFunction (kCommandInfo_ ## name) = { \
 	#name, \
 	#altName, \
 	0, \
@@ -140,12 +129,13 @@ consteval uint16_t GetParamCount(const ParamInfo(&data)[N]) { return N; }
 	HANDLER(Cmd_ ## name ## _Execute), \
 	parser, \
 	nullptr, \
+	0, \
 	0 \
 	};
 
 #define DEFINE_CMD_FULL_VER(name, altName, description, refRequired, numParams, paramInfo, parser, major, minor, beta) \
 	extern bool Cmd_ ## name ## _ ## major ## _ ## minor ## _ ## beta ## _Execute(COMMAND_ARGS); \
-	static const CommandInfo (kCommandInfo_ ## name ## _ ## major ## _ ## minor ## _ ## beta) = { \
+	static const ScriptFunction (kCommandInfo_ ## name ## _ ## major ## _ ## minor ## _ ## beta) = { \
 	#name, \
 	#altName, \
 	0, \
@@ -156,6 +146,7 @@ consteval uint16_t GetParamCount(const ParamInfo(&data)[N]) { return N; }
 	HANDLER(Cmd_ ## name ## _ ## major ## _ ## minor ## _ ## beta ## _Execute), \
 	parser, \
 	nullptr, \
+	0, \
 	0 \
 	};
 
@@ -190,7 +181,7 @@ consteval uint16_t GetParamCount(const ParamInfo(&data)[N]) { return N; }
 #define DEFINE_CMD_ALT_COND_ANY(name, altName, description, refRequired, paramInfo, parser) \
 	extern bool Cmd_ ## name ## _Execute(COMMAND_ARGS); \
 	extern bool Cmd_ ## name ## _Eval(COMMAND_ARGS_EVAL); \
-	static const CommandInfo (kCommandInfo_ ## name) = { \
+	static const ScriptFunction (kCommandInfo_ ## name) = { \
 	#name,	\
 	#altName,		\
 	0,		\
@@ -201,7 +192,8 @@ consteval uint16_t GetParamCount(const ParamInfo(&data)[N]) { return N; }
 	HANDLER(Cmd_ ## name ## _Execute),	\
 	parser,	\
 	HANDLER_EVAL(Cmd_ ## name ## _Eval),	\
-	1	\
+	0,	\
+	0	\
 	};
 
 #define DEFINE_CMD_ALT_COND(name, altName, description, refRequired, paramInfo) \
@@ -216,14 +208,10 @@ consteval uint16_t GetParamCount(const ParamInfo(&data)[N]) { return N; }
 #define DEFINE_CMD_COND_PLUGIN(name, description, refRequired, paramInfo) \
 	DEFINE_CMD_ALT_COND_ANY(name, , description, refRequired, paramInfo, nullptr)
 
-using Cmd_Execute = bool (__cdecl*)(COMMAND_ARGS);
+
 inline bool __cdecl Cmd_Default_Execute(COMMAND_ARGS) { return true; }
-
-using Cmd_Parse = bool (__cdecl*)(uint32_t numParams, ParamInfo * paramInfo, ScriptLineBuffer * lineBuf, ScriptBuffer * scriptBuf);
-inline bool __cdecl Cmd_Default_Parse(uint32_t numParams, ParamInfo* paramInfo, ScriptLineBuffer* lineBuf, ScriptBuffer* scriptBuf) { return true; }
-inline const Cmd_Parse Cmd_Expression_Plugin_Parse = reinterpret_cast<Cmd_Parse>(0x08000000);
-
-using Cmd_Eval = bool (__cdecl*)(COMMAND_ARGS_EVAL);
+inline bool __cdecl Cmd_Default_Parse(COMMAND_ARGS_COMPILE) { return true; }
+inline const pfnScriptCompile_t Cmd_Expression_Plugin_Parse = reinterpret_cast<pfnScriptCompile_t>(0x08000000);
 inline bool __cdecl Cmd_Default_Eval(COMMAND_ARGS_EVAL) { return true; }
 
 
@@ -231,24 +219,6 @@ inline bool __cdecl Cmd_Default_Eval(COMMAND_ARGS_EVAL) { return true; }
 #define HANDLER(x)	x
 #define HANDLER_EVAL(x)	x
 #else
-#define HANDLER(x) reinterpret_cast<Cmd_Execute>(0x5CA000)
-#define HANDLER_EVAL(x)	reinterpret_cast<Cmd_Eval>(0x5BB810)
+#define HANDLER(x) reinterpret_cast<pfnScriptExecute_t>(0x5CA000)
+#define HANDLER_EVAL(x)	reinterpret_cast<pfnScriptCondition_t>(0x5BB810)
 #endif
-
-struct CommandInfo
-{
-	const char	* longName;		// 00
-	const char	* shortName;	// 04
-	uint32_t		opcode;			// 08
-	const char	* helpText;		// 0C
-	uint16_t		needsParent;	// 10
-	uint16_t		numParams;		// 12
-	const ParamInfo	* params;		// 14
-
-	// handlers
-	Cmd_Execute	execute;		// 18
-	Cmd_Parse	parse;			// 1C
-	Cmd_Eval	eval;			// 20
-
-	uint32_t		flags;			// 24		might be more than one field (reference to 25 as a byte)
-};

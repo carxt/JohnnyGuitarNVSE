@@ -890,7 +890,7 @@ namespace JIPFixes {
 
 	namespace CopyFaceGenFromFix {
 
-		static Cmd_Execute CopyFaceGenFrom = nullptr;
+		static pfnScriptExecute_t CopyFaceGenFrom = nullptr;
 
 		STACK_FRAME_OPT_ENABLE
 		static bool Cmd_CopyFaceGenFrom_Execute(COMMAND_ARGS) {
@@ -902,16 +902,16 @@ namespace JIPFixes {
 		STACK_FRAME_OPT_RESET
 
 		static void InitHooks() {
-			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kCopyFaceGenFrom));
+			ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kCopyFaceGenFrom));
 			if (pInfo) {
-				CopyFaceGenFrom = pInfo->execute;
-				pInfo->execute = Cmd_CopyFaceGenFrom_Execute;
+				CopyFaceGenFrom = pInfo->pfnExecute;
+				pInfo->pfnExecute = Cmd_CopyFaceGenFrom_Execute;
 			}
 		}
 	}
 
 	namespace SoundSourceFileFix {
-		static Cmd_Execute SetSoundSourceFile = nullptr;
+		static pfnScriptExecute_t SetSoundSourceFile = nullptr;
 
 		static bool Cmd_SetSoundSourceFile_Execute(COMMAND_ARGS) {
 			TESSound* pSound = nullptr;
@@ -922,10 +922,10 @@ namespace JIPFixes {
 		}
 
 		static void InitHooks() {
-			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetSoundSourceFile));
+			ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetSoundSourceFile));
 			if (pInfo) {
-				SetSoundSourceFile = pInfo->execute;
-				pInfo->execute = Cmd_SetSoundSourceFile_Execute;
+				SetSoundSourceFile = pInfo->pfnExecute;
+				pInfo->pfnExecute = Cmd_SetSoundSourceFile_Execute;
 			}
 		}
 
@@ -970,7 +970,7 @@ namespace JIPFixes {
 				return true;
 
 			int32_t iTargetObject = BIPED_OBJECT::NONE;
-			if (reinterpret_cast<uint8_t*>(scriptData)[*opcodeOffsetPtr - 2] && reinterpret_cast<uint8_t*>(scriptData)[*opcodeOffsetPtr]) {
+			if (scriptData[*opcodeOffsetPtr - 2] && scriptData[*opcodeOffsetPtr]) {
 				int32_t iArgSlot;
 				if (!ExtractArgsEx(EXTRACT_ARGS_EX, &iArgSlot))
 					return true;
@@ -1054,9 +1054,9 @@ namespace JIPFixes {
 
 		static void InitHooks() {
 			uiWeaponHasScope = JIPUtils::GetAddress(0x10058F10);
-			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kReloadEquippedModels));
+			ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kReloadEquippedModels));
 			if (pInfo) {
-				pInfo->execute = Cmd_ReloadEquippedModels_Execute;
+				pInfo->pfnExecute = Cmd_ReloadEquippedModels_Execute;
 			}
 		}
 	}
@@ -1452,15 +1452,15 @@ namespace JIPFixes {
 		static void InitHooks() {
 			uiJIPCreateExtraDataAddr = JIPUtils::GetAddress(0x10002A00);
 			{
-				CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kGetHotkeyItemRef));
+				ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kGetHotkeyItemRef));
 				if (pInfo) {
-					pInfo->execute = Cmd_GetHotkeyItemRef_Execute;
+					pInfo->pfnExecute = Cmd_GetHotkeyItemRef_Execute;
 				}
 			}
 			{
-				CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetHotkeyItemRef));
+				ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetHotkeyItemRef));
 				if (pInfo) {
-					pInfo->execute = Cmd_SetHotkeyItemRef_Execute;
+					pInfo->pfnExecute = Cmd_SetHotkeyItemRef_Execute;
 				}
 			}
 		}
@@ -1480,9 +1480,9 @@ namespace JIPFixes {
 		}
 
 		static void InitHooks() {
-			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kTriggerLightningFX));
+			ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kTriggerLightningFX));
 			if (pInfo) {
-				pInfo->execute = Cmd_TriggerLightningFX_Execute;
+				pInfo->pfnExecute = Cmd_TriggerLightningFX_Execute;
 			}
 		}
 	}
@@ -1618,21 +1618,21 @@ namespace JIPFixes {
 
 		static void InitHooks() {
 			{
-				CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kLeveledListRemoveForm));
+				ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kLeveledListRemoveForm));
 				if (pInfo) {
-					pInfo->execute = Cmd_LeveledListRemoveForm_Execute;
+					pInfo->pfnExecute = Cmd_LeveledListRemoveForm_Execute;
 				}
 			}
 			{
-				CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kRemoveNthLevItem));
+				ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kRemoveNthLevItem));
 				if (pInfo) {
-					pInfo->execute = Cmd_RemoveNthLevItem_Execute;
+					pInfo->pfnExecute = Cmd_RemoveNthLevItem_Execute;
 				}
 			}
 			{
-				CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kLeveledListClear));
+				ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kLeveledListClear));
 				if (pInfo) {
-					pInfo->execute = Cmd_LeveledListClear_Execute;
+					pInfo->pfnExecute = Cmd_LeveledListClear_Execute;
 				}
 			}
 		}
@@ -1931,16 +1931,16 @@ namespace JIPFixes {
 		}
 
 		static void InitHooks() {
-			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetAnimSequenceFrequency));
+			ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetAnimSequenceFrequency));
 			if (pInfo) {
-				pInfo->execute = Cmd_SetAnimSequenceFrequency_Execute;
+				pInfo->pfnExecute = Cmd_SetAnimSequenceFrequency_Execute;
 			}
 		}
 	}
 
 	namespace BetterSetPosEx {
 
-		static Cmd_Execute SetPosEx;
+		static pfnScriptExecute_t SetPosEx;
 
 		static uint32_t uiGetTranslatedPosAddr;
 		static __m128 __fastcall GetTranslatedPos(TESObjectREFR* apReference, __m128& arPosition) {
@@ -2000,10 +2000,10 @@ namespace JIPFixes {
 		}
 
 		void InitHooks() {
-			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetPosEx));
+			ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetPosEx));
 			if (pInfo) {
-				SetPosEx = pInfo->execute;
-				pInfo->execute = Cmd_SetPosEx_Execute;
+				SetPosEx = pInfo->pfnExecute;
+				pInfo->pfnExecute = Cmd_SetPosEx_Execute;
 				uiGetTranslatedPosAddr = JIPUtils::GetAddress(0x100589C0);
 			}
 
@@ -2102,11 +2102,11 @@ namespace JIPFixes {
 #endif
 
 		static void InitHooks() {
-			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetOnDialogTopicEventHandler));
+			ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetOnDialogTopicEventHandler));
 			if (pInfo) {
-				HookUtils::SafeWrite32(reinterpret_cast<SIZE_T>(&pInfo->params[2].isOptional), 1);
+				HookUtils::SafeWrite32(reinterpret_cast<SIZE_T>(&pInfo->pParams[2].bOptional), 1);
 #ifdef GAME
-				pInfo->execute = Cmd_SetOnDialogTopicEventHandler_JG_Execute;
+				pInfo->pfnExecute = Cmd_SetOnDialogTopicEventHandler_JG_Execute;
 				
 				OnDialogTopicHandler = JGCreateEvent("OnDialogTopicHandler", 1, 1);
 				kGetResultScript.ReplaceCall(0x61F18B, &TESTopicInfoEx::GetResultScript);
@@ -2120,7 +2120,7 @@ namespace JIPFixes {
 	namespace RespawnDisableFix {
 
 #ifdef GAME
-		static Cmd_Execute ClearDeadActors = nullptr;
+		static pfnScriptExecute_t ClearDeadActors = nullptr;
 
 		static thread_local bool bSkipRespawning = false;
 
@@ -2148,13 +2148,13 @@ namespace JIPFixes {
 #endif
 
 		static void InitHooks() {
-			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kClearDeadActors));
+			ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kClearDeadActors));
 			if (pInfo) {
-				pInfo->params = kParams_OneOptionalInt;
-				pInfo->numParams = GetParamCount(kParams_OneOptionalInt);
+				pInfo->pParams = kParams_OneOptionalInt;
+				pInfo->usParamCount = GetParamCount(kParams_OneOptionalInt);
 #ifdef GAME
-				ClearDeadActors = pInfo->execute;
-				pInfo->execute = Cmd_ClearDeadActors_Execute;
+				ClearDeadActors = pInfo->pfnExecute;
+				pInfo->pfnExecute = Cmd_ClearDeadActors_Execute;
 
 				HookUtils::WriteRelCall(JIPUtils::GetAddress(0x10030C38), &HighProcessEx::FadeAndDisable);
 				HookUtils::PatchMemoryNop(JIPUtils::GetAddress(0x10030C3D), 2);
@@ -2166,7 +2166,7 @@ namespace JIPFixes {
 
 	namespace BetterSearch {
 
-		static ParamInfo kSearchParams[] =
+		static ScriptParameter kSearchParams[] =
 		{
 			{ "Query", SCRIPT_PARAM_TYPE::STRING, false },
 			{ "Form Type", SCRIPT_PARAM_TYPE::STRING, true },
@@ -2429,35 +2429,35 @@ namespace JIPFixes {
 			return true;
 		}
 
-		static Cmd_Parse Cmd_Search_Org_Parse = nullptr;
-		static bool Cmd_Search_JG_Parse(uint32_t numParams, ParamInfo* paramInfo, ScriptLineBuffer* lineBuf, ScriptBuffer* scriptBuf) {
+		static pfnScriptCompile_t Cmd_Search_Org_Parse = nullptr;
+		static bool Cmd_Search_JG_Parse(COMMAND_ARGS_COMPILE) {
 			// Replace "" with " " because obsnig is stupid and doesn't allow empty strings as params
-			const char* pText = lineBuf->paramText;
+			const char* pText = lineBuf->cInput;
 			char cNewText[512] = { 0 };
 			uint32_t uiNewTextLen = 0;
-			for (uint32_t i = 0; i < lineBuf->paramTextLen; i++) {
+			for (uint32_t i = 0; i < lineBuf->uiInputSize; i++) {
 				cNewText[uiNewTextLen++] = pText[i];
 				if (pText[i] == '"' && pText[i + 1] == '"') {
 					cNewText[uiNewTextLen] = ' ';
 					uiNewTextLen++;
 				}
 			}
-			strcpy_s(lineBuf->paramText, cNewText);
-			lineBuf->paramTextLen = uiNewTextLen;
+			strcpy_s(lineBuf->cInput, cNewText);
+			lineBuf->uiInputSize = uiNewTextLen;
 			return Cmd_Search_Org_Parse(numParams, paramInfo, lineBuf, scriptBuf);
 		}
 #endif
 
 		static void InitHooks() {
-			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSearch));
+			ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSearch));
 			if (pInfo) {
-				pInfo->params		= kSearchParams;
-				pInfo->numParams	= GetParamCount(kSearchParams);
+				pInfo->pParams		= kSearchParams;
+				pInfo->usParamCount	= GetParamCount(kSearchParams);
 
 #ifdef GAME
-				Cmd_Search_Org_Parse = pInfo->parse;
-				pInfo->execute = Cmd_Search_JG_Execute;
-				pInfo->parse = Cmd_Search_JG_Parse;
+				Cmd_Search_Org_Parse = pInfo->pfnCompile;
+				pInfo->pfnExecute = Cmd_Search_JG_Execute;
+				pInfo->pfnCompile = Cmd_Search_JG_Parse;
 #endif
 			}
 		}
@@ -2514,22 +2514,22 @@ namespace JIPFixes {
 			pbHUDCursorMode = reinterpret_cast<bool*>(JIPUtils::GetAddress(0x10076378));
 #endif
 			{
-				CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kGetCursorPos));
+				ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kGetCursorPos));
 				if (pInfo) {
-					pInfo->params = kParams_OneAxis_OneOptionalInt;
-					pInfo->numParams = GetParamCount(kParams_OneAxis_OneOptionalInt);
+					pInfo->pParams = kParams_OneAxis_OneOptionalInt;
+					pInfo->usParamCount = GetParamCount(kParams_OneAxis_OneOptionalInt);
 #ifdef GAME
-					pInfo->execute = Cmd_GetCursorPos_Execute;
+					pInfo->pfnExecute = Cmd_GetCursorPos_Execute;
 #endif
 				}
 			}
 			{
-				CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetCursorPos));
+				ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kSetCursorPos));
 				if (pInfo) {
-					pInfo->params = kParams_TwoFloats_OneOptionalInt;
-					pInfo->numParams = GetParamCount(kParams_TwoFloats_OneOptionalInt);
+					pInfo->pParams = kParams_TwoFloats_OneOptionalInt;
+					pInfo->usParamCount = GetParamCount(kParams_TwoFloats_OneOptionalInt);
 #ifdef GAME
-					pInfo->execute = Cmd_SetCursorPos_Execute;
+					pInfo->pfnExecute = Cmd_SetCursorPos_Execute;
 #endif
 				}
 			}
@@ -2548,12 +2548,12 @@ namespace JIPFixes {
 #endif
 
 		static void InitHooks() {
-			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kGetPCCanUsePowerArmor));
+			ScriptFunction* pInfo = const_cast<ScriptFunction*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kGetPCCanUsePowerArmor));
 			if (pInfo) {
 #ifdef GAME
-				pInfo->eval = Cmd_GetPCCanUsePowerArmor_Eval;
+				pInfo->pfnCondition = Cmd_GetPCCanUsePowerArmor_Eval;
 #else
-				pInfo->eval = reinterpret_cast<Cmd_Eval>(0x5BB810);
+				pInfo->pfnCondition = reinterpret_cast<pfnScriptCondition_t>(0x5BB810);
 #endif
 			}
 		}

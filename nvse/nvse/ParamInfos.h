@@ -3,83 +3,83 @@
 #include "CommandTable.h"
 #include "ScriptUtils.h"
 
-inline const ParamInfo kParams_OneInt_ThreeScriptVars[] = {
+inline const ScriptParameter kParams_OneInt_ThreeScriptVars[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
 };
 
-inline const ParamInfo kParams_OneInt[] = {
+inline const ScriptParameter kParams_OneInt[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_TwoInts[] = {
+inline const ScriptParameter kParams_TwoInts[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_TwoInts_OneOptionalInt[] = {
+inline const ScriptParameter kParams_TwoInts_OneOptionalInt[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneRef_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneRef_OneOptionalInt[] = {
 	{ "Target", SCRIPT_PARAM_TYPE::REFERENCE, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneOptionalInt[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneInt_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneInt_OneOptionalInt[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneFloat[] = {
+inline const ScriptParameter kParams_OneFloat[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 };
 
-inline const ParamInfo kParams_OneString[] = {
+inline const ScriptParameter kParams_OneString[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 };
 
-inline const ParamInfo kParams_OneOptionalString[] = {
+inline const ScriptParameter kParams_OneOptionalString[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 1 },
 };
 
-inline const ParamInfo kParams_OneString_TwoInts[] = {
+inline const ScriptParameter kParams_OneString_TwoInts[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_OneString_OneFloat[] = {
+inline const ScriptParameter kParams_OneString_OneFloat[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 };
 
-inline const ParamInfo kParams_OneString_OneOptionalFloat[] = {
+inline const ScriptParameter kParams_OneString_OneOptionalFloat[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 };
 
-inline const ParamInfo kParams_OneString_OneOptionalObjectRef[] = {
+inline const ScriptParameter kParams_OneString_OneOptionalObjectRef[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 1 },
 };
 
-inline const ParamInfo kParams_OneString_OneOptionalFloat_TwoOptionalInts[] = {
+inline const ScriptParameter kParams_OneString_OneOptionalFloat_TwoOptionalInts[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneString_OneOptionalFloat_ThreeOptionalInts[] = {
+inline const ScriptParameter kParams_OneString_OneOptionalFloat_ThreeOptionalInts[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
@@ -87,7 +87,7 @@ inline const ParamInfo kParams_OneString_OneOptionalFloat_ThreeOptionalInts[] = 
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneString_OneOptionalFloat_FourOptionalInts[] = {
+inline const ScriptParameter kParams_OneString_OneOptionalFloat_FourOptionalInts[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
@@ -96,7 +96,7 @@ inline const ParamInfo kParams_OneString_OneOptionalFloat_FourOptionalInts[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneString_OneOptionalFloat_FiveOptionalInts[] = {
+inline const ScriptParameter kParams_OneString_OneOptionalFloat_FiveOptionalInts[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
@@ -106,56 +106,56 @@ inline const ParamInfo kParams_OneString_OneOptionalFloat_FiveOptionalInts[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_TwoFloats[] = {
+inline const ScriptParameter kParams_TwoFloats[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 };
 
-inline const ParamInfo kParams_TwoFloats_OneOptionalInt[] = {
+inline const ScriptParameter kParams_TwoFloats_OneOptionalInt[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneObjectID[] = {
+inline const ScriptParameter kParams_OneObjectID[] = {
 	{ "Item", SCRIPT_PARAM_TYPE::INV_OBJECT, 0 },
 };
 
-inline const ParamInfo kParams_OneOptionalObjectID[] = {
+inline const ScriptParameter kParams_OneOptionalObjectID[] = {
 	{ "Item", SCRIPT_PARAM_TYPE::INV_OBJECT, 1 },
 };
 
-inline const ParamInfo kParams_OneInt_OneOptionalObjectID[] = {
+inline const ScriptParameter kParams_OneInt_OneOptionalObjectID[] = {
 	{ "Path Type", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::INV_OBJECT, 1 },
 };
 
-inline const ParamInfo kParams_OneObjectID_OneInt[] = {
+inline const ScriptParameter kParams_OneObjectID_OneInt[] = {
 	{ "Item", SCRIPT_PARAM_TYPE::INV_OBJECT, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_OneFloat_OneOptionalObjectID[] = {
+inline const ScriptParameter kParams_OneFloat_OneOptionalObjectID[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::INV_OBJECT, 1 },
 };
 
-inline const ParamInfo kParams_OneMagicItem_OneOptionalObjectID[] = {
+inline const ScriptParameter kParams_OneMagicItem_OneOptionalObjectID[] = {
 	{ "Magic Item", SCRIPT_PARAM_TYPE::MAGIC_ITEM, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::INV_OBJECT, 1 },
 };
 
-inline const ParamInfo kParams_OneInventoryItem_OneOptionalObjectID[] = {
+inline const ScriptParameter kParams_OneInventoryItem_OneOptionalObjectID[] = {
 	{ "Inv Item", SCRIPT_PARAM_TYPE::MAGIC_ITEM, 0 },
 	{ "Target Item", SCRIPT_PARAM_TYPE::INV_OBJECT, 1 },
 };
 
-inline const ParamInfo kParams_OneFormList_OneOptionalObjectID[] = {
+inline const ScriptParameter kParams_OneFormList_OneOptionalObjectID[] = {
 	{ "Form List", SCRIPT_PARAM_TYPE::FORM_LIST, 0 },
 	{ "Target Item", SCRIPT_PARAM_TYPE::INV_OBJECT, 1 },
 };
 
-inline const ParamInfo kParams_OneActorValue[] = {
+inline const ScriptParameter kParams_OneActorValue[] = {
 	{ "Actor Value", SCRIPT_PARAM_TYPE::ACTOR_VALUE, 0 },
 };
 
@@ -182,266 +182,266 @@ inline const ParamInfo kParams_OneActorValue[] = {
 	{ "Variable", SCRIPT_PARAM_TYPE::FLOAT, 1 }, \
 	{ "Variable", SCRIPT_PARAM_TYPE::FLOAT, 1 }
 
-inline const ParamInfo kParams_FormatString[21] = {
+inline const ScriptParameter kParams_FormatString[21] = {
 	FORMAT_STRING_PARAMS
 };
 
 #define SIZEOF_FMT_STRING_PARAMS 21
-#define NUM_PARAMS(paramInfoName) SIZEOF_ARRAY(paramInfoName, ParamInfo)
+#define NUM_PARAMS(paramInfoName) SIZEOF_ARRAY(paramInfoName, ScriptParameter)
 
-inline const ParamInfo kParams_OneActorRef[] = {
+inline const ScriptParameter kParams_OneActorRef[] = {
 	{ "Actor", SCRIPT_PARAM_TYPE::ACTOR, 0 },
 };
 
-inline const ParamInfo kParams_OneOptionalActorRef[] = {
+inline const ScriptParameter kParams_OneOptionalActorRef[] = {
 	{ "Actor", SCRIPT_PARAM_TYPE::ACTOR, 1 },
 };
 
-inline const ParamInfo kParams_Axis[] = {
+inline const ScriptParameter kParams_Axis[] = {
 	{ "Axis", SCRIPT_PARAM_TYPE::AXIS, 0 },
 };
 
-inline const ParamInfo kParams_OneAxis_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneAxis_OneOptionalInt[] = {
 	{ "Axis", SCRIPT_PARAM_TYPE::AXIS, 0 },
 	{ "Flag", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_FormList[] = {
+inline const ScriptParameter kParams_FormList[] = {
 	{ "Form List", SCRIPT_PARAM_TYPE::FORM_LIST, 0 },
 };
 
-inline const ParamInfo kParams_TwoStrings[] = {
+inline const ScriptParameter kParams_TwoStrings[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 };
 
-inline const ParamInfo kParams_OneObject[] = {
+inline const ScriptParameter kParams_OneObject[] = {
 	{ "Target Item", SCRIPT_PARAM_TYPE::TESOBJECT, 0 },
 };
 
-inline const ParamInfo kParams_OneOptionalObject[] = {
+inline const ScriptParameter kParams_OneOptionalObject[] = {
 	{ "Target Item", SCRIPT_PARAM_TYPE::TESOBJECT, 1 },
 };
 
-inline const ParamInfo kParams_OneString_OneOptionalObject[] = {
+inline const ScriptParameter kParams_OneString_OneOptionalObject[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::TESOBJECT, 1 },
 };
 
-inline const ParamInfo kParams_OneObject_OneOptionalObject[] = {
+inline const ScriptParameter kParams_OneObject_OneOptionalObject[] = {
 	{ "Target Item", SCRIPT_PARAM_TYPE::TESOBJECT, 0 },
 	{ "Object", SCRIPT_PARAM_TYPE::TESOBJECT, 1 },
 };
 
-inline const ParamInfo kParams_OneInt_OneOptionalObject[] = {
+inline const ScriptParameter kParams_OneInt_OneOptionalObject[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::TESOBJECT, 1 },
 };
 
-inline const ParamInfo kParams_SetEquippedFloat[] = {
+inline const ScriptParameter kParams_SetEquippedFloat[] = {
 	{ "Value", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Slot", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_FormList_Integer[] = {
+inline const ScriptParameter kParams_FormList_Integer[] = {
 	{ "Form List", SCRIPT_PARAM_TYPE::FORM_LIST, 0 },
 	{ "Index", SCRIPT_PARAM_TYPE::INTEGER, 0 }
 };
 
-inline const ParamInfo kParams_OneQuest[] = {
+inline const ScriptParameter kParams_OneQuest[] = {
 	{ "Quest", SCRIPT_PARAM_TYPE::QUEST, 0 },
 };
 
-inline const ParamInfo kParams_OneNPC[] = {
+inline const ScriptParameter kParams_OneNPC[] = {
 	{ "NPC", SCRIPT_PARAM_TYPE::NPC, 1 },
 };
 
-inline const ParamInfo kParams_OneOptionalObjectRef[] = {
+inline const ScriptParameter kParams_OneOptionalObjectRef[] = {
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 1 },
 };
 
-inline const ParamInfo kParams_OneInt_OneOptionalObjectRef[] = {
+inline const ScriptParameter kParams_OneInt_OneOptionalObjectRef[] = {
 	{ "Flag", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 1 },
 };
 
-inline const ParamInfo kParams_OneIndex_OneOptionalObjectRef[] = {
+inline const ScriptParameter kParams_OneIndex_OneOptionalObjectRef[] = {
 	{ "Index", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 1 },
 };
 
-inline const ParamInfo kParams_OnePackage_OneIndex_OneOptionalObjectRef[] = {
+inline const ScriptParameter kParams_OnePackage_OneIndex_OneOptionalObjectRef[] = {
 	{ "Package", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Index", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 1 },
 };
 
-inline const ParamInfo kParams_OneForm_OneOptionalObjectRef[] = {
+inline const ScriptParameter kParams_OneForm_OneOptionalObjectRef[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 1 },
 };
 
-inline const ParamInfo kParams_OneForm_OneInt[] = {
+inline const ScriptParameter kParams_OneForm_OneInt[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_TwoForms_OneInt[] = {
+inline const ScriptParameter kParams_TwoForms_OneInt[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_TwoForms_OneOptionalFloat[] = {
+inline const ScriptParameter kParams_TwoForms_OneOptionalFloat[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 };
 
-inline const ParamInfo kParams_OneForm[] = {
+inline const ScriptParameter kParams_OneForm[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 };
 
-inline const ParamInfo kParams_OneForm_OneFloat[] = {
+inline const ScriptParameter kParams_OneForm_OneFloat[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 };
 
-inline const ParamInfo kParams_OneForm_OneFloat_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneForm_OneFloat_OneOptionalInt[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneForm_OneOptionalForm[] = {
+inline const ScriptParameter kParams_OneForm_OneOptionalForm[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 1 },
 };
 
-inline const ParamInfo kParams_OneOptionalForm[] = {
+inline const ScriptParameter kParams_OneOptionalForm[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 1 },
 };
 
-inline const ParamInfo kParams_EquipItem[] = {
+inline const ScriptParameter kParams_EquipItem[] = {
 	{ "Item", SCRIPT_PARAM_TYPE::INV_OBJECT, 0 },
 	{ "Silent", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Lock Equip", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneFaction[] = {
+inline const ScriptParameter kParams_OneFaction[] = {
 	{ "Faction", SCRIPT_PARAM_TYPE::FACTION, 0 },
 };
 
-inline const ParamInfo kParams_OneOptionalActorBase[] = {
+inline const ScriptParameter kParams_OneOptionalActorBase[] = {
 	{ "Actor Base", SCRIPT_PARAM_TYPE::ACTOR_BASE, 1 },
 };
 
-inline const ParamInfo kParams_OneInt_OneOptionalActorBase[] = {
+inline const ScriptParameter kParams_OneInt_OneOptionalActorBase[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Actor Base", SCRIPT_PARAM_TYPE::ACTOR_BASE, 1 },
 };
 
-inline const ParamInfo kParams_OneReputation[] = {
+inline const ScriptParameter kParams_OneReputation[] = {
 	{ "Reputation", SCRIPT_PARAM_TYPE::REPUTATION, 0 },
 };
 
-inline const ParamInfo kParams_GetReputationFormIcon[] = {
+inline const ScriptParameter kParams_GetReputationFormIcon[] = {
 	{ "Reputation", SCRIPT_PARAM_TYPE::REPUTATION, 0 },
 	{ "Icon Type", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_SetReputationFormIcon[] = {
+inline const ScriptParameter kParams_SetReputationFormIcon[] = {
 	{ "Reputation", SCRIPT_PARAM_TYPE::REPUTATION, 0 },
 	{ "Icon Type", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Icon Path", SCRIPT_PARAM_TYPE::STRING, 0 },
 };
 
-inline const ParamInfo kParams_OneRace[] = {
+inline const ScriptParameter kParams_OneRace[] = {
 	{ "Race", SCRIPT_PARAM_TYPE::RACE, 0 },
 };
 
-inline const ParamInfo kParams_GenericForm[] = {
+inline const ScriptParameter kParams_GenericForm[] = {
 	{ "Which", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Containing Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Index", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_GenericDeleteForm[] = {
+inline const ScriptParameter kParams_GenericDeleteForm[] = {
 	{ "Which", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Containing Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Index", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_OneInt_OneForm[] = {
+inline const ScriptParameter kParams_OneInt_OneForm[] = {
 	{ "Index", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 };
 
-inline const ParamInfo kParams_AnyExpr[] = {
+inline const ScriptParameter kParams_AnyExpr[] = {
 	{ "Any Expression", kNVSEParamType_BasicType, 0 },
 };
 
-inline const ParamInfo kParams_OneString_ThreeFloats[] = {
+inline const ScriptParameter kParams_OneString_ThreeFloats[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 };
 
-inline const ParamInfo kParams_FourStrings[] = {
+inline const ScriptParameter kParams_FourStrings[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "X_Out", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Y_Out", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Z_Out", SCRIPT_PARAM_TYPE::STRING, 0 },
 };
 
-inline const ParamInfo kParams_TwoRefs_TwoStrings[] = {
+inline const ScriptParameter kParams_TwoRefs_TwoStrings[] = {
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 0 },
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 };
 
-inline const ParamInfo kParams_OneString_OneOptionalObjectID[] = {
+inline const ScriptParameter kParams_OneString_OneOptionalObjectID[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "ObjectID", SCRIPT_PARAM_TYPE::INV_OBJECT, 1 },
 };
 
-inline const ParamInfo kParams_OneForm_OneString[] = {
+inline const ScriptParameter kParams_OneForm_OneString[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 };
 
-inline const ParamInfo kParams_OneString_TwoOptionalInts[] = {
+inline const ScriptParameter kParams_OneString_TwoOptionalInts[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_TwoOptionalInts[] = {
+inline const ScriptParameter kParams_TwoOptionalInts[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_ThreeOptionalInts[] = {
+inline const ScriptParameter kParams_ThreeOptionalInts[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_ThreeOptionalFloats[] = {
+inline const ScriptParameter kParams_ThreeOptionalFloats[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 };
 
-inline const ParamInfo kParams_ar_SortEditor[] = {
+inline const ScriptParameter kParams_ar_SortEditor[] = {
 	{ "Array", kNVSEParamType_Array, 0 },
 	{ "Descending", kNVSEParamType_Number, 1 },
 };
 
-inline const ParamInfo kParams_TwoStrings_OneOptionalString_FourOptionalInts[] = {
+inline const ScriptParameter kParams_TwoStrings_OneOptionalString_FourOptionalInts[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 1 },
@@ -451,43 +451,43 @@ inline const ParamInfo kParams_TwoStrings_OneOptionalString_FourOptionalInts[] =
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneString_OneInt[] = {
+inline const ScriptParameter kParams_OneString_OneInt[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_OneInt_OneString[] = {
+inline const ScriptParameter kParams_OneInt_OneString[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 };
 
-inline const ParamInfo kParams_OneString_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneString_OneOptionalInt[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneString_ThreeOptionalInts[] = {
+inline const ScriptParameter kParams_OneString_ThreeOptionalInts[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneString_TwoOptionalInts_OneOptionalFloat[] = {
+inline const ScriptParameter kParams_OneString_TwoOptionalInts_OneOptionalFloat[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 };
 
-inline const ParamInfo kParams_Event_OneForm[] = {
+inline const ScriptParameter kParams_Event_OneForm[] = {
 	{ "Set or Remove", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Script", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Flags", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 1 }
 };
 
-inline const ParamInfo kParams_Event_TwoForms[] = {
+inline const ScriptParameter kParams_Event_TwoForms[] = {
 	{ "Set or Remove", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Script", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Flags", SCRIPT_PARAM_TYPE::INTEGER, 1 },
@@ -495,20 +495,20 @@ inline const ParamInfo kParams_Event_TwoForms[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 1 }
 };
 
-inline const ParamInfo kParams_Event[] = {
+inline const ScriptParameter kParams_Event[] = {
 	{ "Set or Remove", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Script", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Flags", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_Event_OptionalFlag[] = {
+inline const ScriptParameter kParams_Event_OptionalFlag[] = {
 	{ "Set or Remove", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Script", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Flags", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Optional Flags", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_Event_OneForm_OneInt[] = {
+inline const ScriptParameter kParams_Event_OneForm_OneInt[] = {
 	{ "Set or Remove", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Script", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Flags", SCRIPT_PARAM_TYPE::INTEGER, 1 },
@@ -516,82 +516,82 @@ inline const ParamInfo kParams_Event_OneForm_OneInt[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_Event_OneInt[] = {
+inline const ScriptParameter kParams_Event_OneInt[] = {
 	{ "Set or Remove", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Script", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Flags", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneString_OneForm_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneString_OneForm_OneOptionalInt[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneForm_TwoInts_OneForm[] = {
+inline const ScriptParameter kParams_OneForm_TwoInts_OneForm[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 }
 };
 
-inline const ParamInfo kParams_OneForm_OneInt_OneFloat[] = {
+inline const ScriptParameter kParams_OneForm_OneInt_OneFloat[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 }
 };
 
-inline const ParamInfo kParams_OneActorBase[] = {
+inline const ScriptParameter kParams_OneActorBase[] = {
 	{ "Actor Base", SCRIPT_PARAM_TYPE::ACTOR_BASE, 0 },
 };
 
-inline const ParamInfo kParams_OneWorldSpace[] = {
+inline const ScriptParameter kParams_OneWorldSpace[] = {
 	{ "WorldSpace", SCRIPT_PARAM_TYPE::WORLDSPACE, 0 },
 };
 
-inline const ParamInfo kParams_OneForm_OneInt_OneForm[] = {
+inline const ScriptParameter kParams_OneForm_OneInt_OneForm[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 }
 };
 
-inline const ParamInfo kParams_OneInt_OneForm_OneInt[] = {
+inline const ScriptParameter kParams_OneInt_OneForm_OneInt[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 }
 };
 
-inline const ParamInfo kParams_OneInt_OneFormList_OneInt[] = {
+inline const ScriptParameter kParams_OneInt_OneFormList_OneInt[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Form List", SCRIPT_PARAM_TYPE::FORM_LIST, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 }
 };
 
-inline const ParamInfo kParams_OneForm_OneInt_OneForm_OneInt[] = {
+inline const ScriptParameter kParams_OneForm_OneInt_OneForm_OneInt[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 }
 };
 
-inline const ParamInfo kParams_OneForm_OneInt_OneString[] = {
+inline const ScriptParameter kParams_OneForm_OneInt_OneString[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 }
 };
 
-inline const ParamInfo kParams_OneOptionalFloat[] = {
+inline const ScriptParameter kParams_OneOptionalFloat[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 };
 
-inline const ParamInfo kParams_ThreeFloats[] = {
+inline const ScriptParameter kParams_ThreeFloats[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 };
 
-inline const ParamInfo kParams_ThreeFloats_OneInt_OneOptionalFloat[] = {
+inline const ScriptParameter kParams_ThreeFloats_OneInt_OneOptionalFloat[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
@@ -599,7 +599,7 @@ inline const ParamInfo kParams_ThreeFloats_OneInt_OneOptionalFloat[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 }
 };
 
-inline const ParamInfo kParams_FiveFloats[] = {
+inline const ScriptParameter kParams_FiveFloats[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
@@ -607,41 +607,41 @@ inline const ParamInfo kParams_FiveFloats[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 };
 
-inline const ParamInfo kParams_OneInt_OneFloat[] = {
+inline const ScriptParameter kParams_OneInt_OneFloat[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 };
 
-inline const ParamInfo kParams_OneForm_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneForm_OneOptionalInt[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneForm_OneInt_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneForm_OneInt_OneOptionalInt[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneObjectID_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneObjectID_OneOptionalInt[] = {
 	{ "Item", SCRIPT_PARAM_TYPE::INV_OBJECT, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneForm_TwoInts[] = {
+inline const ScriptParameter kParams_OneForm_TwoInts[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_OneForm_TwoInts_OneString[] = {
+inline const ScriptParameter kParams_OneForm_TwoInts_OneString[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 };
 
-inline const ParamInfo kParams_SixFloats[] = {
+inline const ScriptParameter kParams_SixFloats[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
@@ -650,14 +650,14 @@ inline const ParamInfo kParams_SixFloats[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 };
 
-inline const ParamInfo kParams_OneForm_ThreeInts[] = {
+inline const ScriptParameter kParams_OneForm_ThreeInts[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_OneForm_FourInts[] = {
+inline const ScriptParameter kParams_OneForm_FourInts[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
@@ -665,7 +665,7 @@ inline const ParamInfo kParams_OneForm_FourInts[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_OneForm_FourInts_TwoOptionalForms_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneForm_FourInts_TwoOptionalForms_OneOptionalInt[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
@@ -676,38 +676,38 @@ inline const ParamInfo kParams_OneForm_FourInts_TwoOptionalForms_OneOptionalInt[
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_TwoForms[] = {
+inline const ScriptParameter kParams_TwoForms[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 };
 
-inline const ParamInfo kParams_OneString_OneInt_OneForm[] = {
+inline const ScriptParameter kParams_OneString_OneInt_OneForm[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 };
 
-inline const ParamInfo kParams_OneIMOD[] = {
+inline const ScriptParameter kParams_OneIMOD[] = {
 	{ "ImageSpace Modifier", SCRIPT_PARAM_TYPE::IMAGESPACE_MODIFIER, 0 },
 };
 
-inline const ParamInfo kParams_OneIMOD_OneInt[] = {
+inline const ScriptParameter kParams_OneIMOD_OneInt[] = {
 	{ "ImageSpace Modifier", SCRIPT_PARAM_TYPE::IMAGESPACE_MODIFIER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_TwoStrings_OneInt[] = {
+inline const ScriptParameter kParams_TwoStrings_OneInt[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_OneActorValue_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneActorValue_OneOptionalInt[] = {
 	{ "Actor Value", SCRIPT_PARAM_TYPE::ACTOR_VALUE, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_BMP[] = {
+inline const ScriptParameter kParams_BMP[] = {
 	{ "Filename", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "R_Out", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "G_Out", SCRIPT_PARAM_TYPE::STRING, 0 },
@@ -716,49 +716,49 @@ inline const ParamInfo kParams_BMP[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_OneForm_OneWeatherID_OneInt_OneOptionalGlobal[] = {
+inline const ScriptParameter kParams_OneForm_OneWeatherID_OneInt_OneOptionalGlobal[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Weather", SCRIPT_PARAM_TYPE::WEATHER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Global", SCRIPT_PARAM_TYPE::GLOBAL, 1 }
 };
 
-inline const ParamInfo kParams_ThreeStrings_OneInt[] = {
+inline const ScriptParameter kParams_ThreeStrings_OneInt[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 }
 };
 
-inline const ParamInfo kParams_OneRef_OneInt[] = {
+inline const ScriptParameter kParams_OneRef_OneInt[] = {
 	{ "Target", SCRIPT_PARAM_TYPE::REFERENCE, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneRef_OneForm_OneInt[] = {
+inline const ScriptParameter kParams_OneRef_OneForm_OneInt[] = {
 	{ "Target", SCRIPT_PARAM_TYPE::REFERENCE, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneRef[] = {
+inline const ScriptParameter kParams_OneRef[] = {
 	{ "Target", SCRIPT_PARAM_TYPE::REFERENCE, 0 }
 };
 
-inline const ParamInfo kParams_OneActorBase_TwoInts_OneFloat[] = {
+inline const ScriptParameter kParams_OneActorBase_TwoInts_OneFloat[] = {
 	{ "Target", SCRIPT_PARAM_TYPE::ACTOR_BASE, 0 },
 	{ "Property Type", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Property", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Value", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 };
 
-inline const ParamInfo kParams_OneActorBase_TwoInts[] = {
+inline const ScriptParameter kParams_OneActorBase_TwoInts[] = {
 	{ "Target", SCRIPT_PARAM_TYPE::ACTOR_BASE, 0 },
 	{ "Property Type", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Property", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_SixScriptVars[] = {
+inline const ScriptParameter kParams_SixScriptVars[] = {
 	{ "Script Var", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
 	{ "Script Var", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
 	{ "Script Var", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
@@ -767,37 +767,37 @@ inline const ParamInfo kParams_SixScriptVars[] = {
 	{ "Script Var", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
 };
 
-inline const ParamInfo kParams_TwoScriptVars_OneOptionalScriptVar[] = {
+inline const ScriptParameter kParams_TwoScriptVars_OneOptionalScriptVar[] = {
 	{ "Script Var", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
 	{ "Script Var", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
 	{ "Script Var", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 1 },
 };
 
-inline const ParamInfo kParams_OneForm_OneInt_OneOptionalForm[] = {
+inline const ScriptParameter kParams_OneForm_OneInt_OneOptionalForm[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 1 }
 };
 
-inline const ParamInfo kParams_ThreeInts[] = {
+inline const ScriptParameter kParams_ThreeInts[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 }
 };
 
-inline const ParamInfo kParams_OneDialogRes_OneTopic_OneInt_OneOptionalInt[] = {
+inline const ScriptParameter kParams_OneDialogRes_OneTopic_OneInt_OneOptionalInt[] = {
 	{ "Dialog Response", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Dialog Topic", SCRIPT_PARAM_TYPE::TOPIC, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneInt_OneOptionalForm[] = {
+inline const ScriptParameter kParams_OneInt_OneOptionalForm[] = {
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 1 },
 };
 
-inline const ParamInfo kSplatterParams[] = {
+inline const ScriptParameter kSplatterParams[] = {
 	{ "Count", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Duration", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Size Mult", SCRIPT_PARAM_TYPE::FLOAT, 0 },
@@ -808,7 +808,7 @@ inline const ParamInfo kSplatterParams[] = {
 	{ "No Fade", SCRIPT_PARAM_TYPE::INTEGER, 1 }
 };
 
-inline const ParamInfo kTransformParams[] = {
+inline const ScriptParameter kTransformParams[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "X", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Y", SCRIPT_PARAM_TYPE::FLOAT, 0 },
@@ -819,96 +819,96 @@ inline const ParamInfo kTransformParams[] = {
 	{ "Update", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_OneForm_OneInt_OneOptionalInt_OneOptionalForm[] = {
+inline const ScriptParameter kParams_OneForm_OneInt_OneOptionalInt_OneOptionalForm[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 1 },
 };
 
-inline const ParamInfo kParams_OneActorRef_OneInt[] = {
+inline const ScriptParameter kParams_OneActorRef_OneInt[] = {
 	{ "Actor", SCRIPT_PARAM_TYPE::ACTOR, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 };
 
-inline const ParamInfo kParams_OneFloat_OneOptionalForm[] = {
+inline const ScriptParameter kParams_OneFloat_OneOptionalForm[] = {
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 1 }
 };
 
-inline const ParamInfo kParams_EjectCasing[] = {
+inline const ScriptParameter kParams_EjectCasing[] = {
 	{ "Target Node", SCRIPT_PARAM_TYPE::STRING, 1 },
 	{ "Custom Casing Path", SCRIPT_PARAM_TYPE::STRING, 1 },
 };
 
-inline const ParamInfo kParams_OneCasino[] = {
+inline const ScriptParameter kParams_OneCasino[] = {
 	{ "Casino", SCRIPT_PARAM_TYPE::CASINO, 1 },
 };
 
-inline const ParamInfo kParams_OneCasinoOneInt[] = {
+inline const ScriptParameter kParams_OneCasinoOneInt[] = {
 	{ "Casino", SCRIPT_PARAM_TYPE::CASINO, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_OneCasinoOneIntOneString[] = {
+inline const ScriptParameter kParams_OneCasinoOneIntOneString[] = {
 	{ "Casino", SCRIPT_PARAM_TYPE::CASINO, 1 },
 	{ "Int", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 1 },
 };
 
-inline const ParamInfo kParams_OneCasinoOneForm[] = {
+inline const ScriptParameter kParams_OneCasinoOneForm[] = {
 	{ "Casino", SCRIPT_PARAM_TYPE::CASINO, 1 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 1 },
 };
 
-inline const ParamInfo kParams_OneInteriorCell[] = {
+inline const ScriptParameter kParams_OneInteriorCell[] = {
 	{ "Interior Cell", SCRIPT_PARAM_TYPE::INTERIOR_CELL, 0 },
 };
 
-inline const ParamInfo kParams_OneInteriorCell_OneOptionalForm[] = {
+inline const ScriptParameter kParams_OneInteriorCell_OneOptionalForm[] = {
 	{ "Interior Cell", SCRIPT_PARAM_TYPE::INTERIOR_CELL, 0 },
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 1 }
 };
 
-inline const ParamInfo kParams_OneBoolThreeFloats[] = {
+inline const ScriptParameter kParams_OneBoolThreeFloats[] = {
 	{ "Enable", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "X", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Y", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Z", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 };
 
-inline const ParamInfo kParams_OneBoolOneIntOneFloat[] = {
+inline const ScriptParameter kParams_OneBoolOneIntOneFloat[] = {
 	{ "Enable", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Axis/Mode", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Angle", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Ref To Track", SCRIPT_PARAM_TYPE::REFERENCE, 1 },
 };
 
-inline const ParamInfo kParams_PathToRef[] = {
+inline const ScriptParameter kParams_PathToRef[] = {
 	{ "Target Reference", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Target Radius", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 	{ "Face Target", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_IsNiSequenceActive[] = {
+inline const ScriptParameter kParams_IsNiSequenceActive[] = {
 	{ "Sequence Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 1 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_StopNiSequence[] = {
+inline const ScriptParameter kParams_StopNiSequence[] = {
 	{ "Sequence Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Ease Out Time", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 1 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_GetTopicInfo[] = {
+inline const ScriptParameter kParams_GetTopicInfo[] = {
 	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Int", SCRIPT_PARAM_TYPE::QUEST, 1 },
 };
 
-inline const ParamInfo kParams_ThreeFloatsTwoOptionalFloats[] = {
+inline const ScriptParameter kParams_ThreeFloatsTwoOptionalFloats[] = {
 	{ "X", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Y", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "Z", SCRIPT_PARAM_TYPE::FLOAT, 0 },
@@ -916,27 +916,27 @@ inline const ParamInfo kParams_ThreeFloatsTwoOptionalFloats[] = {
 	{ "Target Angle", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 };
 
-inline const ParamInfo kParams_SetPropertyValue[] = {
+inline const ScriptParameter kParams_SetPropertyValue[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Value", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_GetPropertyValue[] = {
+inline const ScriptParameter kParams_GetPropertyValue[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_SetNiLightValue[] = {
+inline const ScriptParameter kParams_SetNiLightValue[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Value", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_SetNiLightColor[] = {
+inline const ScriptParameter kParams_SetNiLightColor[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Red", SCRIPT_PARAM_TYPE::FLOAT, 0 },
@@ -945,7 +945,7 @@ inline const ParamInfo kParams_SetNiLightColor[] = {
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_GetNiLightColor[] = {
+inline const ScriptParameter kParams_GetNiLightColor[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Red", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
@@ -954,18 +954,18 @@ inline const ParamInfo kParams_GetNiLightColor[] = {
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_SetSwitchNodeIndex[] = {
+inline const ScriptParameter kParams_SetSwitchNodeIndex[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Index", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_GetSwitchNodeIndex[] = {
+inline const ScriptParameter kParams_GetSwitchNodeIndex[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_ScenegraphUpdate[] = {
+inline const ScriptParameter kParams_ScenegraphUpdate[] = {
 	{ "Type", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Time", SCRIPT_PARAM_TYPE::FLOAT, 1 },
 	{ "Update Controllers", SCRIPT_PARAM_TYPE::INTEGER, 1 },
@@ -973,12 +973,12 @@ inline const ParamInfo kParams_ScenegraphUpdate[] = {
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 }
 };
 
-inline const ParamInfo kParams_GetNiBound[] = {
+inline const ScriptParameter kParams_GetNiBound[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 1 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_ProjectionArgsLegacy[] = {
+inline const ScriptParameter kParams_ProjectionArgsLegacy[] = {
 	{ "X_Out", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Y_Out", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Z_Out", SCRIPT_PARAM_TYPE::STRING, 0 },
@@ -989,7 +989,7 @@ inline const ParamInfo kParams_ProjectionArgsLegacy[] = {
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 1 }
 };
 
-inline const ParamInfo kParams_ProjectionArgs[] = {
+inline const ScriptParameter kParams_ProjectionArgs[] = {
 	{ "X_Out", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
 	{ "Y_Out", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
 	{ "Z_Out", SCRIPT_PARAM_TYPE::SCRIPT_VARIABLE, 0 },
@@ -1000,7 +1000,7 @@ inline const ParamInfo kParams_ProjectionArgs[] = {
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 1 }
 };
 
-inline const ParamInfo kParams_CallPerRef[] = {
+inline const ScriptParameter kParams_CallPerRef[] = {
 	{ "Script", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Type Filter", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Distance Filter", SCRIPT_PARAM_TYPE::FLOAT, 1 },
@@ -1008,7 +1008,7 @@ inline const ParamInfo kParams_CallPerRef[] = {
 	{ "Cell", SCRIPT_PARAM_TYPE::ANY_FORM, 1 }
 };
 
-inline const ParamInfo kParams_CallPerRefEx[] = {
+inline const ScriptParameter kParams_CallPerRefEx[] = {
 	{ "Script", kNVSEParamType_Form, 0 },
 	{ "Type Filter Array", kNVSEParamType_Array, 0 },
 	{ "Distance Filter", kNVSEParamType_Number, 1 },
@@ -1016,7 +1016,7 @@ inline const ParamInfo kParams_CallPerRefEx[] = {
 	{ "Cell", kNVSEParamType_Form, 1 }
 };
 
-inline const ParamInfo kParams_CallPerMobileObject[] = {
+inline const ScriptParameter kParams_CallPerMobileObject[] = {
 	{ "Script", SCRIPT_PARAM_TYPE::ANY_FORM, 0 },
 	{ "Process Level", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Type Filter", SCRIPT_PARAM_TYPE::INTEGER, 1 },
@@ -1025,7 +1025,7 @@ inline const ParamInfo kParams_CallPerMobileObject[] = {
 	{ "Space", SCRIPT_PARAM_TYPE::ANY_FORM, 1 }
 };
 
-inline const ParamInfo kParams_CallPerMobileObjectEx[] = {
+inline const ScriptParameter kParams_CallPerMobileObjectEx[] = {
 	{ "Script", kNVSEParamType_Form, 0 },
 	{ "Process Level", kNVSEParamType_Number, 0 },
 	{ "Type Filter Array", kNVSEParamType_Array, 0 },
@@ -1034,37 +1034,37 @@ inline const ParamInfo kParams_CallPerMobileObjectEx[] = {
 	{ "Space", kNVSEParamType_Form, 1 }
 };
 
-inline const ParamInfo kParams_OneArray[] = {
+inline const ScriptParameter kParams_OneArray[] = {
 	{ "Array", kNVSEParamType_Array, 0 }
 };
 
-inline const ParamInfo kParams_SetNiPSysModifierValue[] = {
+inline const ScriptParameter kParams_SetNiPSysModifierValue[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Value", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_GetNiPSysModifierValue[] = {
+inline const ScriptParameter kParams_GetNiPSysModifierValue[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Item", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_SetParticleEmitterSpawnRate[] = {
+inline const ScriptParameter kParams_SetParticleEmitterSpawnRate[] = {
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Value", SCRIPT_PARAM_TYPE::FLOAT, 0 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_RemapLand[] = {
+inline const ScriptParameter kParams_RemapLand[] = {
 	{ "Target Land FormID", SCRIPT_PARAM_TYPE::INTEGER, 0 },
 	{ "Source WorldSpace", SCRIPT_PARAM_TYPE::WORLDSPACE, 1 },
 	{ "Source Cell X", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 	{ "Source Cell Y", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
 
-inline const ParamInfo kParams_ApplyModelTextureSwap[] = {
+inline const ScriptParameter kParams_ApplyModelTextureSwap[] = {
 	{ "Base Form", SCRIPT_PARAM_TYPE::TESOBJECT, 0 },
 	{ "Block Name", SCRIPT_PARAM_TYPE::STRING, 1 },
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 1 },

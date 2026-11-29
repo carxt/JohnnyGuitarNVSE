@@ -4,8 +4,6 @@
 #include "nvse/Utilities.h"
 #include "GameAPI.h"
 
-struct CommandInfo;
-struct ParamInfo;
 class TESObjectREFR;
 class Script;
 class TESForm;
@@ -604,7 +602,7 @@ struct NVSEScriptInterface
 		NVSEArrayVarInterface::Element * result, uint8_t numArgs, ...);
 
 	uint32_t	(* GetFunctionParams)(Script* funcScript, uint8_t* paramTypesOut);
-	bool	(* ExtractArgsEx)(ParamInfo * paramInfo, void * scriptDataIn, uint32_t * scriptDataOffset, Script * scriptObj,
+	bool	(* ExtractArgsEx)(const ParamInfo * paramInfo, const uint8_t* scriptDataIn, uint32_t * scriptDataOffset, Script * scriptObj,
 		ScriptLocals * eventList, ...);
 	bool	(* ExtractFormatStringArgs)(uint32_t fmtStringPos, char* buffer, ParamInfo * paramInfo, void * scriptDataIn, 
 		uint32_t * scriptDataOffset, Script * scriptObj, ScriptLocals * eventList, uint32_t maxParams, ...);
@@ -1580,7 +1578,7 @@ class NVSECommandBuilder
 public:
 	explicit NVSECommandBuilder(const NVSEInterface* scriptInterface) : scriptInterface(scriptInterface) {}
 
-	void Create(const char* name, CommandReturnType returnType, std::initializer_list<ParamInfo> params, bool refRequired, Cmd_Execute fn, Cmd_Parse parse = nullptr, const char* altName = "") const
+	void Create(const char* name, CommandReturnType returnType, std::initializer_list<ParamInfo> params, bool refRequired, pfnScriptExecute_t fn, pfnScriptCompile_t parse = nullptr, const char* altName = "") const
 	{
 		ParamInfo* paramCopy = nullptr;
 		if (params.size())
@@ -1594,7 +1592,7 @@ public:
 		}
 
 		auto commandInfo = CommandInfo{
-			name, altName, 0, "", refRequired, static_cast<uint16_t>(params.size()), paramCopy, fn, parse, nullptr, 0
+			name, altName, 0, "", refRequired, static_cast<uint16_t>(params.size()), paramCopy, fn, parse, nullptr, 0, 0
 		};
 		scriptInterface->RegisterTypedCommand(&commandInfo, returnType);
 	}
