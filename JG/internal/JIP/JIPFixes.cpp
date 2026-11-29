@@ -2168,10 +2168,10 @@ namespace JIPFixes {
 
 		static ParamInfo kSearchParams[] =
 		{
-			{ "Query", kParamType_String, false },
-			{ "Form Type", kParamType_String, true },
-			{ "Plugin Name", kParamType_String, true },
-			{ "Runtime Form Handling (0 - none, 1 - skip, 2 - only)", kParamType_Integer, true }
+			{ "Query", SCRIPT_PARAM_TYPE::STRING, false },
+			{ "Form Type", SCRIPT_PARAM_TYPE::STRING, true },
+			{ "Plugin Name", SCRIPT_PARAM_TYPE::STRING, true },
+			{ "Runtime Form Handling (0 - none, 1 - skip, 2 - only)", SCRIPT_PARAM_TYPE::INTEGER, true }
 		};
 
 #ifdef GAME
