@@ -10,7 +10,7 @@ inline pfnScriptExecute_t Cmd_DamageAV	= reinterpret_cast<pfnScriptExecute_t>(0x
 inline pfnScriptExecute_t Cmd_RestoreAV	= reinterpret_cast<pfnScriptExecute_t>(0x5BE080);
 inline pfnScriptExecute_t Cmd_GetBaseAV	= reinterpret_cast<pfnScriptExecute_t>(0x5BE6E0);
 
-bool Cmd_GetThresholdedActorValue_Eval(COMMAND_ARGS_EVAL) {
+SCRIPT_FN_CONDITION(GetThresholdedActorValue) {
 	arResult.Reset();
 	if (apCallerRef && apCallerRef->IsActor()) {
 		const ActorValue::Index eActorValue = aParam1.As<ActorValue::Index>();
@@ -19,11 +19,11 @@ bool Cmd_GetThresholdedActorValue_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_GetThresholdedActorValue_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetThresholdedActorValue) {
 	arResult.Reset();
 	ActorValue::Index eActorValue = ActorValue::Index::NONE;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &eActorValue) && apCallerRef->IsActor()) {
-		Cmd_GetThresholdedActorValue_Eval(apCallerRef, eActorValue, nullptr, arResult);
+		SCRIPT_FN_CONDITION_NAME(GetThresholdedActorValue)(apCallerRef, eActorValue, nullptr, arResult);
 		if (Script::GetConsoleOuput())
 			Interface::PrintLine("GetThresholdAV %s >> %.2f", ActorValue::GetActorValueName(eActorValue), arResult);
 	}
@@ -31,31 +31,31 @@ bool Cmd_GetThresholdedActorValue_Execute(COMMAND_ARGS) {
 }
 
 STACK_FRAME_OPT_ENABLE
-bool Cmd_GetActorValueAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetActorValueAlt) {
 	return Cmd_GetAV(PASS_COMMAND_ARGS);
 }
 
-bool Cmd_SetActorValueAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetActorValueAlt) {
 	return Cmd_SetAV(PASS_COMMAND_ARGS);
 }
 
-bool Cmd_ForceActorValueAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ForceActorValueAlt) {
 	return Cmd_ForceAV(PASS_COMMAND_ARGS);
 }
 
-bool Cmd_DamageActorValueAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(DamageActorValueAlt) {
 	return Cmd_DamageAV(PASS_COMMAND_ARGS);
 }
 
-bool Cmd_RestoreActorValueAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RestoreActorValueAlt) {
 	return Cmd_RestoreAV(PASS_COMMAND_ARGS);
 }
 
-bool Cmd_GetBaseActorValueAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetBaseActorValueAlt) {
 	return Cmd_GetBaseAV(PASS_COMMAND_ARGS);
 }
 
-bool Cmd_ModActorValueAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ModActorValueAlt) {
 	return Cmd_ModAV(PASS_COMMAND_ARGS);
 }
 STACK_FRAME_OPT_RESET

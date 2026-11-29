@@ -213,7 +213,7 @@ static void __fastcall UpdateObjectPalette(NiAVObject* apRoot, NiAVObject* apObj
 		ScriptUtils::RecurseAndRemoveObjectsFromPalette(apObject, pPalette);
 }
 
-bool Cmd_SetAlphaPropertyValue_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetAlphaPropertyValue) {
 	arResult.Reset();
 	AlphaPropertyItem eItem = AlphaPropertyItem::NONE;
 	uint32_t uiValue = 0;
@@ -255,7 +255,7 @@ bool Cmd_SetAlphaPropertyValue_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetAlphaPropertyValue_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetAlphaPropertyValue) {
 	arResult.Reset();
 	AlphaPropertyItem eItem = AlphaPropertyItem::NONE;
 	char cObjectName[MAX_PATH] = {};
@@ -292,7 +292,7 @@ bool Cmd_GetAlphaPropertyValue_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetStencilPropertyValue_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetStencilPropertyValue) {
 	arResult.Reset();
 	StencilPropertyItem eItem = StencilPropertyItem::NONE;
 	uint32_t uiValue = 0;
@@ -340,7 +340,7 @@ bool Cmd_SetStencilPropertyValue_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetStencilPropertyValue_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetStencilPropertyValue) {
 	arResult.Reset();
 	StencilPropertyItem eItem = StencilPropertyItem::NONE;
 	char cObjectName[MAX_PATH] = {};
@@ -383,7 +383,7 @@ bool Cmd_GetStencilPropertyValue_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetSwitchNodeIndex_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetSwitchNodeIndex) {
 	arResult.Reset();
 	char cObjectName[MAX_PATH] = {};
 	int32_t iIndex = 0;
@@ -398,7 +398,7 @@ bool Cmd_SetSwitchNodeIndex_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetSwitchNodeIndex_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetSwitchNodeIndex) {
 	arResult.Reset();
 	char cObjectName[MAX_PATH] = {};
 	BOOL bFirstPerson = FALSE;
@@ -410,7 +410,7 @@ bool Cmd_GetSwitchNodeIndex_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetNiLODLevel_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetNiLODLevel) {
 	arResult.Reset();
 	int32_t iLevel = -1;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &iLevel)) {
@@ -420,12 +420,12 @@ bool Cmd_SetNiLODLevel_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNiLODLevel_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNiLODLevel) {
 	arResult.dVal = NiLODNode::ms_iGlobalLOD;
 	return true;
 }
 
-bool Cmd_UpdateScenegraph_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(UpdateScenegraph) {
 	arResult.Reset();
 	NiUpdateType eType = NiUpdateType::NONE;
 	float fTime = -FLT_MAX;
@@ -484,7 +484,7 @@ bool Cmd_UpdateScenegraph_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNiBound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNiBound) {
 	arResult.Reset();
 	char cName[MAX_PATH] = {};
 	BOOL bFirstPerson = FALSE;
@@ -521,7 +521,7 @@ bool Cmd_GetNiBound_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_IsNiSequenceActive_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsNiSequenceActive) {
 	arResult.Reset();
 	char cSequenceName[MAX_PATH] = { 0 };
 	char cObjectName[MAX_PATH] = { 0 };
@@ -556,7 +556,7 @@ bool Cmd_IsNiSequenceActive_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_StopNiSequence_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(StopNiSequence) {
 	arResult.Reset();
 	char cSequenceName[MAX_PATH] = { 0 };
 	float fEaseOutTime = 0.f;
@@ -580,7 +580,7 @@ bool Cmd_StopNiSequence_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetNiPSysModifierValue_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetNiPSysModifierValue) {
 	arResult.Reset();
 	char cObjectName[MAX_PATH] = { 0 };
 	ParticleModifierItem eItem = ParticleModifierItem::NONE;
@@ -685,7 +685,7 @@ bool Cmd_SetNiPSysModifierValue_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNiPSysModifierValue_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNiPSysModifierValue) {
 	char cObjectName[MAX_PATH] = { 0 };
 	ParticleModifierItem eItem = ParticleModifierItem::NONE;
 	BOOL bFirstPerson = FALSE;
@@ -789,7 +789,7 @@ bool Cmd_GetNiPSysModifierValue_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetBlockTransform_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetBlockTransform) {
 	float x, y, z, w;
 	BOOL bRotate = FALSE;
 	BOOL bWorld = FALSE;
@@ -832,7 +832,7 @@ bool Cmd_SetBlockTransform_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetParticleEmitterSpawnRate_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetParticleEmitterSpawnRate) {
 	arResult.Reset();
 	char cObjectName[MAX_PATH] = {};
 	float fValue = 1.f;
@@ -853,7 +853,7 @@ bool Cmd_SetParticleEmitterSpawnRate_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetParticleEmitterSpawnRate_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetParticleEmitterSpawnRate) {
 	arResult.Reset();
 	char cObjectName[MAX_PATH] = {};
 	BOOL bFirstPerson = FALSE;
@@ -871,7 +871,7 @@ bool Cmd_GetParticleEmitterSpawnRate_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetNiLightValue_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetNiLightValue) {
 	arResult.Reset();
 	LightItem eItem = LightItem::NONE;
 	float fValue = 0;
@@ -918,7 +918,7 @@ bool Cmd_SetNiLightValue_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNiLightValue_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNiLightValue) {
 	arResult.Reset();
 	LightItem eItem = LightItem::NONE;
 	char cObjectName[MAX_PATH] = {};
@@ -962,7 +962,7 @@ bool Cmd_GetNiLightValue_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetNiLightColor_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetNiLightColor) {
 	arResult.Reset();
 	LightColorItem eItem = LightColorItem::NONE;
 	NiColor kColor;
@@ -994,7 +994,7 @@ bool Cmd_SetNiLightColor_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNiLightColor_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNiLightColor) {
 	arResult.Reset();
 
 	ScriptVar* pRed = nullptr;
@@ -1039,7 +1039,7 @@ bool Cmd_GetNiLightColor_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetShaderPropertyFlag_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetShaderPropertyFlag) {
 	arResult.Reset();
 	BSShaderProperty::ShaderBits eBit = BSShaderProperty::ShaderBits::MAX_FLAGS;
 	BOOL bValue = FALSE;
@@ -1058,7 +1058,7 @@ bool Cmd_SetShaderPropertyFlag_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetShaderPropertyFlag_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetShaderPropertyFlag) {
 	arResult.Reset();
 	BSShaderProperty::ShaderBits eBit = BSShaderProperty::ShaderBits::MAX_FLAGS;
 	char cObjectName[MAX_PATH] = {};
@@ -1099,7 +1099,7 @@ static SPEC_NOINLINE bool __fastcall ToggleAddonNodes(NiNode* apNode, ToggleAddo
 	return bResult;
 }
 
-bool Cmd_ToggleAddonNodes_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ToggleAddonNodes) {
 	arResult.Reset();
 	char cObjectName[MAX_PATH] = {};
 	ToggleAddonNodesState eState = ToggleAddonNodesState::COUNT;

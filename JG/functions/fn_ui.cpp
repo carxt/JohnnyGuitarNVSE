@@ -22,7 +22,7 @@
 
 extern InventoryRef* (*InventoryRefGetForID)(FormID refID);
 
-bool Cmd_DumpQuestObjectiveList_Execute(COMMAND_ARGS) { //Does not update Tweaks.
+SCRIPT_FN_EXECUTE(DumpQuestObjectiveList) { //Does not update Tweaks.
 	if (PlayerCharacter::GetSingleton()) {
 		auto pIter = PlayerCharacter::GetSingleton()->kQuestObjectives.GetHead();
 		while (pIter && !pIter->IsEmpty()) {
@@ -39,7 +39,7 @@ bool Cmd_DumpQuestObjectiveList_Execute(COMMAND_ARGS) { //Does not update Tweaks
 template<typename T>
 using ScrapVector = std::vector<T, BSScrapAllocator<T>>;
 
-bool Cmd_PushUIQuestToTop_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(PushUIQuestToTop) {
 	TESQuest* pQuest = nullptr;
 	arResult.Reset();
 	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &pQuest) || !PlayerCharacter::GetSingleton())
@@ -89,7 +89,7 @@ bool Cmd_PushUIQuestToTop_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ShowBarberMenuEx_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ShowBarberMenuEx) {
 	arResult.Reset();
 	uint32_t uiFlags = 0;
 	BGSListForm* pFormList = nullptr;
@@ -103,7 +103,7 @@ bool Cmd_ShowBarberMenuEx_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_InitExtraMiscStat_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(InitExtraMiscStat) {
 	char name[MAX_PATH] = {};
 	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &name)) {
@@ -112,7 +112,7 @@ bool Cmd_InitExtraMiscStat_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ModExtraMiscStat_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ModExtraMiscStat) {
 	char name[MAX_PATH] = {};
 	int mod;
 	arResult.Reset();
@@ -122,7 +122,7 @@ bool Cmd_ModExtraMiscStat_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetExtraMiscStat_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetExtraMiscStat) {
 	char name[MAX_PATH] = {};
 	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &name)) {
@@ -132,7 +132,7 @@ bool Cmd_GetExtraMiscStat_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetCustomReputationChangeIcon_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCustomReputationChangeIcon) {
 	arResult.Reset();
 	TESReputation* pReputation = nullptr;
 	int32_t iTier = 0;
@@ -146,7 +146,7 @@ bool Cmd_SetCustomReputationChangeIcon_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCustomReputationChangeIcon_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCustomReputationChangeIcon) {
 	arResult.Reset();
 	TESReputation* pReputation = nullptr;
 	int32_t iTier = 0;
@@ -172,7 +172,7 @@ bool Cmd_GetCustomReputationChangeIcon_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetSystemColorAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetSystemColorAlt) {
 	arResult.Reset();
 	ScriptVar* rOut, * gOut, * bOut;
 	uint32_t type;
@@ -186,7 +186,7 @@ bool Cmd_GetSystemColorAlt_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_GetSystemColor_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetSystemColor) {
 	uint32_t type;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &type) && type > 0 && type <= 5) {
 		SystemColorManager* colorMgr = SystemColorManager::GetSingleton();
@@ -197,7 +197,7 @@ bool Cmd_GetSystemColor_Execute(COMMAND_ARGS) {
 	return true;
 };
 
-bool Cmd_QueueObjectiveText_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(QueueObjectiveText) {
 	char text[MAX_PATH] = {};
 	uint32_t isCompleted, allowDisplayMultiple;
 	arResult.Reset();
@@ -208,7 +208,7 @@ bool Cmd_QueueObjectiveText_Execute(COMMAND_ARGS) {
 	return true;
 };
 
-bool Cmd_QueueCinematicText_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(QueueCinematicText) {
 	enum {
 		kPriorityAppend = 0,
 		kPriorityPrepend,
@@ -237,7 +237,7 @@ bool Cmd_QueueCinematicText_Execute(COMMAND_ARGS) {
 	return true;
 };
 
-bool Cmd_SetBipedIconPathAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetBipedIconPathAlt) {
 	BOOL bFemale = FALSE;
 	TESForm* pForm = nullptr;
 	char cPath[MAX_PATH] = {};
@@ -254,7 +254,7 @@ bool Cmd_SetBipedIconPathAlt_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCustomMapMarker_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCustomMapMarker) {
 	arResult.Reset();
 	TESObjectREFR* markerRef = ThisCall<TESObjectREFR*>(0x77A400, PlayerCharacter::GetSingleton());
 	if (markerRef) {
@@ -263,7 +263,7 @@ bool Cmd_GetCustomMapMarker_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetWorldSpaceMapTexture_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetWorldSpaceMapTexture) {
 	arResult.Reset();
 	TESWorldSpace* pWorldSpace = nullptr;
 	char cPath[MAX_PATH] = {};
@@ -274,7 +274,7 @@ bool Cmd_SetWorldSpaceMapTexture_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetWorldSpaceMapTexture_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetWorldSpaceMapTexture) {
 	arResult.Reset();
 	TESWorldSpace* pWorldSpace = nullptr;
 	char cPath[MAX_PATH] = {};
@@ -287,7 +287,7 @@ bool Cmd_GetWorldSpaceMapTexture_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetCustomMapMarkerIcon_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCustomMapMarkerIcon) {
 	TESObjectREFR* form;
 	char iconPath[MAX_PATH] = {};
 	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &form, &iconPath) || !form || (!IS_TYPE(form, BGSListForm) && (!form->IsReference() || !form->IsMapMarker() || !form->GetExtra()->HasExtra<ExtraMapMarker>())))
@@ -311,7 +311,7 @@ bool Cmd_SetCustomMapMarkerIcon_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCustomMapMarkerIcon_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCustomMapMarkerIcon) {
 	if (!apCallerRef || (!apCallerRef->IsReference() || !apCallerRef->IsMapMarker()))
 		return true;
 
@@ -326,7 +326,7 @@ bool Cmd_GetCustomMapMarkerIcon_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetSleepWaitMenuState_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetSleepWaitMenuState) {
 	arResult.Reset();
 	SleepWaitMenu* swMenu = SleepWaitMenu::Get();
 	if (!swMenu) return true;
@@ -335,7 +335,7 @@ bool Cmd_GetSleepWaitMenuState_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetHUDVisibilityOverride_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetHUDVisibilityOverride) {
 	uint32_t visFlags = 0;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &visFlags)) {
 		HUDMainMenu* hud = HUDMainMenu::GetSingleton();
@@ -349,7 +349,7 @@ bool Cmd_SetHUDVisibilityOverride_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetHUDVisibilityOverride_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetHUDVisibilityOverride) {
 	arResult.Reset();
 	HUDMainMenu* hud = HUDMainMenu::GetSingleton();
 	if (hud) {
@@ -359,7 +359,7 @@ bool Cmd_GetHUDVisibilityOverride_Execute(COMMAND_ARGS) {
 }
 
 // To be hooked by RTM
-SPEC_NOINLINE bool Cmd_IsMenuPaused_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(IsMenuPaused) {
 	arResult.dVal = 1.0;
 	uint32_t uiMenuID = aParam1.As<uint32_t>();
 	if (uiMenuID == 0)
@@ -367,11 +367,11 @@ SPEC_NOINLINE bool Cmd_IsMenuPaused_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_IsMenuPaused_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsMenuPaused) {
 	arResult.dVal = 1;
 	uint32_t uiMenuID = 0;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &uiMenuID);
-	return Cmd_IsMenuPaused_Eval(apCallerRef, reinterpret_cast<void*>(uiMenuID), nullptr, arResult);
+	return SCRIPT_FN_CONDITION_NAME(IsMenuPaused)(apCallerRef, uiMenuID, nullptr, arResult);
 }
 
 float CalculateRepairedHealth(ItemChange* target, ItemChange* repairItem) {
@@ -384,7 +384,7 @@ float CalculateRepairedHealth(ItemChange* target, ItemChange* repairItem) {
 	return (float)(dResult / 100.0);
 }
 
-bool Cmd_UpdateRepairMenu_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(UpdateRepairMenu) {
 	arResult.Reset();
 	RepairMenu* rm = *(RepairMenu**)0x11DA75C;
 	if (!rm) return true;
@@ -404,7 +404,7 @@ bool Cmd_UpdateRepairMenu_Execute(COMMAND_ARGS) {
 }
 
 
-bool Cmd_SetWeaponScopeUIModel_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetWeaponScopeUIModel) {
 	TESForm* pScopeForm = nullptr;
 	char cScopePath[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cScopePath, &pScopeForm)) {
@@ -423,7 +423,7 @@ bool Cmd_SetWeaponScopeUIModel_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ToggleWeaponScopeUIModel_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ToggleWeaponScopeUIModel) {
 	BOOL bVisible = FALSE;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &bVisible)) {
 		Interface::SetGunScopeVisible(bVisible);
@@ -432,14 +432,14 @@ bool Cmd_ToggleWeaponScopeUIModel_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ClearWeaponScopeUIModel_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ClearWeaponScopeUIModel) {
 	Interface::SetGunScopeVisible(false);
 	Interface::ClearGunScope();
 	return true;
 }
 
 
-bool Cmd_GetMenuItemListIndex_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetMenuItemListIndex) {
 	arResult.dVal = -1;
 
 	if (!InterfaceManager::GetSingleton())
@@ -532,7 +532,7 @@ bool Cmd_GetMenuItemListIndex_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SelectMenuItemListIndex_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SelectMenuItemListIndex) {
 	arResult.Reset();
 
 	if (!InterfaceManager::GetSingleton())

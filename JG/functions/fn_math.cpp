@@ -16,7 +16,7 @@ enum FOVType {
 	CURRENT		= 2,
 };
 
-SPEC_NOINLINE bool Cmd_GetPlayerCamFOV_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetPlayerCamFOV) {
 	arResult.Reset();
 	const FOVType eFOV = aParam1.As<FOVType>();
 	switch (eFOV) {
@@ -33,13 +33,13 @@ SPEC_NOINLINE bool Cmd_GetPlayerCamFOV_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_GetPlayerCamFOV_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetPlayerCamFOV) {
 	FOVType eFOV = FOVType::VIEWMODEL;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &eFOV);
-	return Cmd_GetPlayerCamFOV_Eval(apCallerRef, reinterpret_cast<void*>(eFOV), nullptr, arResult);
+	return SCRIPT_FN_CONDITION_NAME(GetPlayerCamFOV)(apCallerRef, eFOV, nullptr, arResult);
 }
 
-bool Cmd_GetPackedPlayerFOV_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetPackedPlayerFOV) {
 	arResult.Reset();
 	ScriptVar* pViewmodelFOV = nullptr;
 	ScriptVar* pWorldFOV = nullptr;
@@ -58,7 +58,7 @@ bool Cmd_GetPackedPlayerFOV_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetRGBColor_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetRGBColor) {
 	arResult.Reset();
 	uint32_t uiR, uiG, uiB;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &uiR, &uiG, &uiB) && uiR <= UINT8_MAX && uiG <= UINT8_MAX && uiB <= UINT8_MAX) {
@@ -69,7 +69,7 @@ bool Cmd_GetRGBColor_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_HSVtoRGB_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(HSVtoRGB) {
 	arResult.Reset();
 	double r = 0, g = 0, b = 0, h = 0, s = 0, v = 0;
 	ScriptVar* rOut, * gOut, * bOut, * hIn, * sIn, * vIn;
@@ -134,7 +134,7 @@ bool Cmd_HSVtoRGB_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_RGBtoHSV_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RGBtoHSV) {
 	arResult.Reset();
 	double r = 0, g = 0, b = 0, h = 0, s = 0, v = 0;
 	ScriptVar* rIn, * gIn, * bIn, * hOut, * sOut, * vOut;
@@ -195,7 +195,7 @@ bool Cmd_RGBtoHSV_Execute(COMMAND_ARGS) {
 }
 
 // lmao
-bool Cmd_Sign_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(Sign) {
 	arResult.Reset();
 	float fValue = 0.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fValue) && fValue != 0.f) {
@@ -204,7 +204,7 @@ bool Cmd_Sign_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_Lerp_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(Lerp) {
 	arResult.Reset();
 	float fStart = 0.f, fEnd = 0.f, fValue = 0.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fStart, &fEnd, &fValue)) {
@@ -213,7 +213,7 @@ bool Cmd_Lerp_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_Remap_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(Remap) {
 	arResult.Reset();
 	float fValue = 0.f, fMinA = 0.f, fMaxA = 0.f, fMinB = 0.f, fMaxB = 0.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fValue, &fMinA, &fMaxA, &fMinB, &fMaxB)) {
@@ -222,7 +222,7 @@ bool Cmd_Remap_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_Clamp_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(Clamp) {
 	arResult.Reset();
 	float fValue = 0.f, fMin = 0.f, fMax = 0.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fValue, &fMin, &fMax)) {
@@ -235,7 +235,7 @@ bool Cmd_Clamp_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetVector3DDistance_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetVector3DDistance) {
 	arResult.Reset();
 	NiPoint3 kPosA;
 	NiPoint3 kPosB;
@@ -247,7 +247,7 @@ bool Cmd_GetVector3DDistance_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_Get3DDistanceFromHitToNiNode_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(Get3DDistanceFromHitToNiNode) {
 	arResult.Reset();
 	const Actor* pActor = static_cast<Actor*>(apCallerRef);
 	char cObjectName[MAX_PATH];
@@ -263,7 +263,7 @@ bool Cmd_Get3DDistanceFromHitToNiNode_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_Get3DDistanceToNiNode_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(Get3DDistanceToNiNode) {
 	arResult.Reset();
 	NiPoint3 kPos;
 	char cObjectName[MAX_PATH] = {};
@@ -281,7 +281,7 @@ bool Cmd_Get3DDistanceToNiNode_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_Get3DDistanceBetweenNiNodes_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(Get3DDistanceBetweenNiNodes) {
 	arResult.Reset();
 	TESObjectREFR* pRefA = nullptr;
 	TESObjectREFR* pRefB = nullptr;
@@ -302,7 +302,7 @@ bool Cmd_Get3DDistanceBetweenNiNodes_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_JGLegacyWorldToScreen_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(JGLegacyWorldToScreen) {
 	arResult.Reset();
 	uint32_t eHandleType = 0;
 	TESObjectREFR* pRef = nullptr;
@@ -324,7 +324,7 @@ bool Cmd_JGLegacyWorldToScreen_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_WorldToScreen_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(WorldToScreen) {
 	arResult.Reset();
 	uint32_t eHandleType = 0;
 	TESObjectREFR* pRef = nullptr;
@@ -347,7 +347,7 @@ bool Cmd_WorldToScreen_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCameraTranslation_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCameraTranslation) {
 	arResult.Reset();
 	BOOL bLocal = FALSE;
 	char cOutX[VAR_NAME_SIZE]; 

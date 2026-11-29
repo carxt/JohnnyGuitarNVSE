@@ -117,8 +117,8 @@ consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 //Macro to make ScriptFunction definitions a bit less tedious
 
 #define DEFINE_CMD_FULL(name, altName, description, refRequired, numParams, paramInfo, parser) \
-	extern bool Cmd_ ## name ## _Execute(COMMAND_ARGS); \
-	static const ScriptFunction (kCommandInfo_ ## name) = { \
+	extern SCRIPT_FN_EXECUTE(name); \
+	static SCRIPT_FN_DECL(name) = { \
 	#name, \
 	#altName, \
 	0, \
@@ -126,7 +126,7 @@ consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 	refRequired, \
 	numParams, \
 	paramInfo, \
-	HANDLER(Cmd_ ## name ## _Execute), \
+	HANDLER(SCRIPT_FN_EXECUTE_NAME(name)), \
 	parser, \
 	nullptr, \
 	0, \
@@ -134,8 +134,8 @@ consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 	};
 
 #define DEFINE_CMD_FULL_VER(name, altName, description, refRequired, numParams, paramInfo, parser, major, minor, beta) \
-	extern bool Cmd_ ## name ## _ ## major ## _ ## minor ## _ ## beta ## _Execute(COMMAND_ARGS); \
-	static const ScriptFunction (kCommandInfo_ ## name ## _ ## major ## _ ## minor ## _ ## beta) = { \
+	extern SCRIPT_FN_EXECUTE(##name##_##major##_##minor##_##beta##); \
+	static SCRIPT_FN_DECL(##name##_##major##_##minor##_##beta##) = { \
 	#name, \
 	#altName, \
 	0, \
@@ -143,7 +143,7 @@ consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 	refRequired, \
 	numParams, \
 	paramInfo, \
-	HANDLER(Cmd_ ## name ## _ ## major ## _ ## minor ## _ ## beta ## _Execute), \
+	HANDLER(SCRIPT_FN_EXECUTE_NAME(##name##_##major##_##minor##_##beta##)), \
 	parser, \
 	nullptr, \
 	0, \
@@ -151,19 +151,19 @@ consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 	};
 
 #define DEFINE_CMD_ALIAS(name, altName, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, altName, description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Default_Parse)	
+	DEFINE_CMD_FULL(name, altName, description, refRequired, GetParamCount(paramInfo), paramInfo, SCRIPT_FN_COMPILE_NAME(Default))	
 
 #define DEFINE_CMD_ALT_EXP(name, altName, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, altName, description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Expression_Parse)	
+	DEFINE_CMD_FULL(name, altName, description, refRequired, GetParamCount(paramInfo), paramInfo, SCRIPT_FN_COMPILE_NAME(Expression))	
 
 #define DEFINE_CMD(name, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, , description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Default_Parse)
+	DEFINE_CMD_FULL(name, , description, refRequired, GetParamCount(paramInfo), paramInfo, SCRIPT_FN_COMPILE_NAME(Default))
 
 #define DEFINE_COMMAND_EXP(name, description, refRequired, paramInfo) \
 	DEFINE_CMD_ALT_EXP(name, , description, refRequired, paramInfo)
 
 #define DEFINE_CMD_VER_EXP(name, description, refRequired, paramInfo, major, minor, beta) \
-	DEFINE_CMD_FULL_VER(name, , description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Expression_Parse, major, minor, beta)
+	DEFINE_CMD_FULL_VER(name, , description, refRequired, GetParamCount(paramInfo), paramInfo, SCRIPT_FN_COMPILE_NAME(Expression), major, minor, beta)
 
 #define DEFINE_COMMAND_PLUGIN(name, description, refRequired, paramInfo) \
 	DEFINE_CMD_FULL(name, , description, refRequired, GetParamCount(paramInfo), paramInfo, nullptr)
@@ -172,16 +172,16 @@ consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 	DEFINE_CMD_FULL(name, altName, description, refRequired, GetParamCount(paramInfo), paramInfo, nullptr)
 
 #define DEFINE_COMMAND_PLUGIN_EXP(name, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, , description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Expression_Plugin_Parse)
+	DEFINE_CMD_FULL(name, , description, refRequired, GetParamCount(paramInfo), paramInfo, SCRIPT_FN_COMPILE_NAME(Expression_Plugin))
 
 #define DEFINE_COMMAND_ALT_PLUGIN_EXP(name, altName, description, refRequired, paramInfo) \
-	DEFINE_CMD_FULL(name, altName, description, refRequired, GetParamCount(paramInfo), paramInfo, Cmd_Expression_Plugin_Parse)
+	DEFINE_CMD_FULL(name, altName, description, refRequired, GetParamCount(paramInfo), paramInfo, SCRIPT_FN_COMPILE_NAME(Expression_Plugin))
 
 // for commands which can be used as conditionals
 #define DEFINE_CMD_ALT_COND_ANY(name, altName, description, refRequired, paramInfo, parser) \
-	extern bool Cmd_ ## name ## _Execute(COMMAND_ARGS); \
-	extern bool Cmd_ ## name ## _Eval(COMMAND_ARGS_EVAL); \
-	static const ScriptFunction (kCommandInfo_ ## name) = { \
+	extern SCRIPT_FN_EXECUTE(name); \
+	extern SCRIPT_FN_CONDITION(name); \
+	static SCRIPT_FN_DECL(name) = { \
 	#name,	\
 	#altName,		\
 	0,		\
@@ -189,15 +189,15 @@ consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 	refRequired,	\
 	GetParamCount(paramInfo),	\
 	paramInfo,	\
-	HANDLER(Cmd_ ## name ## _Execute),	\
+	HANDLER(SCRIPT_FN_EXECUTE_NAME(name)),	\
 	parser,	\
-	HANDLER_EVAL(Cmd_ ## name ## _Eval),	\
+	HANDLER_EVAL(SCRIPT_FN_CONDITION_NAME(name)),	\
 	0,	\
 	0	\
 	};
 
 #define DEFINE_CMD_ALT_COND(name, altName, description, refRequired, paramInfo) \
-	DEFINE_CMD_ALT_COND_ANY(name, altName, description, refRequired, paramInfo, Cmd_Default_Parse)
+	DEFINE_CMD_ALT_COND_ANY(name, altName, description, refRequired, paramInfo, SCRIPT_FN_COMPILE_NAME(Default))
 
 #define DEFINE_CMD_ALT_COND_PLUGIN(name, altName, description, refRequired, paramInfo) \
 	DEFINE_CMD_ALT_COND_ANY(name, altName, description, refRequired, paramInfo, nullptr)
@@ -209,10 +209,10 @@ consteval uint16_t GetParamCount(const ScriptParameter(&data)[N]) { return N; }
 	DEFINE_CMD_ALT_COND_ANY(name, , description, refRequired, paramInfo, nullptr)
 
 
-inline bool __cdecl Cmd_Default_Execute(COMMAND_ARGS) { return true; }
-inline bool __cdecl Cmd_Default_Parse(COMMAND_ARGS_COMPILE) { return true; }
-inline const pfnScriptCompile_t Cmd_Expression_Plugin_Parse = reinterpret_cast<pfnScriptCompile_t>(0x08000000);
-inline bool __cdecl Cmd_Default_Eval(COMMAND_ARGS_EVAL) { return true; }
+inline SCRIPT_FN_EXECUTE(Default) { return true; }
+inline SCRIPT_FN_COMPILE(Default) { return true; }
+inline SCRIPT_FN_CONDITION(Default) { return true; }
+inline const pfnScriptCompile_t SCRIPT_FN_COMPILE_NAME(Expression_Plugin) = reinterpret_cast<pfnScriptCompile_t>(0x08000000);
 
 
 #ifdef GAME

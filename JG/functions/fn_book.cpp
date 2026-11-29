@@ -3,7 +3,7 @@
 #include "Bethesda/Interface.hpp"
 #include "JG/ScriptUtils.hpp"
 
-bool Cmd_GetBookFlags_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetBookFlags) {
 	arResult.Reset();
 	TESObjectBOOK* pBook = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pBook) && pBook && IS_ID(pBook, TESObjectBOOK)) {
@@ -14,7 +14,7 @@ bool Cmd_GetBookFlags_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetBookFlags_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetBookFlags) {
 	arResult.Reset();
 	uint32_t uiFlags = 0;
 	TESObjectBOOK* pBook = nullptr;
@@ -25,7 +25,7 @@ bool Cmd_SetBookFlags_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetBookSkill_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetBookSkill) {
 	arResult.Reset();
 	TESObjectBOOK* pBook = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pBook) && pBook && IS_ID(pBook, TESObjectBOOK)) {
@@ -36,7 +36,7 @@ bool Cmd_GetBookSkill_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetBookSkill_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetBookSkill) {
 	arResult.Reset();
 	TESObjectBOOK* pBook = nullptr;
 	ActorValue::Index eActorValue = ActorValue::Index::NONE;

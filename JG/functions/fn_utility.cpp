@@ -29,29 +29,29 @@
 
 extern DWORD dwGameStartTimestamp;
 
-SPEC_INLINE bool Cmd_GameGetSecondsPassed_Eval(COMMAND_ARGS_EVAL) {
+SPEC_INLINE SCRIPT_FN_CONDITION(GameGetSecondsPassed) {
 	arResult.dVal = ThisCall<float>(0x07013E0, (void*)0x11F6394);
 	return true;
 }
 
-bool Cmd_GameGetSecondsPassed_Execute(COMMAND_ARGS) {
-	Cmd_GameGetSecondsPassed_Eval(apCallerRef, 0, 0, arResult);
+SCRIPT_FN_EXECUTE(GameGetSecondsPassed) {
+	SCRIPT_FN_CONDITION_NAME(GameGetSecondsPassed)(apCallerRef, 0, 0, arResult);
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("GameGetSecondsPassed >> %0.2f", arResult);
 	return true;
 }
 
-bool Cmd_NullNoArgs_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(NullNoArgs) {
 	arResult.Reset();
 	return true;
 }
 
-bool Cmd_NullArgs_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(NullArgs) {
 	arResult.Reset();
 	return true;
 }
 
-bool Cmd_GetAllGameRadios_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetAllGameRadios) {
 	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
 	auto pIter = BGSTalkingActivator::kAllRadioStations->GetHead();
 	for (; pIter && !pIter->IsEmpty(); pIter = pIter->GetNext()) {
@@ -64,7 +64,7 @@ bool Cmd_GetAllGameRadios_Execute(COMMAND_ARGS) {
 }
 
 
-bool Cmd_GetAvailableRadios_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetAvailableRadios) {
 	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
 	BSSimpleList<TESObjectREFR*> kRadios;
 	BGSTalkingActivator::GetRadioStationsInRangeOfRef(apCallerRef, &kRadios, nullptr);
@@ -77,18 +77,18 @@ bool Cmd_GetAvailableRadios_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_RollCredits_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RollCredits) {
 	arResult.Reset();
 	CdeclCall<bool>(0x75F2A0);
 	return true;
 }
 
-bool Cmd_DumpIconMap_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(DumpIconMap) {
 	ExtraReputationIcons::Dump();
 	return true;
 }
 
-bool Cmd_UpdateCrosshairPrompt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(UpdateCrosshairPrompt) {
 	arResult.Reset();
 	HUDMainMenu::RefreshInfoForRef();
 	return true;
@@ -107,7 +107,7 @@ enum EType {
 	kSetting_Other
 };
 
-bool Cmd_RefreshIdle_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RefreshIdle) {
 	arResult.Reset();
 	if (!apCallerRef->IsActor())
 		return true;
@@ -132,7 +132,7 @@ bool Cmd_RefreshIdle_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_IsDLLLoaded_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsDLLLoaded) {
 	arResult.Reset();
 	int checkOutsideOfGameFolder = 0;
 	char dllName[MAX_PATH] = {};
@@ -157,7 +157,7 @@ bool Cmd_IsDLLLoaded_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ar_IsFormInList_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ar_IsFormInList) {
 	arResult.Reset();
 	uint32_t uiArrayID = 0;
 	BOOL bFullMatch = FALSE;
@@ -208,7 +208,7 @@ bool Cmd_ar_IsFormInList_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetUIUpdateSound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetUIUpdateSound) {
 	arResult.Reset();
 	TESSound* pSound = nullptr;
 	uint32_t uiType = 0;
@@ -229,7 +229,7 @@ private:
 	bool s;
 };
 
-bool Cmd_ar_SortEditor_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ar_SortEditor) {
 	arResult.Reset();
 	uint32_t arrID;
 	uint32_t isReverse = 0;
@@ -253,7 +253,7 @@ bool Cmd_ar_SortEditor_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_GetSequenceAnimGroup_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetSequenceAnimGroup) {
 	arResult.dVal = -1;
 	const ANIM_GROUP_SECTION eSequence = static_cast<ANIM_GROUP_SECTION>(aParam1.As<uint32_t>());
 	if (apCallerRef && eSequence < ANIM_GROUP_SECTION::COUNT) {
@@ -265,13 +265,13 @@ SPEC_NOINLINE bool Cmd_GetSequenceAnimGroup_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_GetSequenceAnimGroup_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetSequenceAnimGroup) {
 	uint32_t uiSequence = UINT32_MAX;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &uiSequence);
-	return Cmd_GetSequenceAnimGroup_Eval(apCallerRef, reinterpret_cast<void*>(uiSequence), nullptr, arResult);
+	return SCRIPT_FN_CONDITION_NAME(GetSequenceAnimGroup)(apCallerRef, uiSequence, nullptr, arResult);
 }
 
-bool Cmd_GetFormOverrideIndex_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetFormOverrideIndex) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pForm) && pForm) {
@@ -287,21 +287,21 @@ bool Cmd_GetFormOverrideIndex_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_GetPipBoyMode_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetPipBoyMode) {
 	arResult.Reset();
 	if (InterfaceManager::GetSingleton())
 		arResult.dVal = InterfaceManager::GetSingleton()->pipBoyMode;
 	return true;
 }
 
-bool Cmd_GetPipBoyMode_Execute(COMMAND_ARGS) {
-	Cmd_GetPipBoyMode_Eval(nullptr, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(GetPipBoyMode) {
+	SCRIPT_FN_CONDITION_NAME(GetPipBoyMode)(nullptr, nullptr, nullptr, arResult);
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("GetPipBoyMode >> %.2f", arResult);
 	return true;
 }
 
-bool Cmd_GetLinearVelocity_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetLinearVelocity) {
 	char X_outS[VAR_NAME_SIZE] = {}, Y_outS[VAR_NAME_SIZE] = {}, Z_outS[VAR_NAME_SIZE] = {};
 	char nodeName[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &nodeName, &X_outS, &Y_outS, &Z_outS)) {
@@ -331,7 +331,7 @@ bool Cmd_GetLinearVelocity_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetDefaultHeapSize_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetDefaultHeapSize) {
 	const uint32_t uiHeapSize = *(reinterpret_cast<uint32_t*>(0x866E9F + 1));
 	arResult.dVal = uiHeapSize / 1024.f / 1024.f;
 	if (Script::GetConsoleOuput())
@@ -339,7 +339,7 @@ bool Cmd_GetDefaultHeapSize_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_EditorIDToFormID_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(EditorIDToFormID) {
 	arResult.Reset();
 	char cEDID[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cEDID) && cEDID[0]) {
@@ -353,7 +353,7 @@ bool Cmd_EditorIDToFormID_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_RefAddr_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RefAddr) {
 	TESForm* pForm = nullptr;
 	if (apCallerRef) 
 		Interface::PrintLine("0x%08X", apCallerRef);
@@ -362,7 +362,7 @@ bool Cmd_RefAddr_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_RefAddrxData_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RefAddrxData) {
 	uint32_t eType;
 	if (apCallerRef && ExtractArgsEx(EXTRACT_ARGS_EX, &eType)) {
 		if (eType < EXTRA_DATA_TYPE::COUNT) {
@@ -377,12 +377,12 @@ bool Cmd_RefAddrxData_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_AsmBreak_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(AsmBreak) {
 	__asm int 3
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_GetTimePlayed_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetTimePlayed) {
 	const uint32_t uiType = aParam1.As<uint32_t>();
 	const DWORD dwTickCount = GetTickCount();
 	const double dTimePlayed = dwTickCount - dwGameStartTimestamp;
@@ -403,17 +403,17 @@ SPEC_NOINLINE bool Cmd_GetTimePlayed_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_GetTimePlayed_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTimePlayed) {
 	uint32_t uiType = 0;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &uiType);
-	Cmd_GetTimePlayed_Eval(nullptr, reinterpret_cast<void*>(uiType), nullptr, arResult);
+	SCRIPT_FN_CONDITION_NAME(GetTimePlayed)(nullptr, uiType, nullptr, arResult);
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("GetTimePlayed >> %f", arResult);
 	return true;
 }
 
 
-SPEC_NOINLINE bool Cmd_GetJohnnyPatch_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetJohnnyPatch) {
 	const uint32_t uiPatch = aParam1.As<uint32_t>();
 	bool bEnabled = false;
 	switch (uiPatch) {
@@ -445,18 +445,18 @@ SPEC_NOINLINE bool Cmd_GetJohnnyPatch_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_GetJohnnyPatch_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetJohnnyPatch) {
 	arResult.Reset();
 	uint32_t uiPatch = 0;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &uiPatch)) {
-		Cmd_GetJohnnyPatch_Eval(nullptr, reinterpret_cast<void*>(uiPatch), nullptr, arResult);
+		SCRIPT_FN_CONDITION_NAME(GetJohnnyPatch)(nullptr, uiPatch, nullptr, arResult);
 		if (Script::GetConsoleOuput())
 			Interface::PrintLine("GetJohnnyPatch %d >> %d", uiPatch, arResult);
 	}
 	return true;
 }
 
-bool Cmd_GetEditorID_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetEditorID) {
 	TESForm* pForm = nullptr;
 	const char* pEDID = "";
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pForm)) {
@@ -473,13 +473,13 @@ bool Cmd_GetEditorID_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ExitGameAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ExitGameAlt) {
 	CdeclCall(0x703DA0);
 	CdeclCall(0x7D0A70);
 	return true;
 }
 
-bool Cmd_SetOptionalBone_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetOptionalBone) {
 	arResult.Reset();
 	BIPED_BONE eBone = BIPED_BONE::NONE;
 	char cObjectName[MAX_PATH] = {};
@@ -502,7 +502,7 @@ bool Cmd_SetOptionalBone_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetOptionalBone_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetOptionalBone) {
 	BIPED_BONE eBone = BIPED_BONE::NONE;
 	if (apCallerRef->IsCharacter() && ExtractArgsEx(EXTRACT_ARGS_EX, &eBone) && ScriptUtils::InRange(eBone)) {
 		const BipedAnim* pAnim = static_cast<Character*>(apCallerRef)->pBipedAnim;
@@ -554,7 +554,7 @@ static void __fastcall ActivateSplatter(uint32_t auiCount, float afDuration, flo
 	ScreenCustomSplatter::GetCurrentRoot()->Update(kUpdateData);
 };
 
-bool Cmd_TriggerScreenSplatterEx_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(TriggerScreenSplatterEx) {
 	uint32_t uiCount = 0;
 	uint32_t uiNoFade = 0;
 	float fDuration = 0.f;
@@ -584,7 +584,7 @@ bool Cmd_TriggerScreenSplatterEx_Execute(COMMAND_ARGS) {
 	return false;
 }
 
-bool Cmd_SetViewmodelClipDistance_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetViewmodelClipDistance) {
 	float fDistance = 0.f;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fDistance)) {
 		JohnnyPatches::fViewmodelNearDistance = fDistance;
@@ -593,14 +593,14 @@ bool Cmd_SetViewmodelClipDistance_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetViewmodelClipDistance_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetViewmodelClipDistance) {
 	arResult.dVal = JohnnyPatches::fViewmodelNearDistance;
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("GetViewmodelClipDistance >> %.3f", arResult);
 	return true;
 }
 
-bool Cmd_SetCameraTranslate_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCameraTranslate) {
 	BOOL bOverride = FALSE;
 	NiPoint3 kNewPos;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &bOverride, &kNewPos.x, &kNewPos.y, &kNewPos.z))
@@ -608,7 +608,7 @@ bool Cmd_SetCameraTranslate_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetCameraRotate_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCameraRotate) {
 	CameraOverride::CameraRotationType eRotType = CameraOverride::CameraRotationType::ROTATE_NONE;
 	BOOL bOverride = FALSE;
 	float fAngle = 0.f;
@@ -618,7 +618,7 @@ bool Cmd_SetCameraRotate_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ar_Shuffle_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ar_Shuffle) {
 	uint32_t uiArrayID;
 	NVSEArrayVar* pOutArray = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &uiArrayID)) [[likely]] {
@@ -660,7 +660,7 @@ EXIT:
 	return true;
 }
 
-bool Cmd_GetCurrentSkyColor_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCurrentSkyColor) {
 	arResult.Reset();
 	ScriptVar* pRed = nullptr;
 	ScriptVar* pGreen = nullptr;
@@ -691,7 +691,7 @@ static void __fastcall StopAnimLoop(Animation* apAnimation, ANIM_GROUP_SECTION a
 	}
 }
 
-bool Cmd_StopIdleLoop_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(StopIdleLoop) {
 	ANIM_GROUP_SECTION eGroup = ANIM_GROUP_SECTION::NONE;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &eGroup)) {
 		if (eGroup != ANIM_GROUP_SECTION::NONE && !ScriptUtils::InRange(eGroup))
@@ -722,7 +722,7 @@ bool Cmd_StopIdleLoop_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetControllerStickRaw_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetControllerStickRaw) {
 	arResult.Reset();
 	uint32_t uiStick = 0;
 	uint32_t eAxis = Controls::JoystickAxis::NONE;

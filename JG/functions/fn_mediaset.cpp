@@ -4,7 +4,7 @@
 #include "Bethesda/Interface.hpp"
 #include "Obsidian/AudioMarkerInfo.hpp"
 
-bool Cmd_GetAcousticSpace_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetAcousticSpace) {
 	arResult.Reset();
 	TESObjectCELL* pCell = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCell) && pCell && IS_TYPE(pCell, TESObjectCELL)) {
@@ -18,7 +18,7 @@ bool Cmd_GetAcousticSpace_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetAcousticSpace_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetAcousticSpace) {
 	arResult.Reset();
 	TESObjectCELL* pCell = nullptr;
 	BGSAcousticSpace* pAcousticSpace = nullptr;
@@ -40,7 +40,7 @@ bool Cmd_SetAcousticSpace_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_AudioMarkerGetCurrent_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(AudioMarkerGetCurrent) {
 	arResult.Reset();
 	if (PlayerCharacter::GetSingleton() && PlayerCharacter::GetSingleton()->pCurrMusicMarker) {
 		if (TESObjectREFR* pMarkerRef = PlayerCharacter::GetSingleton()->pCurrMusicMarker->pReference)
@@ -49,11 +49,11 @@ SPEC_NOINLINE bool Cmd_AudioMarkerGetCurrent_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_AudioMarkerGetCurrent_Execute(COMMAND_ARGS) {
-	return Cmd_AudioMarkerGetCurrent_Eval(apCallerRef, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(AudioMarkerGetCurrent) {
+	return SCRIPT_FN_CONDITION_NAME(AudioMarkerGetCurrent)(apCallerRef, nullptr, nullptr, arResult);
 }
 
-SPEC_NOINLINE bool Cmd_AudioMarkerGetController_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(AudioMarkerGetController) {
 	arResult.Reset();
 	if (apCallerRef) {
 		AudioMarkerData* pMarkerData = apCallerRef->GetAudioMarkerData();
@@ -67,8 +67,8 @@ SPEC_NOINLINE bool Cmd_AudioMarkerGetController_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_AudioMarkerGetController_Execute(COMMAND_ARGS) {
-	Cmd_AudioMarkerGetController_Eval(apCallerRef, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(AudioMarkerGetController) {
+	SCRIPT_FN_CONDITION_NAME(AudioMarkerGetController)(apCallerRef, nullptr, nullptr, arResult);
 	if (apCallerRef && Script::GetConsoleOuput()) {
 		if (arResult)
 			Interface::PrintLine("AudioMarkerGetController >> 0x%08X", arResult.uiFormID);
@@ -79,7 +79,7 @@ bool Cmd_AudioMarkerGetController_Execute(COMMAND_ARGS) {
 }
 
 
-bool Cmd_AudioMarkerSetController_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(AudioMarkerSetController) {
 	MediaLocationController* pController;
 	if (apCallerRef && ExtractArgsEx(EXTRACT_ARGS_EX, &pController) && pController && IS_TYPE(pController, MediaLocationController)) {
 		AudioMarkerData* pMarkerData = apCallerRef->GetAudioMarkerData();
@@ -97,7 +97,7 @@ bool Cmd_AudioMarkerSetController_Execute(COMMAND_ARGS) {
 }
 
 
-bool Cmd_AudioMarkerSetProperty_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(AudioMarkerSetProperty) {
 	DWORD uiTrait;
 	float fValue;
 	enum kAMType {
@@ -133,7 +133,7 @@ bool Cmd_AudioMarkerSetProperty_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_AudioMarkerGetProperty_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(AudioMarkerGetProperty) {
 	DWORD type;
 	enum kAMType {
 		kRadius,
@@ -169,7 +169,7 @@ bool Cmd_AudioMarkerGetProperty_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetMediaSetTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetMediaSetTraitNumeric) {
 	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	int32_t iTrait = -1;
@@ -217,7 +217,7 @@ bool Cmd_GetMediaSetTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetMediaSetTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetMediaSetTraitNumeric) {
 	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	int32_t iTrait = -1;
@@ -267,7 +267,7 @@ bool Cmd_SetMediaSetTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetMediaSetTraitSound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetMediaSetTraitSound) {
 	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	int32_t iSoundType = -1;
@@ -288,7 +288,7 @@ bool Cmd_GetMediaSetTraitSound_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetMediaSetTraitSound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetMediaSetTraitSound) {
 	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	TESSound* pSound = nullptr;
@@ -311,7 +311,7 @@ bool Cmd_SetMediaSetTraitSound_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetMediaSetTraitString_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetMediaSetTraitString) {
 	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	uint32_t uiLayer = UINT_MAX;
@@ -326,7 +326,7 @@ bool Cmd_GetMediaSetTraitString_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetMediaSetTraitString_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetMediaSetTraitString) {
 	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	uint32_t uiLayer = UINT_MAX;

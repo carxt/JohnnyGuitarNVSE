@@ -112,13 +112,24 @@ union ConditionParameter {
 };
 ASSERT_SIZE(ConditionParameter, sizeof(uintptr_t));
 
-#define COMMAND_ARGS			const ScriptParameter* apParameters, const uint8_t* apScriptData, TESObjectREFR* apCallerRef, TESObjectREFR* apContainerRef, Script* apScript, ScriptLocals* apLocals, ScriptResult& arResult, uint32_t& arOffset
-#define COMMAND_ARGS_COMPILE	uint16_t ausParamCount, const ScriptParameter* apParameters, ScriptLine* apLine, ScriptCompileData* apCompileData
-#define COMMAND_ARGS_EVAL		TESObjectREFR* apCallerRef, const ConditionParameter aParam1, const ConditionParameter aParam2, ScriptResult& arResult
+#define SCRIPT_FN_ARGS_EXECUTE		const ScriptParameter* apParameters, const uint8_t* apScriptData, TESObjectREFR* apCallerRef, TESObjectREFR* apContainerRef, Script* apScript, ScriptLocals* apLocals, ScriptResult& arResult, uint32_t& arOffset
+#define SCRIPT_FN_ARGS_COMPILE		uint16_t ausParamCount, const ScriptParameter* apParameters, ScriptLine* apLine, ScriptCompileData* apCompileData
+#define SCRIPT_FN_ARGS_CONDITION	TESObjectREFR* apCallerRef, const ConditionParameter aParam1, const ConditionParameter aParam2, ScriptResult& arResult
 
-using pfnScriptExecute_t	= bool(__cdecl*)(COMMAND_ARGS);
-using pfnScriptCompile_t	= bool(__cdecl*)(COMMAND_ARGS_COMPILE);
-using pfnScriptCondition_t	= bool(__cdecl*)(COMMAND_ARGS_EVAL);
+#define SCRIPT_FN_DECL_NAME(x)	kScriptFunction_##x
+#define SCRIPT_FN_DECL(x)		const ScriptFunction SCRIPT_FN_DECL_NAME(x)
+
+#define SCRIPT_FN_EXECUTE_NAME(x)	Cmd_##x##_Execute
+#define SCRIPT_FN_COMPILE_NAME(x)	Cmd_##x##_Compile
+#define SCRIPT_FN_CONDITION_NAME(x)	Cmd_##x##_Condition
+
+#define SCRIPT_FN_EXECUTE(x)	bool __cdecl SCRIPT_FN_EXECUTE_NAME(x)(SCRIPT_FN_ARGS_EXECUTE)
+#define SCRIPT_FN_COMPILE(x)	bool __cdecl SCRIPT_FN_COMPILE_NAME(x)(SCRIPT_FN_ARGS_COMPILE)
+#define SCRIPT_FN_CONDITION(x)	bool __cdecl SCRIPT_FN_CONDITION_NAME(x)(SCRIPT_FN_ARGS_CONDITION)
+
+using pfnScriptExecute_t	= bool(__cdecl*)(SCRIPT_FN_ARGS_EXECUTE);
+using pfnScriptCompile_t	= bool(__cdecl*)(SCRIPT_FN_ARGS_COMPILE);
+using pfnScriptCondition_t	= bool(__cdecl*)(SCRIPT_FN_ARGS_CONDITION);
 
 struct ScriptLine {
 	uint32_t	uiLineNumber;

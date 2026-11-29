@@ -7,7 +7,7 @@
 #include <misc/misc.h>
 #include <utility.h>
 
-bool Cmd_IsBSALoaded_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsBSALoaded) {
 	char cPath[MAX_PATH] = {};
 	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath) && cPath[0]) {
@@ -31,7 +31,7 @@ void resolveTexturePath(char* path, uint32_t bufferSize) {
 	}
 }
 
-bool Cmd_GetTextureMipMapCount_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTextureMipMapCount) {
 	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath) && cPath[0]) {
@@ -51,7 +51,7 @@ bool Cmd_GetTextureMipMapCount_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTextureFormat_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTextureFormat) {
 	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath) && cPath[0]) {
@@ -73,7 +73,7 @@ bool Cmd_GetTextureFormat_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTextureWidth_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTextureWidth) {
 	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	BOOL bUseDataTextures = FALSE;
@@ -96,7 +96,7 @@ bool Cmd_GetTextureWidth_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTextureHeight_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTextureHeight) {
 	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPath) && cPath[0]) {
@@ -118,7 +118,7 @@ bool Cmd_GetTextureHeight_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_MD5File_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(MD5File) {
 	char filename[MAX_PATH];
 	GetModuleFileNameA(NULL, filename, MAX_PATH);
 	char path[MAX_PATH] = {};
@@ -136,7 +136,7 @@ bool Cmd_MD5File_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SHA1File_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SHA1File) {
 	char filename[MAX_PATH];
 	GetModuleFileNameA(NULL, filename, MAX_PATH);
 	char path[MAX_PATH] = {};
@@ -154,7 +154,7 @@ bool Cmd_SHA1File_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetPixelFromBMP_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetPixelFromBMP) {
 	char filename[MAX_PATH];
 	GetModuleFileNameA(NULL, filename, MAX_PATH);
 	char path[MAX_PATH] = {};

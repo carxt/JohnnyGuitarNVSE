@@ -19,7 +19,7 @@ static SPEC_NOINLINE void __fastcall RemoveSoundExtra(NiAVObject* apObject, uint
 		apObject->RemoveExtraData(BGSAddonNodeSoundHandleExtra::GetTag());
 }
 
-bool Cmd_StopSoundAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(StopSoundAlt) {
 	arResult.Reset();
 	TESSound* pSoundForm = nullptr;
 	TESObjectREFR* pSourceRef = nullptr;
@@ -57,7 +57,7 @@ bool Cmd_StopSoundAlt_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_StopSoundLooping_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(StopSoundLooping) {
 	arResult.Reset();
 	TESSound* pSoundForm = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSoundForm) && pSoundForm && IS_TYPE(pSoundForm, TESSound)) {
@@ -82,7 +82,7 @@ bool Cmd_StopSoundLooping_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_PlaySoundFade_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(PlaySoundFade) {
 	arResult.Reset();
 	TESSound* pSoundForm = nullptr;
 	float fTime = -1.f;
@@ -115,7 +115,7 @@ bool Cmd_PlaySoundFade_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_PlaySoundFile_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(PlaySoundFile) {
 	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	BOOL bForce = FALSE;
@@ -129,13 +129,13 @@ bool Cmd_PlaySoundFile_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_StopSoundFile_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(StopSoundFile) {
 	FalloutAudioMedia::MediaClose();
 	arResult.dVal = 1;
 	return true;
 }
 
-bool Cmd_PlaySoundFromPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(PlaySoundFromPath) {
 	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	float fFadeInTime = -1.f;
@@ -167,7 +167,7 @@ bool Cmd_PlaySoundFromPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_PlaySound3DFromPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(PlaySound3DFromPath) {
 	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	float fFadeInTime = -1.f;
@@ -205,7 +205,7 @@ bool Cmd_PlaySound3DFromPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_StopSoundFromPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(StopSoundFromPath) {
 	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	float fFadeOutTime = -1.f;
@@ -232,7 +232,7 @@ bool Cmd_StopSoundFromPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_StopSound3DFromPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(StopSound3DFromPath) {
 	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	float fFadeOutTime = -1.f;
@@ -274,7 +274,7 @@ bool Cmd_StopSound3DFromPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_IsSoundPlayingFromPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsSoundPlayingFromPath) {
 	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	TESObjectREFR* pRef = nullptr;

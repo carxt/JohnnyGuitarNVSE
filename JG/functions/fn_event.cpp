@@ -3,7 +3,7 @@
 #include "events/JohnnyEvents.hpp"
 #include "Bethesda/PlayerCharacter.hpp"
 
-bool Cmd_SetJohnnyOnLimbGoneEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnLimbGoneEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	FilterFormInt::Data filter = { nullptr, -1 }; // you always need to make a array of pointers the size of the maximum arguments in the filter, it doesn't matter if most are empty. Framework caveat.
@@ -13,7 +13,7 @@ bool Cmd_SetJohnnyOnLimbGoneEventHandler_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_SetJohnnyOnSettingsUpdateEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnSettingsUpdateEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	uint32_t flags = 0;
@@ -22,7 +22,7 @@ bool Cmd_SetJohnnyOnSettingsUpdateEventHandler_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_SetJohnnyOnCrosshairEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnCrosshairEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	FilterFormInt::Data filter = { nullptr, -1 };
@@ -33,7 +33,7 @@ bool Cmd_SetJohnnyOnCrosshairEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetOnActorValueChangeEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetOnActorValueChangeEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	FilterFormInt::Data filter = { PlayerCharacter::GetSingleton(), -1 };
@@ -44,7 +44,7 @@ bool Cmd_SetOnActorValueChangeEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetOnNPCActorValueChangeEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetOnNPCActorValueChangeEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	FilterFormInt::Data filter = { nullptr, -1 };
@@ -54,7 +54,7 @@ bool Cmd_SetOnNPCActorValueChangeEventHandler_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_SetJohnnyOnRemovePerkEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnRemovePerkEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };
@@ -64,7 +64,7 @@ bool Cmd_SetJohnnyOnRemovePerkEventHandler_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_SetJohnnyOnAddPerkEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnAddPerkEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };
@@ -74,7 +74,7 @@ bool Cmd_SetJohnnyOnAddPerkEventHandler_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_SetJohnnyOnChallengeCompleteEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnChallengeCompleteEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };
@@ -84,7 +84,7 @@ bool Cmd_SetJohnnyOnChallengeCompleteEventHandler_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_SetJohnnySeenDataEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnySeenDataEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };
@@ -94,7 +94,7 @@ bool Cmd_SetJohnnySeenDataEventHandler_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_SetJohnnyOnDyingEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnDyingEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };
@@ -105,7 +105,7 @@ bool Cmd_SetJohnnyOnDyingEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetJohnnyOnStartQuestEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnStartQuestEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };
@@ -117,7 +117,7 @@ bool Cmd_SetJohnnyOnStartQuestEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetJohnnyOnStopQuestEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnStopQuestEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };
@@ -129,7 +129,7 @@ bool Cmd_SetJohnnyOnStopQuestEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetJohnnyOnCompleteQuestEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnCompleteQuestEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };
@@ -140,7 +140,7 @@ bool Cmd_SetJohnnyOnCompleteQuestEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetJohnnyOnFailQuestEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnFailQuestEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };
@@ -151,7 +151,7 @@ bool Cmd_SetJohnnyOnFailQuestEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetJohnnyOnRenderUpdateEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnRenderUpdateEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	uint32_t flags = 0;
@@ -165,7 +165,7 @@ bool Cmd_SetJohnnyOnRenderUpdateEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetOnProcessLevelChangeEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetOnProcessLevelChangeEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	FilterFormInt::Data filter = { nullptr, -1 }; // you always need to make a array of pointers the size of the maximum arguments in the filter, it doesn't matter if most are empty. Framework caveat.
@@ -177,7 +177,7 @@ bool Cmd_SetOnProcessLevelChangeEventHandler_Execute(COMMAND_ARGS) {
 }
 
 
-bool Cmd_SetJohnnyOnRadioPostSoundAttachEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnRadioPostSoundAttachEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };
@@ -188,7 +188,7 @@ bool Cmd_SetJohnnyOnRadioPostSoundAttachEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetJohnnyOnKeyboardControllerSelectionChangeEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnKeyboardControllerSelectionChangeEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	FilterInt::Data filter{};
@@ -202,7 +202,7 @@ bool Cmd_SetJohnnyOnKeyboardControllerSelectionChangeEventHandler_Execute(COMMAN
 
 
 
-bool Cmd_SetJohnnyOnSleepWaitEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetJohnnyOnSleepWaitEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	FilterInt::Data filter{};
@@ -213,7 +213,7 @@ bool Cmd_SetJohnnyOnSleepWaitEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetOnTakeBackItemEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetOnTakeBackItemEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[2] = { nullptr, nullptr };
@@ -225,7 +225,7 @@ bool Cmd_SetOnTakeBackItemEventHandler_Execute(COMMAND_ARGS) {
 }
 
 
-bool Cmd_SetOnNPCResponseEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetOnNPCResponseEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	FilterInt::Data filter{};
@@ -236,7 +236,7 @@ bool Cmd_SetOnNPCResponseEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetOnGeneralSubtitleEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetOnGeneralSubtitleEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };
@@ -247,7 +247,7 @@ bool Cmd_SetOnGeneralSubtitleEventHandler_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetOnReputationChangeEventHandler_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetOnReputationChangeEventHandler) {
 	uint32_t setOrRemove = 0;
 	Script* script = nullptr;
 	TESForm* filter[1] = { nullptr };

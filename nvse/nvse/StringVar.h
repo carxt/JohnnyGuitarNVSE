@@ -62,8 +62,8 @@ public:
 
 extern StringVarMap g_StringMap;
 
-bool AssignToStringVar(COMMAND_ARGS, const char* newValue);
-bool AssignToStringVarLong(COMMAND_ARGS, const char* newValue);	// Increase the call count in the stack
+bool AssignToStringVar(SCRIPT_FN_ARGS_EXECUTE, const char* newValue);
+bool AssignToStringVarLong(SCRIPT_FN_ARGS_EXECUTE, const char* newValue);	// Increase the call count in the stack
 
 namespace PluginAPI
 {

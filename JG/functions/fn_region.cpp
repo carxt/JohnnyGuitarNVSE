@@ -17,7 +17,7 @@ TESRegionDataMap* __fastcall GetMapData(const TESRegion* apRegion) {
 	return nullptr;
 }
 
-bool Cmd_GetNthRegionWeatherGlobal_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNthRegionWeatherGlobal) {
 	TESRegion* pRegion = nullptr;
 	int iIndex = -1;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iIndex) && iIndex > 0 && pRegion && IS_TYPE(pRegion, TESRegion)) {
@@ -31,7 +31,7 @@ bool Cmd_GetNthRegionWeatherGlobal_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNthRegionWeatherChance_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNthRegionWeatherChance) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	int32_t iIndex = -1;
@@ -46,7 +46,7 @@ bool Cmd_GetNthRegionWeatherChance_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNthRegionWeatherType_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNthRegionWeatherType) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	int32_t iIndex = -1;
@@ -61,7 +61,7 @@ bool Cmd_GetNthRegionWeatherType_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetRegionMapName_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetRegionMapName) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	char cName[MAX_PATH];
@@ -80,7 +80,7 @@ bool Cmd_SetRegionMapName_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetRegionMapName_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetRegionMapName) {
 	TESRegion* pRegion = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
 		TESRegionDataMap* pMapData = GetMapData(pRegion);
@@ -90,7 +90,7 @@ bool Cmd_GetRegionMapName_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetRegionWeathers_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetRegionWeathers) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
@@ -113,7 +113,7 @@ bool Cmd_GetRegionWeathers_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ClearRegionWeathers_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ClearRegionWeathers) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
@@ -126,7 +126,7 @@ bool Cmd_ClearRegionWeathers_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetRegionWeatherOverride_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetRegionWeatherOverride) {
 	TESRegion* pRegion = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
@@ -140,7 +140,7 @@ bool Cmd_GetRegionWeatherOverride_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetRegionWeatherOverride_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetRegionWeatherOverride) {
 	TESRegion* pRegion = nullptr;
 	int bOverride = -1;
 	arResult.Reset();
@@ -154,7 +154,7 @@ bool Cmd_SetRegionWeatherOverride_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetRegionWeatherPriority_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetRegionWeatherPriority) {
 	TESRegion* pRegion = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
@@ -168,7 +168,7 @@ bool Cmd_GetRegionWeatherPriority_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetRegionWeatherPriority_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetRegionWeatherPriority) {
 	TESRegion* pRegion = nullptr;
 	int32_t iPriority = -1;
 	arResult.Reset();
@@ -182,7 +182,7 @@ bool Cmd_SetRegionWeatherPriority_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_IsWeatherInRegion_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsWeatherInRegion) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	TESWeather* pWeather = nullptr;
@@ -209,7 +209,7 @@ bool Cmd_IsWeatherInRegion_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_RemoveRegionWeather_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RemoveRegionWeather) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	TESWeather* pWeather = nullptr;
@@ -236,7 +236,7 @@ bool Cmd_RemoveRegionWeather_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_AddRegionWeather_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(AddRegionWeather) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	TESWeather* pWeather = nullptr;

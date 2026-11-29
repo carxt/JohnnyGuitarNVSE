@@ -14,7 +14,7 @@ enum class ConversationTopicType {
 };
 
 
-bool Cmd_DialogResponseGetResponseAmount_Execute(COMMAND_ARGS)
+SCRIPT_FN_EXECUTE(DialogResponseGetResponseAmount)
 {
 	TESTopicInfo* dialogResponse = nullptr;
 	arResult.Reset();
@@ -25,7 +25,7 @@ bool Cmd_DialogResponseGetResponseAmount_Execute(COMMAND_ARGS)
 	return true;
 }
 
-bool Cmd_SetDialogResponseOverrideValues_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetDialogResponseOverrideValues) {
 	TESTopicInfo* dialogResponse = nullptr;
 	uint32_t responseNumber = 0;
 	int32_t setOrRemove = 0;
@@ -54,7 +54,7 @@ bool Cmd_SetDialogResponseOverrideValues_Execute(COMMAND_ARGS) {
 }
 
 
-bool Cmd_DialogResponseAddRelatedTopic_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(DialogResponseAddRelatedTopic) {
 	TESTopicInfo* pTopicInfo = nullptr;
 	TESTopic* pTopic = nullptr;
 	ConversationTopicType eType = ConversationTopicType::NONE;
@@ -79,7 +79,7 @@ bool Cmd_DialogResponseAddRelatedTopic_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_DialogResponseRelatedGetAll_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(DialogResponseRelatedGetAll) {
 	TESTopicInfo* pTopicInfo = nullptr;
 	ConversationTopicType eType = ConversationTopicType::NONE;
 	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
@@ -110,7 +110,7 @@ bool Cmd_DialogResponseRelatedGetAll_Execute(COMMAND_ARGS) {
 
 }
 
-SPEC_NOINLINE bool Cmd_GetSaidOnce_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetSaidOnce) {
 	arResult.dVal = -1;
 	TESTopicInfo* pInfo = aParam1.As<TESTopicInfo*>();
 	if (pInfo && IS_TYPE(pInfo, TESTopicInfo))
@@ -118,13 +118,13 @@ SPEC_NOINLINE bool Cmd_GetSaidOnce_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_GetSaidOnce_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetSaidOnce) {
 	TESTopicInfo* pInfo = nullptr;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo);
-	return Cmd_GetSaidOnce_Eval(nullptr, pInfo, nullptr, arResult);;
+	return SCRIPT_FN_CONDITION_NAME(GetSaidOnce)(nullptr, pInfo, nullptr, arResult);;
 }
 
-bool Cmd_SetSaidOnce_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetSaidOnce) {
 	arResult.Reset();
 	TESTopicInfo* pInfo = nullptr;
 	uint32_t bSaidOnce = false;
@@ -143,7 +143,7 @@ bool Cmd_SetSaidOnce_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTopicInfo_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTopicInfo) {
 	arResult.Reset();
 	TESTopic* pTargetTopic = nullptr;
 	TESQuest* pQuest = nullptr;
@@ -222,7 +222,7 @@ bool Cmd_GetTopicInfo_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetParentTopic_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetParentTopic) {
 	arResult.Reset();
 	TESTopicInfo* pTopicInfo = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo) && pTopicInfo && IS_TYPE(pTopicInfo, TESTopicInfo)) {

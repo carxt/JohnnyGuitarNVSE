@@ -56,7 +56,7 @@ inline pfnScriptExecute_t Cmd_DeactivateAllHighlights = reinterpret_cast<pfnScri
 
 extern InventoryRef* (*InventoryRefGetForID)(FormID refID);
 
-bool Cmd_StopHolotape_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(StopHolotape) {
 	arResult.Reset();
 	MapMenu* pMapMenu = MapMenu::GetSingleton();
 	if (!pMapMenu)
@@ -72,7 +72,7 @@ bool Cmd_StopHolotape_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_PlayHolotape_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(PlayHolotape) {
 	arResult.Reset();
 	MapMenu* pMapMenu = MapMenu::GetSingleton();
 	if (!pMapMenu)
@@ -90,7 +90,7 @@ bool Cmd_PlayHolotape_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetCasinoWinnings_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCasinoWinnings) {
 	arResult.Reset();
 	TESCasino* pCasino = nullptr;
 	int32_t iEarnings;
@@ -117,7 +117,7 @@ bool Cmd_SetCasinoWinnings_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCasinoWinnings_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCasinoWinnings) {
 	arResult.Reset();
 	TESCasino* pCasino = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino) && pCasino && IS_TYPE(pCasino, TESCasino)) {
@@ -136,7 +136,7 @@ bool Cmd_GetCasinoWinnings_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCasinoDeckTexture_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCasinoDeckTexture) {
 	arResult.Reset();
 	TESCasino* pCasino = nullptr;
 	uint32_t uiDeck = 0;
@@ -149,7 +149,7 @@ bool Cmd_GetCasinoDeckTexture_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetCasinoDeckTexture_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCasinoDeckTexture) {
 	arResult.Reset();
 	TESCasino* pCasino = nullptr;
 	uint32_t uiDeck;
@@ -161,7 +161,7 @@ bool Cmd_SetCasinoDeckTexture_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCasinoChip_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCasinoChip) {
 	arResult.Reset();
 	TESCasino* pCasino = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino) && pCasino) {
@@ -172,7 +172,7 @@ bool Cmd_GetCasinoChip_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetCasinoChip_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCasinoChip) {
 	arResult.Reset();
 	TESCasino* pCasino = nullptr;
 	TESForm* pChip = nullptr;
@@ -183,7 +183,7 @@ bool Cmd_SetCasinoChip_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ClearMediaLocationControllerOverride_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ClearMediaLocationControllerOverride) {
 	arResult.Reset();
 	MediaLocationControllerTweaks::ResetOverride();
 	arResult.dVal = 1;
@@ -191,7 +191,7 @@ bool Cmd_ClearMediaLocationControllerOverride_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetMediaLocationControllerOverride_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetMediaLocationControllerOverride) {
 	arResult.Reset();
 	MediaLocationController* pCtrl = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCtrl) && pCtrl && IS_TYPE(pCtrl, MediaLocationController)) {
@@ -201,7 +201,7 @@ bool Cmd_SetMediaLocationControllerOverride_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetHUDShudderPower_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetHUDShudderPower) {
 	arResult.Reset();
 	const TESFile* pFile = apScript->GetFile(0);
 	if (pFile)
@@ -209,7 +209,7 @@ bool Cmd_GetHUDShudderPower_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetHUDShudderPower_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetHUDShudderPower) {
 	arResult.Reset();
 	float fPower = -1.f;
 	const TESFile* pFile = apScript->GetFile(0);
@@ -221,14 +221,14 @@ bool Cmd_SetHUDShudderPower_Execute(COMMAND_ARGS) {
 }
 
 
-bool Cmd_ClearCustomMapMarker_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ClearCustomMapMarker) {
 	arResult.Reset();
 	PlayerCharacter::GetSingleton()->RemovePlayerMapMarker();
 	arResult.dVal = 1;
 	return true;
 }
 
-bool Cmd_SetCustomMapMarker_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCustomMapMarker) {
 	arResult.Reset();
 	NiPoint3 kPos;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &kPos.x, &kPos.y, &kPos.z)) {
@@ -248,7 +248,7 @@ bool Cmd_SetCustomMapMarker_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetActorMovementFlags_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetActorMovementFlags) {
 	arResult.Reset();
 	uint32_t uiFlags = 0;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &uiFlags)) {
@@ -267,7 +267,7 @@ bool Cmd_SetActorMovementFlags_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetAlwaysRun_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetAlwaysRun) {
 	arResult.Reset();
 	int32_t iAlwaysRun = -1;
 	BOOL bUpdateFlags = 0;
@@ -286,7 +286,7 @@ bool Cmd_SetAlwaysRun_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetAutoMove_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetAutoMove) {
 	arResult.Reset();
 	int32_t iAutoMove = -1;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &iAutoMove);
@@ -297,18 +297,18 @@ bool Cmd_SetAutoMove_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_HasHealthDamageEffect_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(HasHealthDamageEffect) {
 	arResult.Reset();
 	if (apCallerRef && apCallerRef->IsActor())
 		arResult.dVal = static_cast<Actor*>(apCallerRef)->HasDamageHealthEffect();
 	return true;
 }
 
-bool Cmd_HasHealthDamageEffect_Execute(COMMAND_ARGS) {
-	return Cmd_HasHealthDamageEffect_Eval(apCallerRef, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(HasHealthDamageEffect) {
+	return SCRIPT_FN_CONDITION_NAME(HasHealthDamageEffect)(apCallerRef, nullptr, nullptr, arResult);
 }
 
-bool Cmd_SetExtraAccuracyPenaltyMult_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetExtraAccuracyPenaltyMult) {
 	arResult.Reset();
 	float fMultiplier = 1.f;
 	TESForm* pForm = nullptr;
@@ -326,7 +326,7 @@ bool Cmd_SetExtraAccuracyPenaltyMult_Execute(COMMAND_ARGS) {
 }
 
 
-SPEC_NOINLINE bool Cmd_GetExtraAccuracyPenaltyMult_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetExtraAccuracyPenaltyMult) {
 	arResult.dVal = 1;
 	TESForm* pForm = aParam1.As<TESForm*>();
 	TESForm* pTarget = pForm ? pForm : apCallerRef;
@@ -335,13 +335,13 @@ SPEC_NOINLINE bool Cmd_GetExtraAccuracyPenaltyMult_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_GetExtraAccuracyPenaltyMult_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetExtraAccuracyPenaltyMult) {
 	TESForm* pForm = nullptr;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &pForm);
-	return Cmd_GetExtraAccuracyPenaltyMult_Eval(apCallerRef, pForm, nullptr, arResult);
+	return SCRIPT_FN_CONDITION_NAME(GetExtraAccuracyPenaltyMult)(apCallerRef, pForm, nullptr, arResult);
 }
 
-bool Cmd_RemoveExtraAccuracyPenaltyMult_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RemoveExtraAccuracyPenaltyMult) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pForm)) {
@@ -478,7 +478,7 @@ namespace {
 	}
 }
 
-bool Cmd_GetNearestNavMeshTriangle_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNearestNavMeshTriangle) {
 	arResult.Reset();
 	NiPoint4 kResult = { FLT_MAX, FLT_MAX, FLT_MAX, FLT_MAX };
 	NiPoint4 kPointToTest = { FLT_MAX, FLT_MAX, FLT_MAX, 0.f };
@@ -513,7 +513,7 @@ bool Cmd_GetNearestNavMeshTriangle_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetPointInNavMesh_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetPointInNavMesh) {
 	arResult.Reset();
 	NiPoint4 kResult = { FLT_MAX, FLT_MAX, FLT_MAX, FLT_MAX };
 	NiPoint4 kPointToTest = { FLT_MAX, FLT_MAX, FLT_MAX, 0.f };
@@ -569,7 +569,7 @@ bool __fastcall ValidTempEffect(const EffectItem* apEffectItem) {
 template<typename KEY, typename DATA>
 using ScrapMap = std::unordered_map<KEY, DATA, std::hash<KEY>, std::equal_to<KEY>, BSScrapAllocator<std::pair<const KEY, DATA>>>;
 
-bool Cmd_GetTempIngestibleEffects_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTempIngestibleEffects) {
 	arResult.Reset();
 	NVSEArrayVar* pEffArr = g_arrInterface->CreateArray(nullptr, 0, apScript);
 
@@ -612,7 +612,7 @@ bool Cmd_GetTempIngestibleEffects_Execute(COMMAND_ARGS) {
 }
 
 
-bool Cmd_SetCameraShakeNoHUDShudder_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCameraShakeNoHUDShudder) {
 	float fShakeMult, fTime = 0.f;
 	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fShakeMult, &fTime)) {
@@ -623,7 +623,7 @@ bool Cmd_SetCameraShakeNoHUDShudder_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_RewardKarmaAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RewardKarmaAlt) {
 	arResult.Reset();
 	int32_t iDelta = 0;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &iDelta);
@@ -643,16 +643,16 @@ bool Cmd_RewardKarmaAlt_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_INLINE bool Cmd_GetMoonPhase_Eval(COMMAND_ARGS_EVAL) {
+SPEC_INLINE SCRIPT_FN_CONDITION(GetMoonPhase) {
 	arResult.dVal = Moon::eCurrentPhase;
 	return true;
 }
 
-bool Cmd_GetMoonPhase_Execute(COMMAND_ARGS) {
-	return Cmd_GetMoonPhase_Eval(nullptr, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(GetMoonPhase) {
+	return SCRIPT_FN_CONDITION_NAME(GetMoonPhase)(nullptr, nullptr, nullptr, arResult);
 }
 
-bool Cmd_GetLandTextureUnderFeet_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetLandTextureUnderFeet) {
 	arResult.Reset();
 	TESObjectCELL* pCell = apCallerRef->GetParentCell();
 	if (!pCell || pCell->GetInterior())
@@ -671,7 +671,7 @@ bool Cmd_GetLandTextureUnderFeet_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_RemoveNavmeshObstacle_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RemoveNavmeshObstacle) {
 	arResult.Reset();
 	if (apCallerRef->IsObstacle()) {
 		NavMeshObstacleManager::GetSingleton()->RemoveObstacleForReference(apCallerRef);
@@ -680,7 +680,7 @@ bool Cmd_RemoveNavmeshObstacle_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_AddNavmeshObstacle_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(AddNavmeshObstacle) {
 	arResult.Reset();
 	if (apCallerRef->IsObstacle()) {
 		NavMeshObstacleManager::GetSingleton()->AddObstacleForReference(apCallerRef);
@@ -689,7 +689,7 @@ bool Cmd_AddNavmeshObstacle_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetPlayingEffectShaders_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetPlayingEffectShaders) {
 	arResult.Reset();
 	auto pIter = ProcessLists::GetSingleton()->kMagicEffects.GetHead();
 	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
@@ -710,7 +710,7 @@ bool Cmd_GetPlayingEffectShaders_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetLocationName_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetLocationName) {
 	arResult.Reset();
 	char cLocationName[MAX_PATH] = {};
 	if (apCallerRef->GetParentCell() && apCallerRef->GetParentCell()->GetInterior()) {
@@ -728,13 +728,13 @@ bool Cmd_GetLocationName_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_INLINE bool Cmd_GetLocationSpecificLoadScreensOnly_Eval(COMMAND_ARGS_EVAL) {
+SPEC_INLINE SCRIPT_FN_CONDITION(GetLocationSpecificLoadScreensOnly) {
 	arResult.dVal = LoadingMenu::bLocationSpecificLoadScreensOnly;
 	return true;
 }
 
-bool Cmd_GetLocationSpecificLoadScreensOnly_Execute(COMMAND_ARGS) {
-	return Cmd_GetLocationSpecificLoadScreensOnly_Eval(nullptr, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(GetLocationSpecificLoadScreensOnly) {
+	return SCRIPT_FN_CONDITION_NAME(GetLocationSpecificLoadScreensOnly)(nullptr, nullptr, nullptr, arResult);
 }
 
 bool __fastcall IsHostileCompassTarget(const TESObjectREFR* apTarget) {
@@ -749,7 +749,7 @@ bool __fastcall IsHostileCompassTarget(const TESObjectREFR* apTarget) {
 	return false;
 }
 
-bool Cmd_IsCrimeOrEnemy_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsCrimeOrEnemy) {
 	arResult.Reset();
 	Actor* pActor = static_cast<Actor*>(apCallerRef);
 	const bool bIsActor = apCallerRef->IsActor();
@@ -762,7 +762,7 @@ bool Cmd_IsCrimeOrEnemy_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SendTrespassAlarmAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SendTrespassAlarmAlt) {
 	arResult.Reset();
 	TESForm* pOwner = apCallerRef->GetOwner();
 	if (pOwner) {
@@ -782,7 +782,7 @@ static bool __fastcall IsActorInvisible(Actor* apActor) {
 	return false;
 }
 
-bool Cmd_GetCompassHostiles_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCompassHostiles) {
 	arResult.Reset();
 	BOOL bSkipInvisibleArg = FALSE;
 	BOOL bAccountForImprovedDetection = FALSE; // If player has ImprovedDetection perk effect, then they'll see invisible actors in compass.
@@ -812,7 +812,7 @@ bool Cmd_GetCompassHostiles_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SendStealingAlarm_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SendStealingAlarm) {
 	TESObjectREFR* pContainer;
 	BOOL bCheckItems = FALSE;
 	arResult.Reset();
@@ -858,7 +858,7 @@ bool Cmd_SendStealingAlarm_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCalculatedSpread_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCalculatedSpread) {
 	arResult.Reset();
 	if (!apCallerRef->IsActor())
 		return true;
@@ -896,7 +896,7 @@ bool Cmd_GetCalculatedSpread_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ModNthTempEffectTimeLeft_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ModNthTempEffectTimeLeft) {
 	arResult.Reset();
 	uint32_t uiIndex = 0;
 	float fTimeLeftMod = 0.f;
@@ -924,7 +924,7 @@ bool Cmd_ModNthTempEffectTimeLeft_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_IsHostilesNearby_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsHostilesNearby) {
 	arResult.Reset();
 	const TESObjectCELL* pCell = PlayerCharacter::GetSingleton()->GetParentCell();
 	if (pCell)
@@ -932,27 +932,27 @@ bool Cmd_IsHostilesNearby_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ToggleCombatMusic_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ToggleCombatMusic) {
 	BOOL bValue = TRUE;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &bValue);
 	JohnnyPatches::bCombatMusicDisabled = bValue == FALSE;
 	return true;
 }
 
-bool Cmd_IsCombatMusicEnabled_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsCombatMusicEnabled) {
 	arResult.dVal = JohnnyPatches::bCombatMusicDisabled == false;
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("IsCombatMusicEnabled >> %.f", arResult);
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_IsCompassHostile_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(IsCompassHostile) {
 	arResult.dVal = IsHostileCompassTarget(apCallerRef);
 	return true;
 }
 
-bool Cmd_IsCompassHostile_Execute(COMMAND_ARGS) {
-	Cmd_IsCompassHostile_Eval(apCallerRef, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(IsCompassHostile) {
+	SCRIPT_FN_CONDITION_NAME(IsCompassHostile)(apCallerRef, nullptr, nullptr, arResult);
 	if (Script::GetConsoleOuput()) 
 		Interface::PrintLine("IsCompassHostile >> %.f", arResult);
 	return true;
@@ -962,7 +962,7 @@ void RestoreDisabledPlayerControlsHUDFlags() {
 	HookUtils::SafeWrite32(0x771A53, HUDMainMenu::kXpMeter | HUDMainMenu::kSubtitles | HUDMainMenu::kMessages | HUDMainMenu::kQuestReminder | HUDMainMenu::kRadiationMeter);
 }
 
-bool Cmd_SetDisablePlayerControlsHUDVisibilityFlags_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetDisablePlayerControlsHUDVisibilityFlags) {
 	uint32_t flags;
 	if (NUM_ARGS && ExtractArgsEx(EXTRACT_ARGS_EX, &flags)) {
 		HookUtils::SafeWrite32(0x771A53, flags);
@@ -1049,7 +1049,7 @@ namespace {
 
 }
 
-bool Cmd_GetNearestCompassHostile_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNearestCompassHostile) {
 	arResult.dVal = -1;
 
 	BOOL bSkipInvisibleArg = 0;
@@ -1062,7 +1062,7 @@ bool Cmd_GetNearestCompassHostile_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNearestCompassHostileDirection_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNearestCompassHostileDirection) {
 	arResult.dVal = -1;
 
 	BOOL bSkipInvisibleArg = FALSE;
@@ -1085,15 +1085,15 @@ bool Cmd_GetNearestCompassHostileDirection_Execute(COMMAND_ARGS) {
 
 	return true;
 }
-bool Cmd_HighlightBodyPartAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(HighlightBodyPartAlt) {
 	return Cmd_HighLightBodyPart(PASS_COMMAND_ARGS);
 }
 
-bool Cmd_DeactivateAllHighlightsAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(DeactivateAllHighlightsAlt) {
 	return Cmd_DeactivateAllHighlights(PASS_COMMAND_ARGS);
 }
 
-bool Cmd_RemoveHighlightedRef_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RemoveHighlightedRef) {
 	arResult.Reset();
 
 	if (!apCallerRef) 
@@ -1136,30 +1136,30 @@ bool Cmd_RemoveHighlightedRef_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_DisableMenuArrowKeys_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(DisableMenuArrowKeys) {
 	DisabledArrowKeys::Toggle(true);
 	return true;
 }
-bool Cmd_EnableMenuArrowKeys_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(EnableMenuArrowKeys) {
 	DisabledArrowKeys::Toggle(false);
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_GetRunSpeed_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetRunSpeed) {
 	arResult.Reset();
 	if (apCallerRef->IsActor())
 		arResult.dVal = static_cast<Actor*>(apCallerRef)->GetRunSpeed();
 	return true;
 }
 
-bool Cmd_GetRunSpeed_Execute(COMMAND_ARGS) {
-	Cmd_GetRunSpeed_Eval(apCallerRef, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(GetRunSpeed) {
+	SCRIPT_FN_CONDITION_NAME(GetRunSpeed)(apCallerRef, nullptr, nullptr, arResult);
 	if (Script::GetConsoleOuput()) 
 		Interface::PrintLine("GetRunSpeed >> %.2f", arResult);
 	return true;
 }
 
-bool Cmd_ToggleNthPipboyLight_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ToggleNthPipboyLight) {
 	uint32_t uiIndex = UINT32_MAX;
 	BOOL bVisibleArg = FALSE;
 	arResult.Reset();
@@ -1174,7 +1174,7 @@ bool Cmd_ToggleNthPipboyLight_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_UnsetAV_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(UnsetAV) {
 	arResult.Reset();
 	ActorValue::Index eActorValue = ActorValue::Index::NONE;
 	if (apCallerRef->IsActor() && ExtractArgsEx(EXTRACT_ARGS_EX, &eActorValue)) {
@@ -1200,7 +1200,7 @@ bool Cmd_UnsetAV_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_UnforceAV_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(UnforceAV) {
 	arResult.Reset();
 	ActorValue::Index eActorValue = ActorValue::Index::NONE;
 	if (apCallerRef->IsActor() && ExtractArgsEx(EXTRACT_ARGS_EX, &eActorValue)) {
@@ -1226,7 +1226,7 @@ bool Cmd_UnforceAV_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetVelEx_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetVelEx) {
 	arResult.Reset();
 	NiPoint3 kVelocity;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &kVelocity.x, &kVelocity.y, &kVelocity.z)) {
@@ -1236,7 +1236,7 @@ bool Cmd_SetVelEx_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ApplyWeaponPoison_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ApplyWeaponPoison) {
 	//removal support by jazzisparis
 	arResult.Reset();
 	AlchemyItem* pPoison = nullptr;
@@ -1270,7 +1270,7 @@ bool Cmd_ApplyWeaponPoison_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_TogglePipBoy_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(TogglePipBoy) {
 	arResult.Reset();
 	Interface::MenuID eMenu = Interface::MenuID::NoMenu;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &eMenu);
@@ -1287,7 +1287,7 @@ bool Cmd_TogglePipBoy_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ToggleLevelUpMenu_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ToggleLevelUpMenu) {
 	arResult.Reset();
 	BOOL bValue = FALSE;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &bValue)) {
@@ -1297,19 +1297,19 @@ bool Cmd_ToggleLevelUpMenu_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_INLINE bool Cmd_IsLevelUpMenuEnabled_Eval(COMMAND_ARGS_EVAL) {
+SPEC_INLINE SCRIPT_FN_CONDITION(IsLevelUpMenuEnabled) {
 	arResult.dVal = DisabledLevelUp::GetShowLevelUpMenu();
 	return true;
 }
 
-bool Cmd_IsLevelUpMenuEnabled_Execute(COMMAND_ARGS) {
-	Cmd_IsLevelUpMenuEnabled_Eval(nullptr, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(IsLevelUpMenuEnabled) {
+	SCRIPT_FN_CONDITION_NAME(IsLevelUpMenuEnabled)(nullptr, nullptr, nullptr, arResult);
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("IsLevelUpMenuEnabled >> %.f", arResult);
 	return true;
 }
 
-bool Cmd_Jump_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(Jump) {
 	arResult.Reset();
 	if (apCallerRef->IsMobileObject()) {
 		static_cast<MobileObject*>(apCallerRef)->Jump();
@@ -1318,7 +1318,7 @@ bool Cmd_Jump_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_StopVATSCam_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(StopVATSCam) {
 	PlayerCharacter::GetSingleton()->ResetKillCam(KILL_CAM_TYPE::VATS, false);
 	arResult.dVal = 1;
 	return true;
@@ -1327,7 +1327,7 @@ bool Cmd_StopVATSCam_Execute(COMMAND_ARGS) {
 constexpr inline AddressPtr<float, 0x11DFED4> fCameraShakeMult;
 constexpr inline AddressPtr<float, 0x11DFED8> fCameraShakeCurrentTime;
 
-bool Cmd_SetCameraShake_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCameraShake) {
 	arResult.Reset();
 	float fShakeMult;
 	float fTime;
@@ -1339,7 +1339,7 @@ bool Cmd_SetCameraShake_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_DisableMuzzleFlashLights_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(DisableMuzzleFlashLights) {
 	arResult.Reset();
 	DisabledMuzzleFlashLights::Mode eMode = DisabledMuzzleFlashLights::Mode::NONE;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &eMode);
@@ -1351,7 +1351,7 @@ bool Cmd_DisableMuzzleFlashLights_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ToggleDisableSaves_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ToggleDisableSaves) {
 	BOOL bDisable = TRUE;
 	uint32_t uiTypeFlags = DisabledSaves::SaveTypeFlags::ALL;
 	const TESFile* pFile = apScript->GetFile(0);
@@ -1363,7 +1363,7 @@ bool Cmd_ToggleDisableSaves_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_EjectCasing_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(EjectCasing) {
 	arResult.Reset();
 	if (!apCallerRef || !apCallerRef->IsActor())
 		return true;
@@ -1414,7 +1414,7 @@ bool Cmd_EjectCasing_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_PathToRef_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(PathToRef) {
 	arResult.Reset();
 	TESObjectREFR* pTarget = nullptr;
 	float fRadius = -1.f;
@@ -1436,19 +1436,19 @@ bool Cmd_PathToRef_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_INLINE bool Cmd_GetGrenadeHoldTime_Eval(COMMAND_ARGS_EVAL) {
+SPEC_INLINE SCRIPT_FN_CONDITION(GetGrenadeHoldTime) {
 	arResult.dVal = PlayerCharacter::GetSingleton()->fProjectileReleaseTimer;
 	return true;
 }
 
-bool Cmd_GetGrenadeHoldTime_Execute(COMMAND_ARGS) {
-	Cmd_GetGrenadeHoldTime_Eval(nullptr, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(GetGrenadeHoldTime) {
+	SCRIPT_FN_CONDITION_NAME(GetGrenadeHoldTime)(nullptr, nullptr, nullptr, arResult);
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("GetGrenadeHoldTime >> %f", arResult);
 	return true;
 }
 
-bool Cmd_GetWeaponsForMod_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetWeaponsForMod) {
 	arResult.Reset();
 	TESObjectIMOD* pTargetMod = nullptr;
 	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &pTargetMod) || !pTargetMod || NOT_ID(pTargetMod, TESObjectIMOD))
@@ -1477,7 +1477,7 @@ bool Cmd_GetWeaponsForMod_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_IsInDialogueWithPlayer_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(IsInDialogueWithPlayer) {
 	arResult.Reset();
 	if (apCallerRef && apCallerRef->IsMobileObject()) {
 		arResult.dVal = static_cast<Actor*>(apCallerRef)->IsInDialogueWithPlayer();
@@ -1485,14 +1485,14 @@ SPEC_NOINLINE bool Cmd_IsInDialogueWithPlayer_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_IsInDialogueWithPlayer_Execute(COMMAND_ARGS) {
-	Cmd_IsInDialogueWithPlayer_Eval(apCallerRef, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(IsInDialogueWithPlayer) {
+	SCRIPT_FN_CONDITION_NAME(IsInDialogueWithPlayer)(apCallerRef, nullptr, nullptr, arResult);
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("IsInDialogueWithPlayer >> %f", arResult);
 	return true;
 }
 
-bool Cmd_PathToPoint_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(PathToPoint) {
 	arResult.Reset();
 	NiPoint3 kTarget;
 	float fFaceAngle = FLT_MAX;
@@ -1512,7 +1512,7 @@ bool Cmd_PathToPoint_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetYieldTimer_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetYieldTimer) {
 	float fTime;
 	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &fTime)) {
@@ -1522,19 +1522,19 @@ bool Cmd_SetYieldTimer_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_INLINE bool Cmd_GetYieldTimer_Eval(COMMAND_ARGS_EVAL) {
+SPEC_INLINE SCRIPT_FN_CONDITION(GetYieldTimer) {
 	arResult.dVal = PlayerCharacter::GetSingleton()->fYieldTimer;
 	return true;
 }
 
-bool Cmd_GetYieldTimer_Execute(COMMAND_ARGS) {
-	Cmd_GetYieldTimer_Eval(nullptr, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(GetYieldTimer) {
+	SCRIPT_FN_CONDITION_NAME(GetYieldTimer)(nullptr, nullptr, nullptr, arResult);
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("GetYieldTimer >> %f", arResult);
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_GetPCInRootWorldspace_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetPCInRootWorldspace) {
 	arResult.Reset();
 	const TESWorldSpace* pWorldSpace = aParam1.As<TESWorldSpace*>();
 	const MapMenu* pMapMenu = MapMenu::GetSingleton();
@@ -1543,13 +1543,13 @@ SPEC_NOINLINE bool Cmd_GetPCInRootWorldspace_Eval(COMMAND_ARGS_EVAL) {
 	return true;  
 }
 
-bool Cmd_GetPCInRootWorldspace_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetPCInRootWorldspace) {
 	TESWorldSpace* pWorldSpace = nullptr;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &pWorldSpace);
-	return Cmd_GetPCInRootWorldspace_Eval(apCallerRef, pWorldSpace, nullptr, arResult);;
+	return SCRIPT_FN_CONDITION_NAME(GetPCInRootWorldspace)(apCallerRef, pWorldSpace, nullptr, arResult);;
 }
 
-bool Cmd_GetPCRootWorldspace_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetPCRootWorldspace) {
 	arResult.Reset();
 	auto pMapMenu = MapMenu::GetSingleton();
 	if (pMapMenu && pMapMenu->parentmostLastExtDoorWorldspace)

@@ -28,8 +28,8 @@
 ExpressionEvaluatorUtils s_expEvalUtils;
 #endif
 
-#define REG_CMD(name) apNVSE->RegisterCommand(&const_cast<ScriptFunction&>(kCommandInfo_##name));
-#define REG_TYPED_CMD(name, type) apNVSE->RegisterTypedCommand(&const_cast<ScriptFunction&>(kCommandInfo_##name),kRetnType_##type);
+#define REG_CMD(name) apNVSE->RegisterCommand(&SCRIPT_FN_DECL_NAME(name));
+#define REG_TYPED_CMD(name, type) apNVSE->RegisterTypedCommand(&SCRIPT_FN_DECL_NAME(name),kRetnType_##type);
 
 namespace JohnnyCommands {
 

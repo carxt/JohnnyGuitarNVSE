@@ -58,7 +58,7 @@ extern _InventoryReferenceGetForRefID InventoryRefGetForID;
 float(*GetWeaponDPS)(ActorValueOwner* avOwner, TESObjectWEAP* weapon, float condition, uint8_t arg4, ItemChange* entry, uint8_t arg6, uint8_t arg7, int arg8, float arg9, float arg10, uint8_t arg11, uint8_t arg12, TESForm* ammo) =
 (float(*)(ActorValueOwner*, TESObjectWEAP*, float, uint8_t, ItemChange*, uint8_t, uint8_t, int, float, float, uint8_t, uint8_t, TESForm*))0x645380;
 
-bool Cmd_RemoveNoteQuest_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RemoveNoteQuest) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	TESQuest* pQuest = nullptr;
@@ -69,7 +69,7 @@ bool Cmd_RemoveNoteQuest_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_AddNoteQuest_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(AddNoteQuest) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	TESQuest* pQuest = nullptr;
@@ -80,7 +80,7 @@ bool Cmd_AddNoteQuest_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNoteQuestList_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNoteQuestList) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	NVSEArrayVar* pQuests = g_arrInterface->CreateArray(nullptr, 0, apScript);
@@ -97,7 +97,7 @@ bool Cmd_GetNoteQuestList_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetNoteImage_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetNoteImage) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	char cPath[MAX_PATH] = {};
@@ -111,7 +111,7 @@ bool Cmd_SetNoteImage_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNoteImage_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNoteImage) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pNote) && pNote && IS_TYPE(pNote, BGSNote)) {
@@ -121,7 +121,7 @@ bool Cmd_GetNoteImage_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_SetNoteTopic_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetNoteTopic) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	TESTopic* pTopic = nullptr;
@@ -132,7 +132,7 @@ bool Cmd_SetNoteTopic_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNoteTopic_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNoteTopic) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pNote) && pNote && IS_TYPE(pNote, BGSNote)) {
@@ -143,7 +143,7 @@ bool Cmd_GetNoteTopic_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetNoteSound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetNoteSound) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	TESSound* pSound = nullptr;
@@ -154,7 +154,7 @@ bool Cmd_SetNoteSound_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNoteSound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNoteSound) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pNote) && pNote && IS_TYPE(pNote, BGSNote)) {
@@ -165,7 +165,7 @@ bool Cmd_GetNoteSound_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetNoteType_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetNoteType) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	BGSNote::Type eType;
@@ -176,7 +176,7 @@ bool Cmd_SetNoteType_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetNoteType_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNoteType) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pNote) && pNote && IS_TYPE(pNote, BGSNote)) {
@@ -185,7 +185,7 @@ bool Cmd_GetNoteType_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetNoteSpeaker_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetNoteSpeaker) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	TESActorBase* pSpeaker = nullptr;
@@ -195,7 +195,7 @@ bool Cmd_SetNoteSpeaker_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_GetNoteSpeaker_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetNoteSpeaker) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pNote) && pNote && IS_TYPE(pNote, BGSNote)) {
@@ -206,7 +206,7 @@ bool Cmd_GetNoteSpeaker_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCurrentFurnitureRef_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCurrentFurnitureRef) {
 	arResult.Reset();
 	if (apCallerRef && apCallerRef->IsActor()) {
 		const BaseProcess* pAIProcess = static_cast<Actor*>(apCallerRef)->GetCurrentAIProcess();
@@ -219,7 +219,7 @@ bool Cmd_GetCurrentFurnitureRef_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_HideItemBarterEx_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(HideItemBarterEx) {
 	const TESForm* pItem = nullptr;
 	const TESForm* pSeller = nullptr;
 	BOOL bAdd = TRUE;
@@ -236,7 +236,7 @@ bool Cmd_HideItemBarterEx_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_IsItemBarterHiddenEx_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsItemBarterHiddenEx) {
 	arResult.Reset();
 	const TESForm* pItem = nullptr;
 	const TESForm* pSeller = nullptr;
@@ -251,7 +251,7 @@ bool Cmd_IsItemBarterHiddenEx_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_IsRadioRefPlaying_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(IsRadioRefPlaying) {
 	arResult.Reset();
 	if (apCallerRef && apCallerRef->GetObjectReference() && IS_TYPE(apCallerRef->GetObjectReference(), TESObjectACTI)) {
 		TESObjectACTI* pActivator = static_cast<TESObjectACTI*>(apCallerRef->GetObjectReference());
@@ -261,11 +261,11 @@ SPEC_NOINLINE bool Cmd_IsRadioRefPlaying_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_IsRadioRefPlaying_Execute(COMMAND_ARGS) {
-	return Cmd_IsRadioRefPlaying_Eval(apCallerRef, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(IsRadioRefPlaying) {
+	return SCRIPT_FN_CONDITION_NAME(IsRadioRefPlaying)(apCallerRef, nullptr, nullptr, arResult);
 }
 
-bool Cmd_TuneRadioRef_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(TuneRadioRef) {
 	BGSTalkingActivator* pTalkingActivator = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTalkingActivator) && apCallerRef && apCallerRef->GetObjectReference() && IS_TYPE(apCallerRef->GetObjectReference(), TESObjectACTI)) {
 		TESObjectACTI* pActivator = static_cast<TESObjectACTI*>(apCallerRef->GetObjectReference());
@@ -289,7 +289,7 @@ bool Cmd_TuneRadioRef_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetFormRecipesAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetFormRecipesAlt) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 	NVSEArrayVar* pRecipes = g_arrInterface->CreateArray(nullptr, 0, apScript);
@@ -315,7 +315,7 @@ bool Cmd_GetFormRecipesAlt_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetFactionFlags_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetFactionFlags) {
 	arResult.Reset();
 	TESFaction* pFaction = nullptr;
 	uint32_t uiFlags = 0;
@@ -326,7 +326,7 @@ bool Cmd_SetFactionFlags_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetFactionFlags_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetFactionFlags) {
 	arResult.Reset();
 	TESFaction* pFaction = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pFaction) && pFaction && IS_ID(pFaction, TESFaction)) {
@@ -337,7 +337,7 @@ bool Cmd_GetFactionFlags_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_RemoveScopeModelPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RemoveScopeModelPath) {
 	arResult.Reset();
 	TESObjectWEAP* pWeapon = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pWeapon) && pWeapon && IS_ID(pWeapon, TESObjectWEAP)) {
@@ -350,12 +350,12 @@ bool Cmd_RemoveScopeModelPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetLightingTemplateCell_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetLightingTemplateCell) {
 	arResult.Reset();
 	return true;
 }
 
-bool Cmd_GetLightingTemplateCell_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetLightingTemplateCell) {
 	arResult.Reset();
 	return true;
 }
@@ -567,7 +567,7 @@ namespace {
 	}
 }
 
-bool Cmd_SetLightingTemplateTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetLightingTemplateTraitNumeric) {
 	arResult.Reset();
 	LightingTemplateTraits eTrait = LightingTemplateTraits::NONE;
 	BGSLightingTemplate* pTemplate = nullptr;
@@ -578,7 +578,7 @@ bool Cmd_SetLightingTemplateTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetLightingTemplateTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetLightingTemplateTraitNumeric) {
 	arResult.Reset();
 	LightingTemplateTraits eTrait = LightingTemplateTraits::NONE;
 	BGSLightingTemplate* pTemplate = nullptr;
@@ -588,7 +588,7 @@ bool Cmd_GetLightingTemplateTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetInteriorLightingTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetInteriorLightingTraitNumeric) {
 	arResult.Reset();
 	TESObjectCELL* pCell = nullptr;
 	InteriorDataTraits eTrait = InteriorDataTraits::NONE;
@@ -601,7 +601,7 @@ bool Cmd_GetInteriorLightingTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetInteriorLightingTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetInteriorLightingTraitNumeric) {
 	arResult.Reset();
 	TESObjectCELL* pCell = nullptr;
 	InteriorDataTraits eTrait = InteriorDataTraits::NONE;
@@ -615,7 +615,7 @@ bool Cmd_SetInteriorLightingTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetWorldspaceEncounterZone_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetWorldspaceEncounterZone) {
 	arResult.Reset();
 	BGSEncounterZone* pZone = nullptr;
 	TESWorldSpace* pWorld = nullptr;
@@ -630,7 +630,7 @@ bool Cmd_SetWorldspaceEncounterZone_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetWorldspaceEncounterZone_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetWorldspaceEncounterZone) {
 	arResult.Reset();
 	TESWorldSpace* pWorld = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pWorld) && pWorld && IS_TYPE(pWorld, TESWorldSpace)) {
@@ -641,7 +641,7 @@ bool Cmd_GetWorldspaceEncounterZone_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetCellEncounterZone_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCellEncounterZone) {
 	arResult.Reset();
 	BGSEncounterZone* pZone = nullptr;
 	TESObjectCELL* pCell = nullptr;
@@ -656,7 +656,7 @@ bool Cmd_SetCellEncounterZone_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetRefEncounterZone_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetRefEncounterZone) {
 	arResult.Reset();
 	BGSEncounterZone* pZone = nullptr;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &pZone);
@@ -667,7 +667,7 @@ bool Cmd_SetRefEncounterZone_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetRefEncounterZone_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetRefEncounterZone) {
 	arResult.Reset();
 	BGSEncounterZone* pZone = apCallerRef->GetExtra()->GetEncounterZone();
 	if (pZone)
@@ -675,7 +675,7 @@ bool Cmd_GetRefEncounterZone_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetRefActivationPromptOverride_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetRefActivationPromptOverride) {
 	arResult.Reset();
 	char cPrompt[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cPrompt)) {
@@ -685,7 +685,7 @@ bool Cmd_SetRefActivationPromptOverride_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetRefActivationPromptOverride_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetRefActivationPromptOverride) {
 	arResult.Reset();
 	ExtraActivateRef* pActivateRef = apCallerRef->GetExtra()->GetExtraData<ExtraActivateRef>();
 	if (pActivateRef) {
@@ -696,7 +696,7 @@ bool Cmd_GetRefActivationPromptOverride_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetWeaponAltTextures_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetWeaponAltTextures) {
 	arResult.Reset();
 	TESObjectWEAP* pWeapon = nullptr;
 	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
@@ -714,7 +714,7 @@ bool Cmd_GetWeaponAltTextures_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetIdleMarkerAnimations_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetIdleMarkerAnimations) {
 	arResult.Reset();
 	BGSIdleMarker* pMarker = nullptr;
 	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
@@ -727,7 +727,7 @@ bool Cmd_GetIdleMarkerAnimations_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetIdleMarkerAnimation_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetIdleMarkerAnimation) {
 	arResult.Reset();
 	BGSIdleMarker* pMarker = nullptr;
 	TESIdleForm* pIdle = nullptr;
@@ -739,7 +739,7 @@ bool Cmd_SetIdleMarkerAnimation_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetIdleMarkerAnimations_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetIdleMarkerAnimations) {
 	arResult.Reset();
 	BGSIdleMarker* pMarker = nullptr;
 	uint32_t uiArrayID = UINT32_MAX;
@@ -771,7 +771,7 @@ bool Cmd_SetIdleMarkerAnimations_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetIdleMarkerTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetIdleMarkerTraitNumeric) {
 	arResult.Reset();
 	BGSIdleMarker* pMarker = nullptr;
 	uint32_t uiTrait = UINT32_MAX;
@@ -795,7 +795,7 @@ bool Cmd_GetIdleMarkerTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetIdleMarkerTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetIdleMarkerTraitNumeric) {
 	arResult.Reset();
 	BGSIdleMarker* pMarker = nullptr;
 	uint32_t uiTrait = UINT32_MAX;
@@ -830,7 +830,7 @@ TESModelTextureSwap* __fastcall GetArmorModel(TESObjectARMO* apArmor, uint32_t a
 	}
 }
 
-bool Cmd_GetAltTexturesEx_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetAltTexturesEx) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 	uint32_t uiWhichModel;
@@ -861,7 +861,7 @@ bool Cmd_GetAltTexturesEx_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetArmorAltTextures_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetArmorAltTextures) {
 	arResult.Reset();
 	TESObjectARMO* pArmor = nullptr;
 	uint32_t uiWhichModel;
@@ -883,7 +883,7 @@ bool Cmd_GetArmorAltTextures_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetWeaponAltTexture_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetWeaponAltTexture) {
 	arResult.Reset();
 	TESObjectWEAP* pWeapon = nullptr;
 	BGSTextureSet* pTextureSet = nullptr;
@@ -902,7 +902,7 @@ bool Cmd_SetWeaponAltTexture_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetArmorAltTexture_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetArmorAltTexture) {
 	arResult.Reset();
 	BGSTextureSet* pTextureSet = nullptr;
 	TESObjectARMO* pArmor = nullptr;
@@ -926,7 +926,7 @@ bool Cmd_SetArmorAltTexture_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ClearWeaponAltTexture_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ClearWeaponAltTexture) {
 	arResult.Reset();
 	TESObjectWEAP* pWeapon;
 	int32_t iIndex = -2;
@@ -945,7 +945,7 @@ bool Cmd_ClearWeaponAltTexture_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_ClearArmorAltTexture_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ClearArmorAltTexture) {
 	arResult.Reset();
 	TESObjectARMO* pArmor = nullptr;
 	int32_t iIndex = -2;
@@ -969,7 +969,7 @@ bool Cmd_ClearArmorAltTexture_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetEffectShaderTexturePath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetEffectShaderTexturePath) {
 	arResult.Reset();
 	TESEffectShader* pShader = nullptr;
 	uint32_t uiTexture;
@@ -991,7 +991,7 @@ bool Cmd_SetEffectShaderTexturePath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetEffectShaderTexturePath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetEffectShaderTexturePath) {
 	arResult.Reset();
 	TESEffectShader* pShader = nullptr;
 	uint32_t uiTexture;
@@ -1020,7 +1020,7 @@ static uint32_t __fastcall SwapRGB(uint32_t rgbhex) {
 	return (b << 0x10) + (g << 0x8) + r;
 }
 
-bool Cmd_SetEffectShaderTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetEffectShaderTraitNumeric) {
 	arResult.Reset();
 	TESEffectShader* pShader = nullptr;
 	uint32_t uiTrait = UINT32_MAX;
@@ -1066,7 +1066,7 @@ bool Cmd_SetEffectShaderTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetEffectShaderTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetEffectShaderTraitNumeric) {
 	arResult.Reset();
 	TESEffectShader* pShader = nullptr;
 	uint32_t uiTrait = UINT32_MAX;
@@ -1114,7 +1114,7 @@ bool Cmd_GetEffectShaderTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetAvailablePerks_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetAvailablePerks) {
 	arResult.Reset();
 	Actor* pTarget = PlayerCharacter::GetSingleton();
 	if (apCallerRef && apCallerRef->IsActor())
@@ -1144,7 +1144,7 @@ bool Cmd_GetAvailablePerks_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_FaceGenRefreshAppearance_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(FaceGenRefreshAppearance) {
 	arResult.Reset();
 	if (apCallerRef && apCallerRef->IsCharacter()) {
 		static_cast<Character*>(apCallerRef)->Reset3D();
@@ -1153,7 +1153,7 @@ bool Cmd_FaceGenRefreshAppearance_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_FaceGenGetNthProperty_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(FaceGenGetNthProperty) {
 	arResult.Reset();
 	TESNPC* pNPC = nullptr;
 	uint32_t uiData = 0;
@@ -1171,7 +1171,7 @@ bool Cmd_FaceGenGetNthProperty_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_FaceGenSetNthProperty_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(FaceGenSetNthProperty) {
 	arResult.Reset();
 	TESNPC* pNPC = nullptr;
 	uint32_t uiData = 0;
@@ -1189,7 +1189,7 @@ bool Cmd_FaceGenSetNthProperty_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetPlayerKarmaTitle_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetPlayerKarmaTitle) {
 	arResult.Reset();
 	const char* pTitle = "";
 	BOOL bUseAlignment = 0;
@@ -1222,7 +1222,7 @@ bool Cmd_GetPlayerKarmaTitle_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTalkingActivatorActor_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTalkingActivatorActor) {
 	arResult.Reset();
 	BGSTalkingActivator* activator = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &activator) && activator && IS_TYPE(activator, BGSTalkingActivator)) {
@@ -1234,7 +1234,7 @@ bool Cmd_GetTalkingActivatorActor_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetActorEffectType_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetActorEffectType) {
 	arResult.Reset();
 	SpellItem* pSpell = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSpell) && pSpell && IS_TYPE(pSpell, SpellItem)) {
@@ -1248,7 +1248,7 @@ bool Cmd_GetActorEffectType_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetBodyPartTraitString_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetBodyPartTraitString) {
 	arResult.Reset();
 	const char* pText = nullptr;
 	BGSBodyPartData* pPartData = nullptr;
@@ -1288,7 +1288,7 @@ bool Cmd_GetBodyPartTraitString_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetMessageIconPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetMessageIconPath) {
 	BOOL bFemale = FALSE;
 	TESForm* pForm = nullptr;
 	const char* pPath = nullptr;
@@ -1309,7 +1309,7 @@ bool Cmd_GetMessageIconPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetMessageIconPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetMessageIconPath) {
 	arResult.Reset();
 	char cPath[MAX_PATH] = {};
 	BOOL bFemale = FALSE;
@@ -1332,7 +1332,7 @@ bool Cmd_SetMessageIconPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetNoteRead_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetNoteRead) {
 	arResult.Reset();
 	BGSNote* pNote = nullptr;
 	BOOL bRead = FALSE;
@@ -1347,7 +1347,7 @@ bool Cmd_SetNoteRead_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetQuestDelay_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetQuestDelay) {
 	arResult.Reset();
 	TESQuest* pQuest = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pQuest) && pQuest && IS_TYPE(pQuest, TESQuest)) {
@@ -1358,7 +1358,7 @@ bool Cmd_GetQuestDelay_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetWeaponVATSTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetWeaponVATSTraitNumeric) {
 	arResult.Reset();
 	TESObjectWEAP* pWeapon = nullptr;
 	uint32_t uiTrait = 0;
@@ -1386,7 +1386,7 @@ bool Cmd_GetWeaponVATSTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetWeaponVATSTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetWeaponVATSTraitNumeric) {
 	arResult.Reset();
 	TESObjectWEAP* pWeapon = nullptr;
 	uint32_t uiTrait = 0;
@@ -1417,7 +1417,7 @@ bool Cmd_SetWeaponVATSTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_GetQuestFailed_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetQuestFailed) {
 	arResult.Reset();
 	TESQuest* pQuest = aParam1.As<TESQuest*>();
 	if (pQuest && pQuest->GetFormType() == FORM_TYPE::TESQuest)
@@ -1425,16 +1425,16 @@ SPEC_NOINLINE bool Cmd_GetQuestFailed_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_GetQuestFailed_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetQuestFailed) {
 	TESQuest* pQuest = nullptr;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &pQuest);
-	Cmd_GetQuestFailed_Eval(nullptr, pQuest, nullptr, arResult);
+	SCRIPT_FN_CONDITION_NAME(GetQuestFailed)(nullptr, pQuest, nullptr, arResult);
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("GetQuestFailed >> %.2f", arResult);
 	return true;
 }
 
-bool Cmd_GetWeaponWorldModelPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetWeaponWorldModelPath) {
 	arResult.Reset();
 	TESObjectWEAP* pWeapon = nullptr;
 	const char* pPath = nullptr;
@@ -1447,7 +1447,7 @@ bool Cmd_GetWeaponWorldModelPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetWeaponWorldModelPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetWeaponWorldModelPath) {
 	arResult.Reset();
 	TESObjectWEAP* pWeapon = nullptr;
 	char cPath[MAX_PATH] = {};
@@ -1458,7 +1458,7 @@ bool Cmd_SetWeaponWorldModelPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetProjectileSound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetProjectileSound) {
 	arResult.Reset();
 	BGSProjectile* pProjectile = nullptr;
 	TESSound* pSound = nullptr;
@@ -1483,7 +1483,7 @@ bool Cmd_SetProjectileSound_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetExplosionSound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetExplosionSound) {
 	arResult.Reset();
 	BGSExplosion* pExplosion = nullptr;
 	TESSound* pSound = nullptr;
@@ -1498,7 +1498,7 @@ bool Cmd_SetExplosionSound_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCreatureCombatSkill_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCreatureCombatSkill) {
 	arResult.Reset();
 	TESCreature* pCreature = nullptr;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &pCreature);
@@ -1516,7 +1516,7 @@ bool Cmd_GetCreatureCombatSkill_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetContainerSound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetContainerSound) {
 	int32_t iSoundType = -1;
 	TESObjectCONT* pContainer = nullptr;
 	TESSound* pSound = nullptr;
@@ -1543,7 +1543,7 @@ bool Cmd_SetContainerSound_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetContainerSound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetContainerSound) {
 	arResult.Reset();
 	int32_t iSoundType = -1;
 	TESObjectCONT* pContainer = nullptr;
@@ -1567,7 +1567,7 @@ bool Cmd_GetContainerSound_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetRaceFlag_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetRaceFlag) {
 	TESRace* pRace = nullptr;
 	uint32_t uiBit = 32;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRace, &uiBit) && pRace && IS_TYPE(pRace, TESRace) && uiBit < 32) {
@@ -1577,7 +1577,7 @@ bool Cmd_GetRaceFlag_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetRaceFlag_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetRaceFlag) {
 	TESRace* pRace = nullptr;
 	uint32_t uiBit = 32;
 	BOOL bSet = FALSE;
@@ -1590,21 +1590,21 @@ bool Cmd_SetRaceFlag_Execute(COMMAND_ARGS) {
 }
 
 // 0 - alive, 1 - dying/ragdolled, 2 - dead, 3 - unconscious, 5 - restrained, 6 - essential unconscious
-SPEC_NOINLINE bool Cmd_GetLifeState_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetLifeState) {
 	arResult.dVal = -1;
 	if (apCallerRef && apCallerRef->IsActor())
 		arResult.dVal = static_cast<Actor*>(apCallerRef)->GetLifeState();
 	return true;
 }
 
-bool Cmd_GetLifeState_Execute(COMMAND_ARGS) {
-	Cmd_GetLifeState_Eval(apCallerRef, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(GetLifeState) {
+	SCRIPT_FN_CONDITION_NAME(GetLifeState)(apCallerRef, nullptr, nullptr, arResult);
 	if (Script::GetConsoleOuput()) 
 		Interface::PrintLine("GetLifeState >> %.f", arResult);
 	return true;
 }
 
-bool Cmd_GetFactionMembers_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetFactionMembers) {
 	arResult.Reset();
 	TESFaction* pFaction = nullptr;
 	int32_t iRank = -1;
@@ -1631,7 +1631,7 @@ bool Cmd_GetFactionMembers_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetEquipType_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetEquipType) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 	BGSEquipType::Type eType = BGSEquipType::Type::NONE;
@@ -1645,7 +1645,7 @@ bool Cmd_SetEquipType_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetRaceHeadModelPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetRaceHeadModelPath) {
 	arResult.Reset();
 	TESRace* pRace = nullptr;
 	TESRace::HeadPart ePart = TESRace::HeadPart::COUNT;
@@ -1663,7 +1663,7 @@ bool Cmd_GetRaceHeadModelPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetRaceBodyModelPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetRaceBodyModelPath) {
 	arResult.Reset();
 	TESRace* pRace = nullptr;
 	TESRace::BodyPart ePart = TESRace::BodyPart::COUNT;
@@ -1681,7 +1681,7 @@ bool Cmd_GetRaceBodyModelPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetFacegenModelFlag_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetFacegenModelFlag) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 	uint32_t uiBit = 8;
@@ -1698,7 +1698,7 @@ bool Cmd_GetFacegenModelFlag_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetFacegenModelFlag_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetFacegenModelFlag) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 	uint32_t uiBit = 8;
@@ -1715,7 +1715,7 @@ bool Cmd_SetFacegenModelFlag_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_GetBaseScale_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetBaseScale) {
 	arResult.Reset();
 	TESActorBase* pBase = aParam1.As<TESActorBase*>();
 	if (pBase) {
@@ -1731,16 +1731,16 @@ SPEC_NOINLINE bool Cmd_GetBaseScale_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_GetBaseScale_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetBaseScale) {
 	TESActorBase* pBase = nullptr;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &pBase);
-	Cmd_GetBaseScale_Eval(apCallerRef, pBase, nullptr, arResult);
+	SCRIPT_FN_CONDITION_NAME(GetBaseScale)(apCallerRef, pBase, nullptr, arResult);
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("GetBaseScale : %0.2f", arResult);
 	return true;
 }
 
-bool Cmd_RemovePrimitive_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RemovePrimitive) {
 	arResult.Reset();
 	if (apCallerRef->GetExtra()->HasExtra<ExtraPrimitive>()) {
 		ExtraPrimitive* pPrimitive = apCallerRef->GetExtra()->GetExtraData<ExtraPrimitive>();
@@ -1750,13 +1750,13 @@ bool Cmd_RemovePrimitive_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_GetPrimitiveType_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetPrimitiveType) {
 	ExtraPrimitive* pPrimitive = apCallerRef->GetExtra()->GetExtraData<ExtraPrimitive>();
 	arResult.dVal = (pPrimitive && pPrimitive->pPrimitive) ? pPrimitive->pPrimitive->GetType() : 0;
 	return true;
 }
 
-bool Cmd_GetMusicTypePath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetMusicTypePath) {
 	BGSMusicType* pMusic = nullptr;
 	const char* pPath = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMusic) && pMusic && IS_TYPE(pMusic, BGSMusicType)) {
@@ -1768,7 +1768,7 @@ bool Cmd_GetMusicTypePath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetMusicTypeDB_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetMusicTypeDB) {
 	BGSMusicType* pMusic = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMusic) && pMusic && IS_TYPE(pMusic, BGSMusicType)) {
 		arResult.dVal = pMusic->fAttenuation;
@@ -1778,7 +1778,7 @@ bool Cmd_GetMusicTypeDB_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetMusicTypeDB_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetMusicTypeDB) {
 	BGSMusicType* pMusic = nullptr;
 	float fAttenuation = 0;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMusic, &fAttenuation) && pMusic && IS_TYPE(pMusic, BGSMusicType)) {
@@ -1788,7 +1788,7 @@ bool Cmd_SetMusicTypeDB_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetMusicTypePath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetMusicTypePath) {
 	BGSMusicType* pMusic = nullptr;
 	char cPath[MAX_PATH] = {};
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMusic, &cPath) && pMusic && IS_TYPE(pMusic, BGSMusicType)) {
@@ -1799,18 +1799,18 @@ bool Cmd_SetMusicTypePath_Execute(COMMAND_ARGS) {
 }
 
 // JIP function with a fix for detrimental effects, deprecated
-bool Cmd_GetActorValueModifierAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetActorValueModifierAlt) {
 	arResult.Reset();
 	return true;
 }
 
 // JIP function with a sanity check to prevent errors, deprecated
-bool Cmd_GetBufferedCellsAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetBufferedCellsAlt) {
 	arResult.Reset();
 	return true;
 }
 
-bool Cmd_SetWeapon1stPersonModel_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetWeapon1stPersonModel) {
 	TESObjectWEAP* pWeapon = nullptr;
 	uint32_t uiType = UINT32_MAX;
 	TESObjectSTAT* pStatic = nullptr;
@@ -1850,7 +1850,7 @@ bool Cmd_SetWeapon1stPersonModel_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetWeapon1stPersonModel_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetWeapon1stPersonModel) {
 	TESObjectWEAP* pWeapon = nullptr;
 	uint32_t uiType = UINT32_MAX;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pWeapon, &uiType) && pWeapon && IS_TYPE(pWeapon, TESObjectWEAP) && uiType <= 7) {
@@ -1888,7 +1888,7 @@ bool Cmd_GetWeapon1stPersonModel_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetIMODAnimatable_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetIMODAnimatable) {
 	arResult.Reset();
 	TESImageSpaceModifier* pModifier = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pModifier) && pModifier && IS_TYPE(pModifier, TESImageSpaceModifier)) {
@@ -1899,7 +1899,7 @@ bool Cmd_GetIMODAnimatable_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetIMODAnimatable_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetIMODAnimatable) {
 	arResult.Reset();
 	TESImageSpaceModifier* pModifier = nullptr;
 	BOOL bAnimatable = FALSE;
@@ -1913,7 +1913,7 @@ bool Cmd_SetIMODAnimatable_Execute(COMMAND_ARGS) {
 }
 
 // A modified version of GetCalculatedWeaponDamage, all credits go to JazzIsParis
-bool Cmd_GetCalculatedWeaponDPS_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCalculatedWeaponDPS) {
 	arResult.Reset();
 	TESObjectWEAP* pWeapon = nullptr;
 	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &pWeapon)) 
@@ -1966,7 +1966,7 @@ bool Cmd_GetCalculatedWeaponDPS_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_IsCellVisited_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsCellVisited) {
 	arResult.Reset();
 	TESObjectCELL* pCell = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCell) && pCell && IS_TYPE(pCell, TESObjectCELL)) {
@@ -1979,7 +1979,7 @@ bool Cmd_IsCellVisited_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_IsCellExpired_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsCellExpired) {
 	arResult.Reset();
 	TESObjectCELL* pCell = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCell) && pCell && IS_TYPE(pCell, TESObjectCELL)) {
@@ -2002,7 +2002,7 @@ bool Cmd_IsCellExpired_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetBaseEffectAV_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetBaseEffectAV) {
 	arResult.dVal = -1;
 	EffectSetting* pEffect = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pEffect) && pEffect && IS_TYPE(pEffect, EffectSetting)) {
@@ -2012,7 +2012,7 @@ bool Cmd_GetBaseEffectAV_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetBaseEffectArchetype_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetBaseEffectArchetype) {
 	arResult.dVal = -1;
 	EffectSetting* pEffect = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pEffect) && pEffect && IS_TYPE(pEffect, EffectSetting))
@@ -2020,7 +2020,7 @@ bool Cmd_GetBaseEffectArchetype_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetHotkeySlot_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetHotkeySlot) {
 	arResult.Reset();
 	if (!apCallerRef)
 		return true;
@@ -2047,7 +2047,7 @@ bool Cmd_GetHotkeySlot_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetMineArmedEx_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetMineArmedEx) {
 	arResult.Reset();
 	if (!IS_ID(apCallerRef, GrenadeProjectile))
 		return true;
@@ -2078,7 +2078,7 @@ namespace {
 	};
 }
 
-bool Cmd_GetCameraShotTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCameraShotTraitNumeric) {
 	arResult.Reset();
 	BGSCameraShot* pCameraShot = nullptr;
 	CameraShotTrait eTraitID = CameraShotTrait::INVALID;
@@ -2122,7 +2122,7 @@ bool Cmd_GetCameraShotTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetCameraShotTraitNumeric_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCameraShotTraitNumeric) {
 	arResult.Reset();
 	BGSCameraShot* pCameraShot = nullptr;
 	CameraShotTrait eTraitID = CameraShotTrait::INVALID;
@@ -2165,7 +2165,7 @@ bool Cmd_SetCameraShotTraitNumeric_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCameraShotFlags_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCameraShotFlags) {
 	arResult.Reset();
 	BGSCameraShot* pCameraShot = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCameraShot) && pCameraShot && IS_TYPE(pCameraShot, BGSCameraShot)) {
@@ -2176,7 +2176,7 @@ bool Cmd_GetCameraShotFlags_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetCameraShotFlags_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCameraShotFlags) {
 	arResult.Reset();
 	BGSCameraShot* pCameraShot = nullptr;
 	uint32_t uiFlags = 0;
@@ -2187,7 +2187,7 @@ bool Cmd_SetCameraShotFlags_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCameraShotPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCameraShotPath) {
 	arResult.Reset();
 	BGSCameraShot* pCameraShot = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCameraShot) && pCameraShot && IS_TYPE(pCameraShot, BGSCameraShot)) {
@@ -2199,7 +2199,7 @@ bool Cmd_GetCameraShotPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetCameraShotPath_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCameraShotPath) {
 	arResult.Reset();
 	BGSCameraShot* pCameraShot = nullptr;
 	char cNewPath[MAX_PATH] = {};
@@ -2210,7 +2210,7 @@ bool Cmd_SetCameraShotPath_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetCameraShotImageSpaceModifier_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetCameraShotImageSpaceModifier) {
 	arResult.Reset();
 	BGSCameraShot* pCameraShot = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCameraShot) && pCameraShot && IS_TYPE(pCameraShot, BGSCameraShot)) {
@@ -2224,7 +2224,7 @@ bool Cmd_GetCameraShotImageSpaceModifier_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetCameraShotImageSpaceModifier_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetCameraShotImageSpaceModifier) {
 	arResult.Reset();
 	BGSCameraShot* pCameraShot = nullptr;
 	TESImageSpaceModifier* pIMOD = nullptr;
@@ -2407,7 +2407,7 @@ namespace RefWalker {
 }
 
 
-bool Cmd_CallPerRef_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(CallPerRef) {
 	using namespace RefWalker;
 	arResult.Reset();
 	Script* pScript = nullptr;
@@ -2450,7 +2450,7 @@ bool Cmd_CallPerRef_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_CallPerRefEx_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(CallPerRefEx) {
 	using namespace RefWalker;
 
 	arResult.Reset();
@@ -2523,7 +2523,7 @@ bool Cmd_CallPerRefEx_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_CallPerMobileObject_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(CallPerMobileObject) {
 	using namespace RefWalker;
 	arResult.Reset();
 	Script* pScript = nullptr;
@@ -2567,7 +2567,7 @@ bool Cmd_CallPerMobileObject_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_CallPerMobileObjectEx_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(CallPerMobileObjectEx) {
 	using namespace RefWalker;
 
 	arResult.Reset();
@@ -2720,7 +2720,7 @@ static void __fastcall RequestModelUpdate(TESObjectREFR* apReference, uint32_t a
 	}
 }
 
-bool Cmd_Update3DAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(Update3DAlt) {
 	constexpr uint32_t uiAddedFlags = UPDATE_LIGHTS | UPDATE_POS;
 
 	arResult.Reset();
@@ -2758,7 +2758,7 @@ bool Cmd_Update3DAlt_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetRecipeCategoryFlags_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetRecipeCategoryFlags) {
 	arResult.Reset();
 	TESRecipeCategory* pCategory = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCategory) && pCategory && IS_TYPE(pCategory, TESRecipeCategory)) {
@@ -2768,7 +2768,7 @@ bool Cmd_GetRecipeCategoryFlags_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_RemapLand_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RemapLand) {
 	arResult.Reset();
 	FormID uiLandID = 0;
 	TESWorldSpace* pWorld = nullptr;
@@ -2829,7 +2829,7 @@ bool Cmd_RemapLand_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetItemEffectString_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetItemEffectString) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 
@@ -2891,7 +2891,7 @@ bool Cmd_GetItemEffectString_Execute(COMMAND_ARGS) {
 }
 
 
-bool Cmd_ApplyModelTextureSwap_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ApplyModelTextureSwap) {
 	arResult.Reset();
 	TESBoundObject* pBaseForm = nullptr;
 	TESObjectREFR* pReference = nullptr;
@@ -2932,7 +2932,7 @@ enum class IKType : int32_t {
 	COUNT,
 };
 
-bool Cmd_SetIKState_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetIKState) {
 	IKType eType = IKType::NONE;
 	BOOL bToggle = FALSE;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &eType, &bToggle) && InRange(eType) && apCallerRef->IsActor()) {
@@ -2958,7 +2958,7 @@ bool Cmd_SetIKState_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_NOINLINE bool Cmd_GetIKState_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetIKState) {
 	arResult.dVal = -1.0;
 	const IKType eType = aParam1.As<IKType>();
 	if (InRange(eType) && apCallerRef->IsActor()) {
@@ -2984,13 +2984,13 @@ SPEC_NOINLINE bool Cmd_GetIKState_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_GetIKState_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetIKState) {
 	IKType eType = IKType::NONE;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &eType);
-	return Cmd_GetIKState_Eval(apCallerRef, reinterpret_cast<void*>(eType), nullptr, arResult);
+	return SCRIPT_FN_CONDITION_NAME(GetIKState)(apCallerRef, eType, nullptr, arResult);
 }
 
-SPEC_NOINLINE bool Cmd_IsCarryable_Eval(COMMAND_ARGS_EVAL) {
+SPEC_NOINLINE SCRIPT_FN_CONDITION(IsCarryable) {
 	TESForm* pForm = aParam1.As<TESForm*>();
 	pForm = pForm ? pForm : apCallerRef;
 	if (!pForm)
@@ -3000,10 +3000,10 @@ SPEC_NOINLINE bool Cmd_IsCarryable_Eval(COMMAND_ARGS_EVAL) {
 	return true;
 }
 
-bool Cmd_IsCarryable_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(IsCarryable) {
 	TESForm* pForm = nullptr;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &pForm);
-	Cmd_IsCarryable_Eval(apCallerRef, pForm, nullptr, arResult);
+	SCRIPT_FN_CONDITION_NAME(IsCarryable)(apCallerRef, pForm, nullptr, arResult);
 
 	if (Script::GetConsoleOuput())
 		Interface::PrintLine("IsCarryable >> %f", arResult);
@@ -3011,7 +3011,7 @@ bool Cmd_IsCarryable_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_PickIdleEx_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(PickIdleEx) {
 	if (!apCallerRef->IsActor())
 		return true;
 	
@@ -3031,17 +3031,17 @@ bool Cmd_PickIdleEx_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-SPEC_INLINE bool Cmd_GetUsedItemHeight_Eval(COMMAND_ARGS_EVAL) {
+SPEC_INLINE SCRIPT_FN_CONDITION(GetUsedItemHeight) {
 	arResult.dVal = AnimActivationHeight::GetHeight();
 	return true;
 }
 
-bool Cmd_GetUsedItemHeight_Execute(COMMAND_ARGS) {
-	Cmd_GetUsedItemHeight_Eval(apCallerRef, nullptr, nullptr, arResult);
+SCRIPT_FN_EXECUTE(GetUsedItemHeight) {
+	SCRIPT_FN_CONDITION_NAME(GetUsedItemHeight)(apCallerRef, nullptr, nullptr, arResult);
 	return true;
 }
 
-bool Cmd_ClearAltTexture_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ClearAltTexture) {
 	arResult.Reset();
 	TESForm* pForm;
 	int32_t iIndex = -2;
@@ -3064,7 +3064,7 @@ bool Cmd_ClearAltTexture_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetAltTexture_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetAltTexture) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 	BGSTextureSet* pTextureSet = nullptr;
@@ -3087,7 +3087,7 @@ bool Cmd_SetAltTexture_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetAltTextures_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetAltTextures) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
@@ -3265,7 +3265,7 @@ static void __fastcall RequestBipedModelUpdate(Character* apCharacter, int32_t a
 	}
 }
 
-bool Cmd_ReloadEquippedModelsAlt_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(ReloadEquippedModelsAlt) {
 	arResult.Reset();
 	if (!CanReloadBipedModels(apCallerRef))
 		return true;
@@ -3288,7 +3288,7 @@ bool Cmd_ReloadEquippedModelsAlt_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetExternalEmittanceSource_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetExternalEmittanceSource) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pForm)) {
@@ -3341,7 +3341,7 @@ void __fastcall SetEmittanceSourceForRef(TESObjectREFR* apRef, TESForm* apSource
 	}
 }
 
-bool Cmd_SetExternalEmittanceSource_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetExternalEmittanceSource) {
 	arResult.Reset();
 	TESForm* pForm = nullptr;
 	TESForm* pSource = nullptr;
@@ -3385,7 +3385,7 @@ bool Cmd_SetExternalEmittanceSource_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetProjectileMuzzleFlashLight_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetProjectileMuzzleFlashLight) {
 	arResult.Reset();
 	BGSProjectile* pProjectile = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pProjectile) && pProjectile && IS_TYPE(pProjectile, BGSProjectile) && pProjectile->GetMuzzleFlashLight()) {
@@ -3394,7 +3394,7 @@ bool Cmd_GetProjectileMuzzleFlashLight_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetProjectileMuzzleFlashLight_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetProjectileMuzzleFlashLight) {
 	arResult.Reset();
 	BGSProjectile* pProjectile = nullptr;
 	TESObjectLIGH* pLight = nullptr;
@@ -3408,7 +3408,7 @@ bool Cmd_SetProjectileMuzzleFlashLight_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetReputationTitle_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetReputationTitle) {
 	arResult.Reset();
 	const char* pTitle = "";
 	TESReputation* pReputation = nullptr;
@@ -3422,7 +3422,7 @@ bool Cmd_GetReputationTitle_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetReputationIcon_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetReputationIcon) {
 	arResult.Reset();
 	const char* pIcon = "";
 	TESReputation* pReputation = nullptr;
@@ -3443,7 +3443,7 @@ enum class ReputationIconType : int32_t {
 	COUNT
 };
 
-bool Cmd_GetReputationFormIcon_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetReputationFormIcon) {
 	arResult.Reset();
 	const char* pIcon = "";
 	TESReputation* pReputation = nullptr;
@@ -3461,7 +3461,7 @@ bool Cmd_GetReputationFormIcon_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetReputationFormIcon_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetReputationFormIcon) {
 	arResult.Reset();
 	TESReputation* pReputation = nullptr;
 	ReputationIconType eIconType = ReputationIconType::NONE;
@@ -3476,7 +3476,7 @@ bool Cmd_SetReputationFormIcon_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetAddonNodeIndex_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetAddonNodeIndex) {
 	arResult.Reset();
 	BGSAddonNode* pAddonNode = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pAddonNode) && pAddonNode && IS_TYPE(pAddonNode, BGSAddonNode)) {
@@ -3485,7 +3485,7 @@ bool Cmd_GetAddonNodeIndex_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetAddonNodeSound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetAddonNodeSound) {
 	arResult.Reset();
 	BGSAddonNode* pAddonNode = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pAddonNode) && pAddonNode && IS_ID(pAddonNode, BGSAddonNode)) {
@@ -3496,7 +3496,7 @@ bool Cmd_GetAddonNodeSound_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetAddonNodeSound_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetAddonNodeSound) {
 	arResult.Reset();
 	BGSAddonNode* pAddonNode = nullptr;
 	TESSound* pNewSound = nullptr;

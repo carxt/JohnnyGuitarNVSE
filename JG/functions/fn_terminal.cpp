@@ -2,7 +2,7 @@
 #include "GameUI.h"
 #include "Bethesda/Interface.hpp"
 
-bool Cmd_RefreshTerminalMenu_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RefreshTerminalMenu) {
 	arResult.Reset();
 	if (ComputersMenu::GetSingleton()) {
 		ComputersMenu::GetSingleton()->DisplayTerminal(false);
@@ -11,7 +11,7 @@ bool Cmd_RefreshTerminalMenu_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetTerminalMenuItemFlags_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetTerminalMenuItemFlags) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiMenuEntry = 0;
@@ -25,7 +25,7 @@ bool Cmd_SetTerminalMenuItemFlags_Execute(COMMAND_ARGS) {
 	}
 	return true;
 }
-bool Cmd_GetTerminalMenuItemFlags_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTerminalMenuItemFlags) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiMenuEntry = 0;
@@ -40,7 +40,7 @@ bool Cmd_GetTerminalMenuItemFlags_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_RemoveTerminalMenuItem_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(RemoveTerminalMenuItem) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiMenuEntry = 0;
@@ -56,7 +56,7 @@ bool Cmd_RemoveTerminalMenuItem_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTerminalMenuItemCount_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTerminalMenuItemCount) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal) && pTerminal && IS_TYPE(pTerminal, BGSTerminal)) {
@@ -67,7 +67,7 @@ bool Cmd_GetTerminalMenuItemCount_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTerminalMenuItemSubmenu_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTerminalMenuItemSubmenu) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiMenuEntry = 0;
@@ -79,7 +79,7 @@ bool Cmd_GetTerminalMenuItemSubmenu_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetTerminalMenuItemSubmenu_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetTerminalMenuItemSubmenu) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	BGSTerminal* pSubMenu = nullptr;
@@ -94,7 +94,7 @@ bool Cmd_SetTerminalMenuItemSubmenu_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetTerminalMenuItemNote_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetTerminalMenuItemNote) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	BGSNote* pNote = nullptr;
@@ -109,7 +109,7 @@ bool Cmd_SetTerminalMenuItemNote_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTerminalMenuItemNote_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTerminalMenuItemNote) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiMenuEntry = 0;
@@ -121,7 +121,7 @@ bool Cmd_GetTerminalMenuItemNote_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_SetTerminalMenuItemText_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetTerminalMenuItemText) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiTextType = 0, uiMenuEntry = 0;
@@ -142,7 +142,7 @@ bool Cmd_SetTerminalMenuItemText_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTerminalMenuItemText_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetTerminalMenuItemText) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiTextType = 0, uiMenuEntry = 0;
@@ -164,7 +164,7 @@ bool Cmd_GetTerminalMenuItemText_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_AddTerminalMenuItem_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(AddTerminalMenuItem) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal) && pTerminal && IS_TYPE(pTerminal, BGSTerminal)) {
