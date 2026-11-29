@@ -55,7 +55,7 @@ public:
 	inline BSScrapBuffer(size_t count, void* heap = nullptr) {
 		const size_t allocSize = sizeof(T) * count;
 		localHeap = heap ? heap : BSScrapMemory::heap_get();
-		if (BSScrapMemory::heap_hasSpace(localHeap, allocSize)) [[likely]] {
+		if (BSScrapMemory::heap_has_space(localHeap, allocSize)) [[likely]] {
 			dataCount = count;
 			data = static_cast<T*>(BSScrapMemory::heap_allocate(localHeap, allocSize, alignof(T)));
 		}

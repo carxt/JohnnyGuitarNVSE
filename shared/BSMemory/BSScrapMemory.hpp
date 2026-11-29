@@ -8,7 +8,7 @@ namespace BSScrapMemory {
 	extern bool initialize();
 
 	// Returns true if caller thread's ScrapHeap can fit given amount
-	[[nodiscard]] extern __declspec(noalias) bool __fastcall hasSpace(size_t size);
+	[[nodiscard]] extern __declspec(noalias) bool __fastcall has_space(size_t size);
 
 	[[nodiscard]] extern __declspec(allocator) __declspec(restrict) void* __cdecl malloc(size_t size);
 	[[nodiscard]] extern __declspec(allocator) __declspec(restrict) void* __cdecl calloc(size_t num, size_t size);
@@ -22,8 +22,8 @@ namespace BSScrapMemory {
 	[[nodiscard]] extern __declspec(noalias) size_t __cdecl msize(void* ptr);
 
 	template <typename T>
-	[[nodiscard]] inline __declspec(noalias) bool __fastcall hasSpace(size_t count = 1) {
-		return BSScrapMemory::hasSpace(sizeof(T) * count);
+	[[nodiscard]] inline __declspec(noalias) bool __fastcall has_space(size_t count = 1) {
+		return BSScrapMemory::has_space(sizeof(T) * count);
 	};
 
 	template <typename T>
@@ -92,6 +92,6 @@ namespace BSScrapMemory {
 	
 	[[nodiscard]] extern __declspec(noalias) size_t	__fastcall heap_size(const void* heap, void* ptr);
 	
-	[[nodiscard]] extern __declspec(noalias) bool __fastcall heap_hasSpace(const void* heap, size_t size);
+	[[nodiscard]] extern __declspec(noalias) bool __fastcall heap_has_space(const void* heap, size_t size);
 
 }

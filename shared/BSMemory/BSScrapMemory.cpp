@@ -112,8 +112,8 @@ namespace BSScrapMemory {
 		return InitOnceExecuteOnce(&kInitOnce, BSScrapAllocatorInitializer, nullptr, nullptr);
 	}
 
-	__declspec(noalias) bool __fastcall hasSpace(size_t size) {
-		return heap_hasSpace(heap_get(), size);
+	__declspec(noalias) bool __fastcall has_space(size_t size) {
+		return heap_has_space(heap_get(), size);
 	}
 
 	__declspec(allocator) __declspec(restrict) void* __cdecl malloc(size_t size) {
@@ -166,7 +166,7 @@ namespace BSScrapMemory {
 
 	__declspec(allocator) __declspec(restrict) void* __fastcall heap_allocate(void* heap, size_t size, size_t alignment) {
 		assert(heap);
-		assert(heap_hasSpace(heap, size));
+		assert(heap_has_space(heap, size));
 		return CurrentScrapHeap::Allocate(static_cast<ScrapHeap*>(heap), size, alignment);
 	}
 
@@ -185,7 +185,7 @@ namespace BSScrapMemory {
 		return CurrentScrapHeap::Size(static_cast<const ScrapHeap*>(heap), ptr);
 	}
 
-	__declspec(noalias) bool __fastcall heap_hasSpace(const void* heap, size_t size) {
+	__declspec(noalias) bool __fastcall heap_has_space(const void* heap, size_t size) {
 		assert(heap);
 		return CurrentScrapHeap::HasSpace(static_cast<const ScrapHeap*>(heap), size);
 	}
