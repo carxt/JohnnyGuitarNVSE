@@ -1,4 +1,5 @@
 #include "FixedStringsRework.hpp"
+#include "JG/ThreadLocalMemPoolToggle.hpp"
 #include "JIP/JIPUtils.hpp"
 #include "Utilities.h"
 
@@ -431,16 +432,9 @@ namespace FixedStringsRework {
 		static GlobalStringTable* pManager = nullptr;
 
 		static void Init() {
-#ifdef GAME
-			char* pMemManager = reinterpret_cast<char*>(0x11F6238);
-#else
-			char* pMemManager = reinterpret_cast<char*>(0xF21B5C);
-#endif
 			MEMORY_CONTEXT(MC_STATIC_VARS);
-			bool bOrgVal = pMemManager[129];
-			pMemManager[129] = false;
+			AutoMemPoolToggle kToggle(false);
 			pManager = new GlobalStringTable();
-			pMemManager[129] = bOrgVal;
 		}
 	}
 

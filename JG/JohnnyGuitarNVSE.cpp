@@ -6,6 +6,7 @@
 #include "events/LambdaVariableContext.h"
 #include "events/JohnnyEvents.hpp"
 
+#include "JG/ThreadLocalMemPoolToggle.hpp"
 #include "JG/FixedStringsRework.hpp"
 #include "JG/JohnnyCommands.hpp"
 #include "JG/JohnnyExtraData.hpp"
@@ -46,6 +47,8 @@ uint32_t g_pluginHandle = 0;
 
 // Runs during NVSEPlugin_Load
 static void OnNVSELoadInit(const NVSEInterface* apNVSE) {
+	ThreadLocalMemPoolToggle::Init();
+
 	JohnnyPatches::ReadINI();
 
 	g_pluginHandle = apNVSE->GetPluginHandle();

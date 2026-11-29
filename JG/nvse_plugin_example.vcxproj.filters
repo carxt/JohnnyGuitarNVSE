@@ -1366,6 +1366,9 @@
     <ClCompile Include="internal\NVSE\FormExtraData.cpp">
       <Filter>internal\NVSE</Filter>
     </ClCompile>
+    <ClCompile Include="internal\JG\ThreadLocalMemPoolToggle.cpp">
+      <Filter>internal\JG\Features</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\nvse\nvse\GameAPI.h">
@@ -3684,6 +3687,9 @@
     </ClInclude>
     <ClInclude Include="internal\NVSE\FormExtraData.hpp">
       <Filter>internal\NVSE</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\ThreadLocalMemPoolToggle.hpp">
+      <Filter>internal\JG\Features</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
