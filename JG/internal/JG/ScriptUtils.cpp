@@ -16,7 +16,7 @@ extern NVSECommandTableInterface* g_cmdTableInterface;
 
 namespace ScriptUtils {
 
-	static Cmd_Execute Cmd_Update3D = nullptr;
+	static pfnScriptExecute_t Cmd_Update3D = nullptr;
 
 	AutoSaveFormChanges::AutoSaveFormChanges(bool abAllow) noexcept {
 		bOrgVal = BGSSaveLoadGame::GetSingleton()->SetThreadAllowChanges(abAllow);
@@ -102,9 +102,9 @@ namespace ScriptUtils {
 	}
 
 	void __fastcall UpdateReference3D(TESObjectREFR* apReference) {
-		double dResult;
+		ScriptResult dResult;
 		uint32_t uiOffset = 0;
-		Cmd_Update3D(nullptr, nullptr, apReference, nullptr, nullptr, nullptr, &dResult, &uiOffset);
+		Cmd_Update3D(nullptr, nullptr, apReference, nullptr, nullptr, nullptr, dResult, uiOffset);
 	}
 
 	TESObject* __fastcall GetTESObject(const TESForm* apForm) {
@@ -129,9 +129,9 @@ namespace ScriptUtils {
 namespace ScriptUtils {
 
 	void InitData() {
-		const CommandInfo* pUpdate3D = g_cmdTableInterface->GetByOpcode(CommandOpcodes::kUpdate3D);
+		const ScriptFunction* pUpdate3D = g_cmdTableInterface->GetByOpcode(CommandOpcodes::kUpdate3D);
 		if (pUpdate3D)
-			Cmd_Update3D = pUpdate3D->execute;
+			Cmd_Update3D = pUpdate3D->pfnExecute;
 	}
 
 }

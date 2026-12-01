@@ -12,27 +12,31 @@
 
 namespace BSScrapMemory {
 
-	// -------------------------------------------------------------------------
-	// Internal globals and functions
-	// -------------------------------------------------------------------------
-	static INIT_ONCE		kInitOnce = INIT_ONCE_STATIC_INIT;
-	static void*			pMemoryManager = nullptr;
-	static void* __fastcall	InitAllocator(void* apThis);
-
-	static constexpr bool	ASSERT_EMPTY_FREES = true;
+	struct alignas(4) MemoryManager {
+		const bool bInitialized;
+	};
 
 	struct alignas(4) ScrapHeap {
 		const char* const pBufferStart;
 		const char* const pStackPos;
 		const char* const pBufferEnd;
-		void*		const pLastBlock;
+		const void* const pLastBlock;
 	};
 
+	static INIT_ONCE		kInitOnce = INIT_ONCE_STATIC_INIT;
+	static MemoryManager*	pMemoryManager = nullptr;
+	static void* __fastcall	InitAllocator(void* apThis);
+
+	static constexpr bool	ASSERT_EMPTY_FREES = true;
+
 	namespace CurrentMemoryManager {
-		static ScrapHeap*	(__thiscall* GetThreadScrapHeap)(void* apThis) = reinterpret_cast<decltype(GetThreadScrapHeap)>(InitAllocator);
+
+		static ScrapHeap*	(__thiscall* GetThreadScrapHeap)(MemoryManager* apThis) = reinterpret_cast<decltype(GetThreadScrapHeap)>(InitAllocator);
+
 	}
 
 	namespace CurrentScrapHeap {
+
 		// While default value is 8MiB, it is completely arbitrary, and replaceable by mods
 		static uint32_t* pMaxMemory = nullptr;
 
@@ -53,48 +57,87 @@ namespace BSScrapMemory {
 		}
 	}
 
-	// -------------------------------------------------------------------------
-	// Functions made to be used by the user
-	// They are also used to replace new and delete operators
-	// -------------------------------------------------------------------------
-	__declspec(allocator) __declspec(restrict) void* __cdecl malloc(size_t size) {
-		ScrapHeap* pHeap = CurrentMemoryManager::GetThreadScrapHeap(pMemoryManager);
-		assert(pHeap);
-		assert(CurrentScrapHeap::HasSpace(pHeap, size));
+}
 
-		return CurrentScrapHeap::Allocate(pHeap, size, 4);
+namespace BSScrapMemory {
+
+	static BOOL WINAPI BSScrapAllocatorInitializer(PINIT_ONCE InitOnce, PVOID Parameter, PVOID* Context) {
+		constexpr uint32_t uiMatchPattern = 0x56413F2E;
+		if (*reinterpret_cast<uint32_t*>(0xEB6610) == uiMatchPattern) {
+			// GECK
+			pMemoryManager = reinterpret_cast<MemoryManager*>(0xF21B5C);
+			CurrentScrapHeap::Allocate = reinterpret_cast<decltype(CurrentScrapHeap::Allocate)>(0x8559C0);
+			CurrentScrapHeap::Deallocate = reinterpret_cast<decltype(CurrentScrapHeap::Deallocate)>(0x855B30);
+			CurrentScrapHeap::Size = reinterpret_cast<decltype(CurrentScrapHeap::Size)>(0x855C30);
+			CurrentScrapHeap::pMaxMemory = reinterpret_cast<uint32_t*>(0x8563F1);
+			CurrentMemoryManager::GetThreadScrapHeap = reinterpret_cast<decltype(CurrentMemoryManager::GetThreadScrapHeap)>(0x854540);
+		}
+		else [[likely]] {
+			// Game
+			pMemoryManager = reinterpret_cast<MemoryManager*>(0x11F6238);
+			CurrentScrapHeap::Allocate = reinterpret_cast<decltype(CurrentScrapHeap::Allocate)>(0xAA54A0);
+			CurrentScrapHeap::Deallocate = reinterpret_cast<decltype(CurrentScrapHeap::Deallocate)>(0xAA5610);
+			CurrentScrapHeap::Size = reinterpret_cast<decltype(CurrentScrapHeap::Size)>(0xAA5710);
+			CurrentScrapHeap::pMaxMemory = reinterpret_cast<uint32_t*>(0xAA5ED1);
+			CurrentMemoryManager::GetThreadScrapHeap = reinterpret_cast<decltype(CurrentMemoryManager::GetThreadScrapHeap)>(0xAA42E0);
+
+			// Check if ScrapHeapManager::Init is not modified
+			// Heap replacers (usually) hook it or nop it, meaning it's not possible for us to assume ScrapHeap's layout nor limits
+			if (*reinterpret_cast<uint8_t*>(0xAA58D0) != 0x55)
+				CurrentScrapHeap::pMaxMemory = nullptr;
+		}
+
+		if (!pMemoryManager->bInitialized) [[unlikely]] {
+#ifdef NDEBUG
+			DebugBreak();
+#else
+			assert(false && "Tried to use thread-local ScrapHeap before MemoryManager's initialization!");
+#endif
+			return FALSE;
+		}
+
+		return TRUE;
 	}
 
-	__declspec(allocator) __declspec(restrict) void* __cdecl calloc(size_t num, size_t size) {
+	static void* __fastcall InitAllocator(void* apThis) {
+		BSScrapMemory::initialize();
+		return heap_get();
+	}
+
+}
+
+namespace BSScrapMemory {
+
+	__declspec(noinline) bool initialize() {
+		return InitOnceExecuteOnce(&kInitOnce, BSScrapAllocatorInitializer, nullptr, nullptr);
+	}
+
+	__declspec(noinline) __declspec(noalias) bool __fastcall has_space(size_t size) {
+		return heap_has_space(heap_get(), size);
+	}
+
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl malloc(size_t size) {
+		return heap_allocate(heap_get(), size, 4);
+	}
+
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl calloc(size_t num, size_t size) {
 		const size_t stSize = num * size;
 
 		void* pMemory = malloc(stSize);
 		assert(pMemory);
 
-		if (pMemory)
+		if (pMemory) [[likely]]
 			memset(pMemory, 0, stSize);
 
 		return pMemory;
 	}
 
-	__declspec(allocator) __declspec(restrict) void* __cdecl aligned_alloc(size_t alignment, size_t size) {
-		ScrapHeap* pHeap = CurrentMemoryManager::GetThreadScrapHeap(pMemoryManager);
-		assert(pHeap);
-		assert(CurrentScrapHeap::HasSpace(pHeap, size));
-
-		return CurrentScrapHeap::Allocate(pHeap, size, alignment);
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl aligned_alloc(size_t alignment, size_t size) {
+		return heap_allocate(heap_get(), size, alignment);
 	}
 
-	__declspec(noalias) void __cdecl free(void* ptr) {
-		if (!ptr) {
-			assert(!ASSERT_EMPTY_FREES);
-			return;
-		}
-
-		ScrapHeap* pHeap = CurrentMemoryManager::GetThreadScrapHeap(pMemoryManager);
-		assert(pHeap);
-
-		CurrentScrapHeap::Deallocate(pHeap, ptr);
+	__declspec(noinline) __declspec(noalias) void __cdecl free(void* ptr) {
+		heap_deallocate(heap_get(), ptr);
 	}
 
 	__declspec(noalias) void __cdecl free_sized(void* ptr, size_t size) {
@@ -109,71 +152,42 @@ namespace BSScrapMemory {
 		return aligned_free(ptr);
 	}
 
-	__declspec(noalias) size_t __cdecl msize(void* ptr) {
-		const ScrapHeap* pHeap = CurrentMemoryManager::GetThreadScrapHeap(pMemoryManager);
-		assert(pHeap);
-
-		return CurrentScrapHeap::Size(pHeap, ptr);
+	__declspec(noinline) __declspec(noalias) size_t __cdecl msize(void* ptr) {
+		return heap_size(heap_get(), ptr);
 	}
 
-	// -------------------------------------------------------------------------
-	// Functions made to initialize the allocator
-	// Compatible with both game and GECK
-	// -------------------------------------------------------------------------
+}
 
-	// This function sets up correct addresses based on the program
-	static BOOL WINAPI BSScrapAllocatorInitializer(PINIT_ONCE InitOnce, PVOID Parameter, PVOID* Context) {
-		constexpr uint32_t uiMatchPattern = 0x56413F2E;
-		if (*reinterpret_cast<uint32_t*>(0xEB6610) == uiMatchPattern) {
-			// GECK
-			pMemoryManager								= reinterpret_cast<void*>(0xF21B5C);
-			CurrentScrapHeap::Allocate					= reinterpret_cast<decltype(CurrentScrapHeap::Allocate)>(0x8559C0);
-			CurrentScrapHeap::Deallocate				= reinterpret_cast<decltype(CurrentScrapHeap::Deallocate)>(0x855B30);
-			CurrentScrapHeap::Size						= reinterpret_cast<decltype(CurrentScrapHeap::Size)>(0x855C30);
-			CurrentScrapHeap::pMaxMemory				= reinterpret_cast<uint32_t*>(0x8563F1);
-			CurrentMemoryManager::GetThreadScrapHeap	= reinterpret_cast<decltype(CurrentMemoryManager::GetThreadScrapHeap)>(0x854540);
+namespace BSScrapMemory {
+
+	__declspec(noinline) void* __fastcall heap_get() {
+		return CurrentMemoryManager::GetThreadScrapHeap(pMemoryManager);
+	}
+
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __fastcall heap_allocate(void* heap, size_t size, size_t alignment) {
+		assert(heap);
+		assert(heap_has_space(heap, size));
+		return CurrentScrapHeap::Allocate(static_cast<ScrapHeap*>(heap), size, alignment);
+	}
+
+	__declspec(noinline) __declspec(noalias) void __fastcall heap_deallocate(void* heap, void* ptr) {
+		assert(heap);
+		if (ptr) [[likely]] {
+			CurrentScrapHeap::Deallocate(static_cast<ScrapHeap*>(heap), ptr);
 		}
 		else {
-			// Game
-			pMemoryManager								= reinterpret_cast<void*>(0x11F6238);
-			CurrentScrapHeap::Allocate					= reinterpret_cast<decltype(CurrentScrapHeap::Allocate)>(0xAA54A0);
-			CurrentScrapHeap::Deallocate				= reinterpret_cast<decltype(CurrentScrapHeap::Deallocate)>(0xAA5610);
-			CurrentScrapHeap::Size						= reinterpret_cast<decltype(CurrentScrapHeap::Size)>(0xAA5710);
-			CurrentScrapHeap::pMaxMemory				= reinterpret_cast<uint32_t*>(0xAA5ED1);
-			CurrentMemoryManager::GetThreadScrapHeap	= reinterpret_cast<decltype(CurrentMemoryManager::GetThreadScrapHeap)>(0xAA42E0);
-		
-			// Check if ScrapHeapManager::Init is not modified
-			// Heap replacers (usually) hook it or nop it, meaning it's not possible for us to assume ScrapHeap's layout nor limits
-			if (*reinterpret_cast<uint8_t*>(0xAA58D0) != 0x55)
-				CurrentScrapHeap::pMaxMemory = nullptr;
+			assert(!ASSERT_EMPTY_FREES);
 		}
-
-		if (!static_cast<char*>(pMemoryManager)[0]) {
-#ifdef NDEBUG
-			DebugBreak();
-#else
-			assert(false && "Tried to use thread-local ScrapHeap before MemoryManager's initialization!");
-#endif
-			return FALSE;
-		}
-
-		return TRUE;
 	}
 
-	__declspec(noinline) bool initialize() {
-		return InitOnceExecuteOnce(&kInitOnce, BSScrapAllocatorInitializer, nullptr, nullptr);
+	__declspec(noinline) __declspec(noalias) size_t __fastcall heap_size(const void* heap, void* ptr) {
+		assert(heap);
+		return CurrentScrapHeap::Size(static_cast<const ScrapHeap*>(heap), ptr);
 	}
 
-	bool __fastcall hasSpace(size_t size) {
-		const ScrapHeap* pHeap = CurrentMemoryManager::GetThreadScrapHeap(pMemoryManager);
-		assert(pHeap);
-
-		return CurrentScrapHeap::HasSpace(pHeap, size);
-	}
-
-	static void* __fastcall InitAllocator(void* apThis) {
-		initialize();
-		return CurrentMemoryManager::GetThreadScrapHeap(pMemoryManager);
+	__declspec(noinline) __declspec(noalias) bool __fastcall heap_has_space(const void* heap, size_t size) {
+		assert(heap);
+		return CurrentScrapHeap::HasSpace(static_cast<const ScrapHeap*>(heap), size);
 	}
 
 }

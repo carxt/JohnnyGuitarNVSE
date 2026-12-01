@@ -2,7 +2,7 @@
 
 namespace JIPFixes {
 	void InitData();
-	void InitEarlyHooks();
+	void InitLoadHooks();
 	void InitHooks();
 	void InitCommandHooks();
 	void InitDeferredHooks();

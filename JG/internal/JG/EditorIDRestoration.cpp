@@ -2,6 +2,7 @@
 #include "JohnnyExtraData.hpp"
 #include "Bethesda/MenuConsole.hpp"
 #include "Bethesda/TESObjectREFR.hpp"
+#include "Bethesda/AutoMemContext.hpp"
 
 #include "Shared/Utils/DebugLog.hpp"
 #include "Shared/SafeWrite/SafeWrite.hpp"
@@ -20,7 +21,6 @@ namespace EDIDRestoration {
 #endif
 
 	static bool bHadEDIDConflicts = false;
-	SRWLOCK kEDIDMapLock = SRWLOCK_INIT;
 
 	static constexpr uint32_t TESForm_Vtables[] = {
 		0x101144C,	//	BGSDehydrationStage
@@ -169,15 +169,24 @@ namespace EDIDRestoration {
 
 	namespace Map {
 
-		SPEC_INLINE char tolower_game(int32_t c) {
+		static SPEC_INLINE char tolower_game(int32_t c) {
 			return CdeclCall<int32_t>(0xEC67AA, c);
 		}
 
-		class CIFixedStringFormMap : public BSTCaseInsensitiveStringMap<TESForm*> {
+		static HookUtils::CallDetour kMapConstructorDetour;
+		class JGEDIDMap : public BSTCaseInsensitiveStringMap<TESForm*> {
 		public:
+			using OGMapItem = NiTMapItem<const char*, TESForm*>;
+			using FSMapItem = NiTMapItem<NiFixedString, TESForm*>;
+
+			mutable SRWLOCK kLock;
+
 			bool _IsKeysEqual(const char* __restrict apKey1, const char* __restrict apKey2) const noexcept {
 				if (!apKey1 || !apKey2) [[unlikely]]
 					return false;
+
+				if (apKey1 == apKey2) [[unlikely]]
+					return true;
 
 				do {
 					if (*apKey1 != *apKey2) [[likely]] {
@@ -195,52 +204,158 @@ namespace EDIDRestoration {
 
 				return (*apKey1 | *apKey2) == 0;
 			}
+
+			void _SetValue(FSMapItem* apItem, const char* apKey, TESForm* apForm) {
+				apItem->m_key = apKey;
+				apItem->m_val = apForm;
+			}
+
+			void _ClearValue(FSMapItem* apItem) {
+				apItem->m_key = nullptr;
+			}
+
+			FSMapItem* _NewItem() {
+				return new FSMapItem;
+			}
+
+			void _DeleteItem(FSMapItem* apItem) {
+				delete apItem;
+			}
+	
+			JGEDIDMap* Create(uint32_t auiHashSize, bool abCopy) {
+				ThisCall(kMapConstructorDetour, this, auiHashSize, abCopy);
+				kLock = SRWLOCK_INIT;
+				return this;
+			}
+
+			PSRWLOCK GetLock() const { 
+				return &kLock; 
+			}
+
+			void __fastcall SetAt(const NiFixedString& arKey, TESForm* apForm) {
+				const uint32_t uiLength = arKey.GetLength();
+				const uint32_t uiHashIndex = KeyToHashIndex(arKey);
+				FSMapItem* pItem = reinterpret_cast<FSMapItem*>(this->m_ppkHashTable[uiHashIndex]);
+				while (pItem) {
+					if (uiLength == pItem->m_key.GetLength()) {
+						if (_IsKeysEqual(pItem->m_key, arKey)) {
+							pItem->m_val = apForm;
+							return;
+						}
+					}
+					pItem = pItem->m_pkNext;
+				}
+				OGMapItem* pNewEntry = this->NewItem();
+				SetValue(pNewEntry, arKey, apForm);
+				pNewEntry->m_pkNext = this->m_ppkHashTable[uiHashIndex];
+				this->m_ppkHashTable[uiHashIndex] = pNewEntry;
+				this->m_kAllocator.m_uiCount++;
+			}
+
+			bool __fastcall RemoveAt(const NiFixedString& arKey) {
+				const uint32_t uiHashIndex = KeyToHashIndex(arKey);
+				FSMapItem* pItem = reinterpret_cast<FSMapItem*>(this->m_ppkHashTable[uiHashIndex]);
+
+				if (!pItem)
+					return false;
+
+				if (IsKeysEqual(arKey, pItem->m_key)) {
+					m_ppkHashTable[uiHashIndex] = reinterpret_cast<OGMapItem*>(pItem->m_pkNext);
+					ClearValue(reinterpret_cast<OGMapItem*>(pItem));
+					DeleteItem(reinterpret_cast<OGMapItem*>(pItem));
+					--m_kAllocator.m_uiCount;
+					return true;
+				}
+
+				const uint32_t uiLength = arKey.GetLength();
+
+				FSMapItem* pPrev = pItem;
+				FSMapItem* i = pItem->m_pkNext;
+
+				for (i; i && uiLength != i->m_key.GetLength() && !IsKeysEqual(arKey, i->m_key); i = i->m_pkNext)
+					pPrev = i;
+
+				if (!i)
+					return false;
+
+				pPrev->m_pkNext = i->m_pkNext;
+				ClearValue(reinterpret_cast<OGMapItem*>(pItem));
+				DeleteItem(reinterpret_cast<OGMapItem*>(pItem));
+				--m_kAllocator.m_uiCount;
+				return true;
+			}
+
+			bool __fastcall GetAt(const char* apKey, TESForm*& arData, uint32_t auiLength) const {
+				const uint32_t uiHashIndex = KeyToHashIndex(apKey);
+				NiTMapItem<NiFixedString, TESForm*>* pItem = reinterpret_cast<NiTMapItem<NiFixedString, TESForm*>*>(this->m_ppkHashTable[uiHashIndex]);
+				while (pItem) {
+					if (auiLength == pItem->m_key.GetLength()) {
+						if (_IsKeysEqual(pItem->m_key, apKey)) {
+							arData = pItem->m_val;
+							return true;
+						}
+					}
+					pItem = pItem->m_pkNext;
+				}
+				return false;
+			}
+
 		};
 
 		static void InitHooks() noexcept {
-			// Replace map's function
-			HookUtils::ReplaceVirtualFunc(0x101CAC0, &CIFixedStringFormMap::_IsKeysEqual);
+			// Map replacement
+			{
+				// Don't copy strings to the map in case someone uses original SetAt (it's going to break anyway)
+				HookUtils::SafeWrite8(0x483AEA + 1, 0);
 
-			// Don't copy strings to the map
-			// This means memory ownership belongs to us (JohnnyExtraData)
-			// Pray no one adds forms into the map without using SetFormEditorID
-			// Why? Memory
-			HookUtils::SafeWrite8(0x483AEA + 1, 0);
+				// Increase the bucket count (same as the main form map)
+				HookUtils::SafeWrite32(0x483AEC + 1, 0x2008D);
 
-			// Increase the bucket count (same as the main form map)
-			HookUtils::SafeWrite32(0x483AEC + 1, 0x2008D);
+				// Increase alloc size to accomodate added lock
+				HookUtils::SafeWrite8(0x483AD0 + 1, sizeof(JGEDIDMap));
+				kMapConstructorDetour.ReplaceCall(0x483AF4, &JGEDIDMap::Create);
+
+				// Replace map's virtual functions
+				HookUtils::ReplaceVirtualFunc(0x101CAC0, &JGEDIDMap::_IsKeysEqual);
+				HookUtils::ReplaceVirtualFunc(0x101CAC4, &JGEDIDMap::_SetValue);
+				HookUtils::ReplaceVirtualFunc(0x101CAC8, &JGEDIDMap::_ClearValue);
+				HookUtils::ReplaceVirtualFunc(0x101CACC, &JGEDIDMap::_NewItem);
+				HookUtils::ReplaceVirtualFunc(0x101CAD0, &JGEDIDMap::_DeleteItem);
+			}
 
 			// Skip manual EDID insertion, as we handle it in SetFormEditorID
-			HookUtils::WriteRelJump(0x4679F8, 0x467A84);
+			HookUtils::WriteRelJump(0x467972, 0x467A84);
 
 			// Game registers some default forms manually, right after calling SetFormEditorID
 			// SetFormEditorID already registers them in the map, why do it twice?
-			HookUtils::PatchMemoryNop(0x46CA2B, 5); // GameYear
-			HookUtils::PatchMemoryNop(0x46CB0D, 5); // GameMonth
-			HookUtils::PatchMemoryNop(0x46CBEF, 5); // GameDay
-			HookUtils::PatchMemoryNop(0x46CCD1, 5); // GameHour
-			HookUtils::PatchMemoryNop(0x46CDAF, 5); // GameDaysPassed
-			HookUtils::PatchMemoryNop(0x46CE91, 5); // TimeScale
-			HookUtils::PatchMemoryNop(0x46DC77, 5); // PlayCredits
+			// (FYI, 0x8D0600 is a nullsub with a matching arg count and call type)
+			HookUtils::ReplaceCall(0x46CA2B, 0x8D0600); // GameYear
+			HookUtils::ReplaceCall(0x46CB0D, 0x8D0600); // GameMonth
+			HookUtils::ReplaceCall(0x46CBEF, 0x8D0600); // GameDay
+			HookUtils::ReplaceCall(0x46CCD1, 0x8D0600); // GameHour
+			HookUtils::ReplaceCall(0x46CDAF, 0x8D0600); // GameDaysPassed
+			HookUtils::ReplaceCall(0x46CE91, 0x8D0600); // TimeScale
+			HookUtils::ReplaceCall(0x46DC77, 0x8D0600); // PlayCredits
 
 			// Same thing for default topics
-			HookUtils::PatchMemoryNop(0x61A243, 5);
+			HookUtils::ReplaceCall(0x61A243, 0x8D0600);
 		}
 
-		static void __fastcall Set(const NiFixedString& arEDID, TESForm* apForm) noexcept {
-			SRWUniqueLock kLock(kEDIDMapLock);
-			TESForm::pAllFormsByEditorID->SetAt(arEDID, apForm);
+		PSRWLOCK __fastcall GetLock() noexcept {
+			return &TESForm::pAllFormsByEditorID.ReadAs<JGEDIDMap*>()->kLock;
 		}
 
-		static bool __fastcall Remove(const NiFixedString& arEDID) noexcept {
-			SRWUniqueLock kLock(kEDIDMapLock);
-			return TESForm::pAllFormsByEditorID->RemoveAt(arEDID);
+		SPEC_NOINLINE void __fastcall Set(const NiFixedString& arEDID, TESForm* apForm) noexcept {
+			TESForm::pAllFormsByEditorID.ReadAs<JGEDIDMap*>()->SetAt(arEDID, apForm);
 		}
 
-		static TESForm* __fastcall Get(const char* apEDID) noexcept {
-			SRWSharedLock kLock(kEDIDMapLock);
+		SPEC_NOINLINE bool __fastcall Remove(const NiFixedString& arEDID) noexcept {
+			return TESForm::pAllFormsByEditorID.ReadAs<JGEDIDMap*>()->RemoveAt(arEDID);
+		}
+
+		SPEC_NOINLINE TESForm* __fastcall Get(const std::string_view& arEDID) noexcept {
 			TESForm* pForm = nullptr;
-			TESForm::pAllFormsByEditorID->GetAt(apEDID, pForm);
+			TESForm::pAllFormsByEditorID.ReadAs<JGEDIDMap*>()->GetAt(arEDID.data(), pForm, arEDID.length());
 			return pForm;
 		}
 
@@ -248,40 +363,40 @@ namespace EDIDRestoration {
 
 	namespace ExtraData {
 
-		static JohnnyExtraData::EDIDResult __fastcall AddEDID(TESForm* apForm, const NiFixedString& arEDID) noexcept {
-			JohnnyExtraData* pData = JohnnyExtraData::GetOrCreate(apForm);
+		static JGExtraData::EDIDResult __fastcall AddEDID(TESForm* apForm, const NiFixedString& arEDID) noexcept {
+			JGExtraData* pData = JGExtraData::GetOrCreate(apForm);
 			if (!pData) [[unlikely]]
-				return JohnnyExtraData::EDIDResult::FAILURE;
+				return JGExtraData::EDIDResult::FAILURE;
 
 			return pData->SetEditorID(arEDID);
 		}
 
-		static JohnnyExtraData::EDIDResult __fastcall RemoveEDID(const TESForm* apForm, const NiFixedString& arEDID) noexcept {
-			JohnnyExtraData* pData = JohnnyExtraData::Find(apForm);
+		static JGExtraData::EDIDResult __fastcall RemoveEDID(const TESForm* apForm, const NiFixedString& arEDID) noexcept {
+			JGExtraData* pData = JGExtraData::Get(apForm);
 			if (!pData) [[unlikely]]
-				return JohnnyExtraData::EDIDResult::FAILURE;
+				return JGExtraData::EDIDResult::FAILURE;
 
 			return pData->RemoveEditorID(arEDID);
 		}
 
-		static JohnnyExtraData::EDIDResult __fastcall GetEDID(const TESForm* apForm, NiFixedString& arOutEDID) noexcept {
-			const JohnnyExtraData* pData = JohnnyExtraData::Find(apForm);
+		static JGExtraData::EDIDResult __fastcall GetEDID(const TESForm* apForm, NiFixedString& arOutEDID) noexcept {
+			const JGExtraData* pData = JGExtraData::Get(apForm);
 			if (pData && pData->GetEditorID()) [[likely]] {
 				arOutEDID = pData->GetEditorID();
-				return JohnnyExtraData::EDIDResult::SUCCESS;
+				return JGExtraData::EDIDResult::SUCCESS;
 			}
-			return JohnnyExtraData::EDIDResult::FAILURE;
+			return JGExtraData::EDIDResult::FAILURE;
 		}
 
 		static const char* __fastcall GetEDIDString(const TESForm* apForm) noexcept {
-			const JohnnyExtraData* pData = JohnnyExtraData::Find(apForm);
+			const JGExtraData* pData = JGExtraData::Get(apForm);
 			if (pData && pData->GetEditorID()) [[likely]]
 				return pData->GetEditorID().c_str();
 			return "";
 		}
 
 		static uint32_t __fastcall GetEDIDLength(const TESForm* apForm) noexcept {
-			const JohnnyExtraData* pData = JohnnyExtraData::Find(apForm);
+			const JGExtraData* pData = JGExtraData::Get(apForm);
 			if (pData && pData->GetEditorID()) [[likely]]
 				return pData->GetEditorID().GetLength();
 			return 0;
@@ -305,7 +420,7 @@ namespace EDIDRestoration {
 		}
 
 		static void InitializeStrings() noexcept {
-			strWilderness = "Wilderness";
+			strWilderness = reinterpret_cast<char*>(0x102F498);
 		}
 
 	}
@@ -334,6 +449,7 @@ namespace EDIDRestoration {
 	}
 
 	static SPEC_NOINLINE void __fastcall AddToGameMap(TESForm* apForm, const NiFixedString& arEDID) noexcept {
+		SRWUniqueLock kLock(Map::GetLock());
 		const TESForm* pExistingForm = Map::Get(arEDID);
 		if (pExistingForm) [[unlikely]] {
 			if (pExistingForm == apForm) [[likely]] {
@@ -347,7 +463,7 @@ namespace EDIDRestoration {
 		}
 
 		Map::Set(arEDID, apForm);
-		DEBUG_MSG("Added EDID \"%s\" for form %08X to map", arEDID, apForm->GetFormID());
+		DEBUG_MSG("Added EDID \"%s\" for form %08X to map", arEDID.c_str(), apForm->GetFormID());
 	}
 
 	namespace Hooks {
@@ -368,13 +484,14 @@ namespace EDIDRestoration {
 			bool hk_SetFormEditorID(const char* apEDID) noexcept {
 				DEBUG_MSG("\nForm %08X: Attempting to set EDID to \"%s\"...", GetFormID(), apEDID ? apEDID : "!!NULL!!");
 				if (apEDID && apEDID[0]) [[likely]] {
+					MEMORY_CONTEXT(MC_FORMS);
 					if (apEDID[0] == 'S' && strcmp(apEDID + 1, "ysWindowCompileAndRun") == 0) [[unlikely]] {
 						apEDID = "Console Command";
 					}
 
 					const NiFixedString strEDID(apEDID);
-					const JohnnyExtraData::EDIDResult eAdded = ExtraData::AddEDID(this, strEDID);
-					const bool bSuccess = eAdded == JohnnyExtraData::EDIDResult::SUCCESS;
+					const JGExtraData::EDIDResult eAdded = ExtraData::AddEDID(this, strEDID);
+					const bool bSuccess = eAdded == JGExtraData::EDIDResult::SUCCESS;
 					if (bSuccess) [[likely]] {
 						DEBUG_MSG("Added EDID \"%s\" to form %08X", apEDID, GetFormID());
 						if (!GetTemporary() && GetFormID()) [[likely]] {
@@ -382,7 +499,8 @@ namespace EDIDRestoration {
 						}
 					}
 #if DEBUG_PRINTS
-					else if (eAdded == JohnnyExtraData::EDIDResult::ALREADY_EXISTS) {
+					else if (eAdded == JGExtraData::EDIDResult::ALREADY_EXISTS) {
+						SRWSharedLock kLock(Map::GetLock());
 						TESForm* pMapForm = Map::Get(apEDID);
 						if (pMapForm == this) [[unlikely]] {
 							DEBUG_MSG("EDID \"%s\" is already set for form %08X, skipping adding to game map!", apEDID, GetFormID());
@@ -394,7 +512,7 @@ namespace EDIDRestoration {
 							DEBUG_MSG("EDID \"%s\" is already set for form %08X, but no map entry exists!", apEDID, GetFormID());
 						}
 					}
-					else if (eAdded == JohnnyExtraData::EDIDResult::FAILURE) {
+					else if (eAdded == JGExtraData::EDIDResult::FAILURE) {
 						DEBUG_MSG("Failed to add EDID \"%s\" to form %08X!", apEDID, GetFormID());
 					}
 #endif
@@ -407,14 +525,16 @@ namespace EDIDRestoration {
 			// Removes EDIDs from the map when form is marked as temporary
 			void hk_DetachEditorIDs() noexcept {
 				ThisCall(kRemoveFromDataStructures, this);
-				JohnnyExtraData* pData = JohnnyExtraData::Find(this);
+				JGExtraData* pData = JGExtraData::Get(this);
 				if (pData) [[likely]]
 					pData->DetachEditorIDs();
 			}
 
 			static TESForm* hk_GetFormByEditorID(const char* apEDID) noexcept {
-				if (apEDID && apEDID[0]) [[likely]]
+				if (apEDID && apEDID[0]) [[likely]] {
+					SRWSharedLock kLock(Map::GetLock());
 					return Map::Get(apEDID);
+				}
 				return nullptr;
 			}
 		};
@@ -454,8 +574,6 @@ namespace EDIDRestoration {
 		};
 	
 		static void Init() {
-			Map::InitHooks();
-
 			kRemoveFromDataStructures.ReplaceCall(0x48449A, &TESFormEx::hk_DetachEditorIDs); // TESForm::SetTemporary
 
 			HookUtils::WriteRelJump(0x483A00, TESFormEx::hk_GetFormByEditorID); // TESForm::GetFormByEditorID - adds a lock
@@ -500,8 +618,12 @@ namespace EDIDRestoration {
 		}
 	}
 
-	void InitHooks() {
+	void InitPreLoadHooks() {
+		Map::InitHooks();
 		IgnoredConflicts::InitializeStrings();
+	}
+
+	void InitHooks() {
 		Hooks::Init();
 	}
 
@@ -519,6 +641,7 @@ namespace EDIDRestoration {
 	// exported
 	uint32_t __cdecl JGNVSE_GetFormIDFromEDID(const char* apEDID) noexcept {
 		if (apEDID && apEDID[0]) [[likely]] {
+			SRWSharedLock kLock(Map::GetLock());
 			const TESForm* pForm = Map::Get(apEDID);
 			if (pForm)
 				return pForm->GetFormID();

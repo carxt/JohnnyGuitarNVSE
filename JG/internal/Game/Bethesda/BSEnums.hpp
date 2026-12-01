@@ -1764,13 +1764,6 @@ enum SoundMessageType : uint32_t {
 	SM_SET_SPEED				= 0x42,
 };
 
-enum SCRIPT_COMPILER_NAME : uint32_t {
-	DEFAULT_COMPILER		= 0,
-	SYSTEM_WINDOW_COMPILER	= 1,
-	DIALOGUE_COMPILER		= 2,
-	COMPILER_NAME_COUNT,
-};
-
 struct _RayCastPathRequestType {
 	enum Type : uint32_t {
 		START	= 0,
@@ -2365,3 +2358,98 @@ struct _KillCamType {
 	};
 };
 using KILL_CAM_TYPE = _KillCamType::Type;
+
+#pragma region Script
+
+struct _ScriptCompilerName {
+	enum Name {
+		DEFAULT			= 0,
+		SYSTEM_WINDOW	= 1,
+		DIALOGUE		= 2,
+		COUNT,
+	};
+};
+using SCRIPT_COMPILER_NAME = _ScriptCompilerName::Name;
+
+struct _ScriptParamType {
+	enum Type : uint32_t {
+		STRING						= 0,	// const char*
+		INTEGER						= 1,	// int32_t
+		FLOAT						= 2,	// float
+		INV_OBJECT					= 3,	// TESObject, TESContainer::ContainerCanHoldType
+		REFERENCE					= 4,	// TESObjectREFR
+		ACTOR_VALUE					= 5,	// ActorValue::Index
+		ACTOR						= 6,	// Actor
+		SPELL_ITEM					= 7,	// SpellItem || TESObjectBOOK
+		AXIS						= 8,	// X Y Z
+		INTERIOR_CELL				= 9,	// TESObjectCELL, TESObjectCELL::GetInterior
+		ANIMATION_GROUP				= 10,	// ANIM_GROUP_TYPE
+		MAGIC_ITEM					= 11,	// MagicItem
+		SOUND						= 12,	// TESSound
+		TOPIC						= 13,	// TESTopic
+		QUEST						= 14,	// TESQuest
+		RACE						= 15,	// TESRace
+		CLASS						= 16,	// TESClass
+		FACTION						= 17,	// TESFaction
+		SEX							= 18,	// SEX
+		GLOBAL						= 19,	// TESGlobal
+		FURNITURE_OR_FORMLIST		= 20,	// TESFurniture || BGSListForm
+		TESOBJECT					= 21,	// TESObject
+		VARIABLE_NAME				= 22,	// 
+		QUEST_STAGE					= 23,	// int32_t
+		MAP_MARKER					= 24,	// TESObjectREFR, pMapMarker
+		ACTOR_BASE					= 25,	// TESActorBase
+		CONTAINER					= 26,	// TESObjectREFR, TESObjectREFR::HasContainer
+		WORLDSPACE					= 27,	// TESWorldSpace
+		CRIME_TYPE					= 28,	// int32_t
+		PACKAGE						= 29,	// TESPackage
+		COMBAT_STYLE				= 30,	// TESCombatStyle
+		MAGIC_EFFECT				= 31,	// EffectSetting
+		FORM_TYPE					= 32,	// OBJECT_ACTIVATOR
+		WEATHER						= 33,	// TESWeather
+		NPC							= 34,	// TESNPC
+		OWNER						= 35,	// TESNPC || TESFaction
+		EFFECT_SHADER				= 36,	// TESEffectShader
+		FORM_LIST					= 37,	// BGSListForm
+		MENU_ICON					= 38,	// BGSMenuIcon
+		PERK						= 39,	// BGSPerk
+		NOTE						= 40,	// BGSNote
+		MISCELLANEOUS_STAT			= 41,	//
+		IMAGESPACE_MODIFIER			= 42,	// TESImageSpaceModifier
+		IMAGESPACE					= 43,	// TESImageSpace
+		DOUBLE						= 44,	// double
+		SCRIPT_VARIABLE				= 45,	// 
+		//							= 46, 
+		ENCOUNTER_ZONE				= 47,	// BGSEncounterZone
+		IDLE_FORM					= 48,	// TESIdleForm
+		MESSAGE						= 49,	// BGSMessage
+		INV_OBJ_OR_FORMLIST			= 50,	// INV_OBJECT || BGSListForm
+		KARMA_ALIGNMENT				= 51,	// 
+		EQUIP_TYPE					= 52,	// BGSEquipType::Type
+		TESOBJECT_OR_FORMLIST		= 53,	// TESObject || BGSListForm
+		SOUND_FILE					= 54,	// BGSMusicType
+		CRITICAL_STAGE				= 55,	// ACTOR_CRITICAL_STAGE
+		LEVELED_OR_BASE_CHAR		= 56,	// TESLevCharacter || TESNPC
+		LEVELED_OR_BASE_CREATURE	= 57,	// TESLevCreature || TESCreature
+		LEVELED_CHAR				= 58,	// TESLevCharacter
+		LEVELED_CREATURE			= 59,	// TESLevCreature
+		LEVELED_ITEM				= 60,	// TESLevItem
+		ANY_FORM					= 61,	// TESForm
+		REPUTATION					= 62,	// TESReputation
+		CASINO						= 63,	// TESCasino
+		CASINO_CHIP					= 64,	// TESCasinoChips
+		CHALLENGE					= 65,	// TESChallenge
+		CARAVAN_MONEY				= 66,	// TESCaravanMoney
+		CARAVAN_CARD				= 67,	// TESCaravanCard
+		CARAVAN_DECK				= 68,	// TESCaravanDeck
+		REGION						= 69,	// TESRegion
+	
+		// Custom NVSE types
+		STRING_VARIABLE				= 1,	// NVSE
+		ARRAY						= 256,	// Only usable with compiler override; StandardCompile() will report unrecognized param type
+	};
+};
+using SCRIPT_PARAMETER_TYPE = _ScriptParamType::Type;
+using SCRIPT_PARAM_TYPE = SCRIPT_PARAMETER_TYPE;
+
+#pragma endregion

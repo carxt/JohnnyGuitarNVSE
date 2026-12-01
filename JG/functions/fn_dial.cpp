@@ -14,18 +14,18 @@ enum class ConversationTopicType {
 };
 
 
-bool Cmd_DialogResponseGetResponseAmount_Execute(COMMAND_ARGS)
+SCRIPT_FN_EXECUTE(DialogResponseGetResponseAmount)
 {
 	TESTopicInfo* dialogResponse = nullptr;
-	*result = 0;
+	arResult.Reset();
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &dialogResponse) && dialogResponse && IS_TYPE(dialogResponse, TESTopicInfo))
 	{
-		*result = DialogueResponseOverride::GetResponseAmount(dialogResponse->GetFormID());
+		arResult.dVal = DialogueResponseOverride::GetResponseAmount(dialogResponse->GetFormID());
 	}
 	return true;
 }
 
-bool Cmd_SetDialogResponseOverrideValues_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(SetDialogResponseOverrideValues) {
 	TESTopicInfo* dialogResponse = nullptr;
 	uint32_t responseNumber = 0;
 	int32_t setOrRemove = 0;
@@ -54,7 +54,7 @@ bool Cmd_SetDialogResponseOverrideValues_Execute(COMMAND_ARGS) {
 }
 
 
-bool Cmd_DialogResponseAddRelatedTopic_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(DialogResponseAddRelatedTopic) {
 	TESTopicInfo* pTopicInfo = nullptr;
 	TESTopic* pTopic = nullptr;
 	ConversationTopicType eType = ConversationTopicType::NONE;
@@ -79,10 +79,10 @@ bool Cmd_DialogResponseAddRelatedTopic_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_DialogResponseRelatedGetAll_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(DialogResponseRelatedGetAll) {
 	TESTopicInfo* pTopicInfo = nullptr;
 	ConversationTopicType eType = ConversationTopicType::NONE;
-	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, scriptObj);
+	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
 
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo, &eType) && pTopicInfo && IS_TYPE(pTopicInfo, TESTopicInfo) && InRange(eType)) {
 		TESConversationData* pConvData = pTopicInfo->GetConversationData();
@@ -105,27 +105,27 @@ bool Cmd_DialogResponseRelatedGetAll_Execute(COMMAND_ARGS) {
 			}
 		}
 	}
-	g_arrInterface->AssignCommandResult(pArray, result);
+	g_arrInterface->AssignCommandResult(pArray, arResult);
 	return true;
 
 }
 
-SPEC_NOINLINE bool Cmd_GetSaidOnce_Eval(COMMAND_ARGS_EVAL) {
-	*result = -1;
-	TESTopicInfo* pInfo = static_cast<TESTopicInfo*>(arg1);
+SPEC_NOINLINE SCRIPT_FN_CONDITION(GetSaidOnce) {
+	arResult.dVal = -1;
+	TESTopicInfo* pInfo = aParam1.As<TESTopicInfo*>();
 	if (pInfo && IS_TYPE(pInfo, TESTopicInfo))
-		*result = pInfo->GetSaidOnce();
+		arResult.dVal = pInfo->GetSaidOnce();
 	return true;
 }
 
-bool Cmd_GetSaidOnce_Execute(COMMAND_ARGS) {
+SCRIPT_FN_EXECUTE(GetSaidOnce) {
 	TESTopicInfo* pInfo = nullptr;
 	ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo);
-	return Cmd_GetSaidOnce_Eval(nullptr, pInfo, nullptr, result);;
+	return SCRIPT_FN_CONDITION_NAME(GetSaidOnce)(nullptr, pInfo, nullptr, arResult);;
 }
 
-bool Cmd_SetSaidOnce_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(SetSaidOnce) {
+	arResult.Reset();
 	TESTopicInfo* pInfo = nullptr;
 	uint32_t bSaidOnce = false;
 	uint32_t bSave = true;
@@ -143,12 +143,12 @@ bool Cmd_SetSaidOnce_Execute(COMMAND_ARGS) {
 	return true;
 }
 
-bool Cmd_GetTopicInfo_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(GetTopicInfo) {
+	arResult.Reset();
 	TESTopic* pTargetTopic = nullptr;
 	TESQuest* pQuest = nullptr;
 
-	NVSEArrayVar* pStoredInfos = g_arrInterface->CreateArray(nullptr, 0, scriptObj);
+	NVSEArrayVar* pStoredInfos = g_arrInterface->CreateArray(nullptr, 0, apScript);
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTargetTopic, &pQuest)) {
 
 		if (pQuest && !IS_TYPE(pQuest, TESQuest)) //exclude xMarker 
@@ -217,18 +217,18 @@ bool Cmd_GetTopicInfo_Execute(COMMAND_ARGS) {
 		}
 
 	}
-	g_arrInterface->AssignCommandResult(pStoredInfos, result);
+	g_arrInterface->AssignCommandResult(pStoredInfos, arResult);
 
 	return true;
 }
 
-bool Cmd_GetParentTopic_Execute(COMMAND_ARGS) {
-	*result = 0;
+SCRIPT_FN_EXECUTE(GetParentTopic) {
+	arResult.Reset();
 	TESTopicInfo* pTopicInfo = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo) && pTopicInfo && IS_TYPE(pTopicInfo, TESTopicInfo)) {
 		TESTopic* pParentTopic = pTopicInfo->pParentTopic;
 		if (pParentTopic) {
-			*reinterpret_cast<FormID*>(result) = pParentTopic->GetFormID();
+			arResult.SetForm(pParentTopic);
 		}
 	}
 	return true;

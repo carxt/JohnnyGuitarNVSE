@@ -4,8 +4,6 @@
 #include "nvse/Utilities.h"
 #include "GameAPI.h"
 
-struct CommandInfo;
-struct ParamInfo;
 class TESObjectREFR;
 class Script;
 class TESForm;
@@ -57,7 +55,7 @@ struct NVSEInterface
 	uint32_t	runtimeVersion;
 	uint32_t	editorVersion;
 	uint32_t	isEditor;
-	bool	(* RegisterCommand)(CommandInfo * info);	// returns true for success, false for failure
+	bool	(* RegisterCommand)(const CommandInfo * info);	// returns true for success, false for failure
 	void	(* SetOpcodeBase)(uint32_t opcode);
 	void *	(* QueryInterface)(uint32_t id);
 
@@ -67,7 +65,7 @@ struct NVSEInterface
 
 	// CommandReturnType enum defined in CommandTable.h
 	// does the same as RegisterCommand but includes return type; *required* for commands returning arrays
-	bool	(* RegisterTypedCommand)(CommandInfo * info, CommandReturnType retnType);
+	bool	(* RegisterTypedCommand)(const CommandInfo * info, CommandReturnType retnType);
 	// returns a full path the the game directory
 	const char* (* GetRuntimeDirectory)();
 
@@ -108,7 +106,7 @@ struct NVSEConsoleInterface
 * ideally to plugins as well.
 *
 * Plugin authors should rely primarily on Assign() to return a string as the result of a script function.
-* It takes the COMMAND_ARGS passed to the script function followed by a pointer to the new string.
+* It takes the SCRIPT_FN_ARGS_EXECUTE passed to the script function followed by a pointer to the new string.
 * i.e. Assign(PASS_COMMAND_ARGS, "some string") assigns "some string" to the  string variable on the lefthand
 * side of the script assignment statement, initializing the variable if necessary. Generates a logged error if 
 * the scripter does not provide a variable in which to store the result.
@@ -146,7 +144,7 @@ struct NVSEStringVarInterface
 	void		(* Register)(NVSEStringVarInterface* intfc);
 
 	// Passed C-string will be copied, so it is safe to delete it afterwards.
-	bool		(* Assign)(COMMAND_ARGS, const char* newValue);
+	bool		(* Assign)(SCRIPT_FN_ARGS_EXECUTE, const char* newValue);
 };
 
 // IsKeyPressed() takes a DirectInput scancode; values above 255 represent mouse buttons
@@ -330,7 +328,7 @@ struct NVSEMessagingInterface
 *	A command returning an array should *always* return an array of the expected type; return
 *	an empty array if necessary (e.g. if an error occurs in extracting the command arguments).
 *	Assign() makes sure the Array's ID is stored in the command result - pass 'result' defined
-*	in COMMAND_ARGS as the 'dest'. When registering your command with NVSE at plugin load,
+*	in SCRIPT_FN_ARGS_EXECUTE as the 'dest'. When registering your command with NVSE at plugin load,
 *	make sure to use RegisterTypedCommand() and indicate the return type as kRetnType_Array.
 *
 *	Conventionally, you'll want to:
@@ -483,7 +481,7 @@ struct NVSEArrayVarInterface
 	Array* (* CreateStringMap)(const char** keys, const NVSEArrayVarInterface::Element* values, uint32_t size, Script* callingScript);
 	Array* (* CreateMap)(const double* keys, const NVSEArrayVarInterface::Element* values, uint32_t size, Script* callingScript);
 
-	bool	(* AssignCommandResult)(Array* arr, double* dest);
+	bool	(* AssignCommandResult)(Array* arr, ScriptResult& dest);
 	void	(* SetElement)(Array* arr, const Element& key, const Element& value);
 	void	(* AppendElement)(Array* arr, const Element& value);
 
@@ -604,7 +602,7 @@ struct NVSEScriptInterface
 		NVSEArrayVarInterface::Element * result, uint8_t numArgs, ...);
 
 	uint32_t	(* GetFunctionParams)(Script* funcScript, uint8_t* paramTypesOut);
-	bool	(* ExtractArgsEx)(ParamInfo * paramInfo, void * scriptDataIn, uint32_t * scriptDataOffset, Script * scriptObj,
+	bool	(* ExtractArgsEx)(const ParamInfo * paramInfo, const uint8_t* scriptDataIn, uint32_t& scriptDataOffset, Script * scriptObj,
 		ScriptLocals * eventList, ...);
 	bool	(* ExtractFormatStringArgs)(uint32_t fmtStringPos, char* buffer, ParamInfo * paramInfo, void * scriptDataIn, 
 		uint32_t * scriptDataOffset, Script * scriptObj, ScriptLocals * eventList, uint32_t maxParams, ...);
@@ -819,7 +817,7 @@ public:
 	virtual const NiFixedString& GetName() const = 0;
 
 	// Do not change, nor override
-	virtual uint32_t GetVersion() const { return kVersion; };
+	virtual uint32_t GetVersion() const final { return kVersion; };
 
 	// Return your own version here
 	// This method is only for other NVSE plugins, NVSE itself does not use it
@@ -831,10 +829,10 @@ public:
 	virtual bool OnRemoval(TESForm* removedFrom, uint32_t removalReason) { return true; };
 
 	// Reserved for future NVSE's use
-	virtual uint32_t Reserved0(void*, void*) { return 0; };
-	virtual uint32_t Reserved1(void*, void*) { return 0; };
-	virtual uint32_t Reserved2(void*, void*) { return 0; };
-	virtual uint32_t Reserved3(void*, void*) { return 0; };
+	virtual uint32_t Reserved0(void*, void*) final { return 0; };
+	virtual uint32_t Reserved1(void*, void*) final { return 0; };
+	virtual uint32_t Reserved2(void*, void*) final { return 0; };
+	virtual uint32_t Reserved3(void*, void*) final { return 0; };
 
 	// -------------------------------
 
@@ -1374,7 +1372,7 @@ struct PluginTokenSlice;
 struct ExpressionEvaluatorUtils
 {
 #if RUNTIME
-	void*					(__stdcall	*CreateExpressionEvaluator)(COMMAND_ARGS);
+	void*					(__stdcall	*CreateExpressionEvaluator)(SCRIPT_FN_ARGS_EXECUTE);
 	void					(__fastcall *DestroyExpressionEvaluator)(void *expEval);
 	bool					(__fastcall *ExtractArgsEval)(void *expEval);
 	uint8_t					(__fastcall *GetNumArgs)(void *expEval);
@@ -1413,7 +1411,7 @@ class PluginExpressionEvaluator
 
 public:
 #if RUNTIME
-	PluginExpressionEvaluator(COMMAND_ARGS)
+	PluginExpressionEvaluator(SCRIPT_FN_ARGS_EXECUTE)
 	{
 		expEval = s_expEvalUtils.CreateExpressionEvaluator(PASS_COMMAND_ARGS);
 	}
@@ -1588,7 +1586,7 @@ struct NVSELoggingInterface
  *  NVSECommandBuilder builder(nvse);
  *  builder.Create("MyCommand", returnType, { ParamInfo{ "param1", kParamType_Integer, 0 }, ParamInfo{ "param2", kParamType_String, 0 } }, false, Cmd_MyCommand_Execute);
  *  // or
- *  builder.Create("MyCommand", returnType, { ParamInfo{ "param1", kParamType_Integer, 0 }, ParamInfo{ "param2", kParamType_String, 0 } }, false, [](COMMAND_ARGS)
+ *  builder.Create("MyCommand", returnType, { ParamInfo{ "param1", kParamType_Integer, 0 }, ParamInfo{ "param2", kParamType_String, 0 } }, false, [](SCRIPT_FN_ARGS_EXECUTE)
  *  {
  *     return true;
  *  });
@@ -1600,7 +1598,7 @@ class NVSECommandBuilder
 public:
 	explicit NVSECommandBuilder(const NVSEInterface* scriptInterface) : scriptInterface(scriptInterface) {}
 
-	void Create(const char* name, CommandReturnType returnType, std::initializer_list<ParamInfo> params, bool refRequired, Cmd_Execute fn, Cmd_Parse parse = nullptr, const char* altName = "") const
+	void Create(const char* name, CommandReturnType returnType, std::initializer_list<ParamInfo> params, bool refRequired, pfnScriptExecute_t fn, pfnScriptCompile_t parse = nullptr, const char* altName = "") const
 	{
 		ParamInfo* paramCopy = nullptr;
 		if (params.size())
@@ -1614,7 +1612,7 @@ public:
 		}
 
 		auto commandInfo = CommandInfo{
-			name, altName, 0, "", refRequired, static_cast<uint16_t>(params.size()), paramCopy, fn, parse, nullptr, 0
+			name, altName, 0, "", refRequired, static_cast<uint16_t>(params.size()), paramCopy, fn, parse, nullptr, 0, 0
 		};
 		scriptInterface->RegisterTypedCommand(&commandInfo, returnType);
 	}
