@@ -1591,17 +1591,17 @@ namespace MorePluginTypes {
 
 namespace MorePluginTypes {
 
-	bool JIP_IsFormOverridden(COMMAND_ARGS) {
+	SCRIPT_FN_EXECUTE(IsFormOverridden) {
 		TESForm* pForm = nullptr;
 		if (ExtractArgsEx(EXTRACT_ARGS_EX, &pForm) && pForm) {
-			const uint8_t ucIndex = scriptObj->GetCompileIndex();
+			const uint8_t ucIndex = apScript->GetCompileIndex();
 
 			const TESFile* pFile = pForm->GetFile(-1);
 			if (!pFile) [[unlikely]]
 				return true;
 
 			if (pFile->IsOverlay()) {
-				*result = 1;
+				arResult.dVal = 1;
 				return true;
 			}
 
@@ -1610,31 +1610,31 @@ namespace MorePluginTypes {
 				return true;
 
 			if (ucIndex == 0xFD && ucIndex == ucFileIndex) {
-				const uint8_t ucMediumIndex = FormID_View(scriptObj->GetFormID()).GetMediumIndex();
+				const uint8_t ucMediumIndex = FormID_View(apScript->GetFormID()).GetMediumIndex();
 				if (pFile->GetMediumCompileIndex() > ucMediumIndex) {
-					*result = 1;
+					arResult.dVal = 1;
 					return true;
 				}
 			}
 			if (ucIndex == 0xFE && ucIndex == ucFileIndex) {
-				const uint16_t usSmallIndex = FormID_View(scriptObj->GetFormID()).GetSmallIndex();
+				const uint16_t usSmallIndex = FormID_View(apScript->GetFormID()).GetSmallIndex();
 				if (pFile->GetSmallCompileIndex() > usSmallIndex) {
-					*result = 1;
+					arResult.dVal = 1;
 					return true;
 				}
 			}
 
 			if (ucFileIndex > ucIndex) {
-				*result = 1;
+				arResult.dVal = 1;
 				return true;
 			}
 		}
 		return true;
 	}
 
-	bool JIP_GetLoadOrderChanged(COMMAND_ARGS) {
+	SCRIPT_FN_EXECUTE(GetLoadOrderChanged) {
 		const BGSSaveLoadGame* pSaveLoad = BGSSaveLoadGame::GetSingleton();
-		*result = pSaveLoad->uiLoadOrderChanges;
+		arResult.dVal = pSaveLoad->uiLoadOrderChanges;
 		return true;
 	}
 
@@ -1643,7 +1643,7 @@ namespace MorePluginTypes {
 		return FastCall<uint32_t>(uiHexToUIntAddr, apString);
 	}
 
-	bool JIP_GetFormFromMod(COMMAND_ARGS) {
+	SCRIPT_FN_EXECUTE(GetFormFromMod) {
 		char cModName[MAX_PATH] = {};
 		char cFormID[16] = {};
 		if (!ExtractArgsEx(EXTRACT_ARGS_EX, cModName, cFormID))
@@ -1664,7 +1664,7 @@ namespace MorePluginTypes {
 			uiFormID = FormID_View(ucModIndex, uiFormID).Get();
 
 		if (TESForm::GetFormByNumericID(uiFormID))
-			*reinterpret_cast<uint32_t*>(result) = uiFormID;
+			arResult.uiFormID = uiFormID;
 
 		return true;
 	}
@@ -1678,19 +1678,19 @@ namespace MorePluginTypes {
 		{
 			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kIsFormOverridden));
 			if (pInfo) {
-				pInfo->execute = JIP_IsFormOverridden;
+				pInfo->pfnExecute = SCRIPT_FN_EXECUTE_NAME(IsFormOverridden);
 			}
 		}
 		{
 			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kGetFormFromMod));
 			if (pInfo) {
-				pInfo->execute = JIP_GetFormFromMod;
+				pInfo->pfnExecute = SCRIPT_FN_EXECUTE_NAME(GetFormFromMod);
 			}
 		}
 		{
 			CommandInfo* pInfo = const_cast<CommandInfo*>(g_cmdTableInterface->GetByOpcode(CommandOpcodes::kGetLoadOrderChanged));
 			if (pInfo) {
-				pInfo->execute = JIP_GetLoadOrderChanged;
+				pInfo->pfnExecute = SCRIPT_FN_EXECUTE_NAME(GetLoadOrderChanged);
 			}
 		}
 	}
