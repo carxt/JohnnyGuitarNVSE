@@ -30,6 +30,7 @@
 #endif
 #include "Fixes/FileFixes.hpp"
 #include "Fixes/AddonNodeMap.hpp"
+#include "Fixes/ZeroAllocFixes.hpp"
 
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
@@ -280,6 +281,8 @@ namespace JohnnyFixes {
 		FileFixes::Install();
 
 		AddonNodeMap::Install();
+		
+		ZeroAllocFixes::Install();
 	}
 
 }
