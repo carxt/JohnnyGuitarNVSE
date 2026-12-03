@@ -20,14 +20,14 @@ namespace JohnnyEvents {
 	static thread_local AVChangeMode eAVChangeMode = AVChangeMode::MOD;
 
 	STACK_FRAME_OPT_ENABLE
-	EXTERN_DLL_EXPORT SPEC_NOINLINE AVChangeMode SetAVChangeMode(AVChangeMode aeMode) {
+	EXTERN_DLL_EXPORT SPEC_NOINLINE AVChangeMode __stdcall SetAVChangeMode(AVChangeMode aeMode) {
 		assert(aeMode == AVChangeMode::SET || aeMode == AVChangeMode::MOD);
 		auto eOld = eAVChangeMode;
 		eAVChangeMode = aeMode;
 		return eOld;
 	}
 
-	EXTERN_DLL_EXPORT SPEC_NOINLINE AVChangeMode GetAVChangeMode() {
+	EXTERN_DLL_EXPORT SPEC_NOINLINE AVChangeMode __stdcall GetAVChangeMode() {
 		return eAVChangeMode;
 	}
 	STACK_FRAME_OPT_RESET
