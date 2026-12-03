@@ -2417,7 +2417,7 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     <ClInclude Include="internal\Game\Gamebryo\NiRenderer.hpp" />
     <ClInclude Include="internal\Game\Gamebryo\NiRTTI.hpp" />
     <ClInclude Include="internal\Game\Gamebryo\NiShadeProperty.hpp" />
-    <ClInclude Include="internal\Game\Gamebryo\NIShaderDeclaration.hpp" />
+    <ClInclude Include="internal\Game\Gamebryo\NiShaderDeclaration.hpp" />
     <ClInclude Include="internal\Game\Gamebryo\NiSingleInterpController.hpp" />
     <ClInclude Include="internal\Game\Gamebryo\NiSkinData.hpp" />
     <ClInclude Include="internal\Game\Gamebryo\NiSkinInstance.hpp" />
