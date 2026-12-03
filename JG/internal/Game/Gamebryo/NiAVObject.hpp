@@ -145,10 +145,10 @@ public:
 
 	const NiTransform& GetWorldTransform() const;
 
-	const float GetLocalScale() const;
+	float GetLocalScale() const;
 	void SetLocalScale(float afScale);
 
-	const float GetWorldScale() const;
+	float GetWorldScale() const;
 	void SetWorldScale(float afScale);
 
 	const NiPoint3& GetLocalTranslate() const;

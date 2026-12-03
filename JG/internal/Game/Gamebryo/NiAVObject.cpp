@@ -11,7 +11,7 @@ const NiTransform& NiAVObject::GetWorldTransform() const {
 	return m_kWorld;
 }
 
-const float NiAVObject::GetLocalScale() const {
+float NiAVObject::GetLocalScale() const {
 	return m_kLocal.m_fScale;
 }
 
@@ -20,7 +20,7 @@ void NiAVObject::SetLocalScale(float afScale) {
 	m_kLocal.m_fScale = std::abs(afScale);
 }
 
-const float NiAVObject::GetWorldScale() const {
+float NiAVObject::GetWorldScale() const {
 	return m_kWorld.m_fScale;
 }
 
