@@ -1369,7 +1369,9 @@
     <ClCompile Include="internal\JG\ThreadLocalMemPoolToggle.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\Fixes\ZeroAllocFixes.cpp" />
+    <ClCompile Include="internal\JG\Fixes\ZeroAllocFixes.cpp">
+      <Filter>internal\JG\Fixes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\nvse\nvse\GameAPI.h">
