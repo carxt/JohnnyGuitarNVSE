@@ -163,6 +163,8 @@ namespace NPCAccuracy {
 					return pMultipliers->SetMultiplier(uiFormID, AccuracyMultipliers::COMBAT_STYLE, afMultiplier);
 				case FORM_TYPE::TESFaction:
 					return pMultipliers->SetMultiplier(uiFormID, AccuracyMultipliers::FACTION, afMultiplier);
+				default:
+					break;
 			}
 		}
 	}
@@ -184,6 +186,8 @@ namespace NPCAccuracy {
 					return pMultipliers->GetMultiplier(uiFormID, AccuracyMultipliers::COMBAT_STYLE);
 				case FORM_TYPE::TESFaction:
 					return pMultipliers->GetMultiplier(uiFormID, AccuracyMultipliers::FACTION);
+				default:
+					break;
 			}
 		}
 		return 1.f;
@@ -206,6 +210,8 @@ namespace NPCAccuracy {
 					return pMultipliers->RemoveMultiplier(uiFormID, AccuracyMultipliers::COMBAT_STYLE);
 				case FORM_TYPE::TESFaction:
 					return pMultipliers->RemoveMultiplier(uiFormID, AccuracyMultipliers::FACTION);
+				default:
+					break;
 			}
 		}
 	}
