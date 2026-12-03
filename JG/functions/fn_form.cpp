@@ -2950,8 +2950,7 @@ SCRIPT_FN_EXECUTE(SetIKState) {
 					pCtrl->SetGrabIKEnable(bToggle);
 					break;
 				default:
-					__assume(0);
-					break;
+					std::unreachable();
 			}
 		}
 	}
@@ -2976,8 +2975,7 @@ SPEC_NOINLINE SCRIPT_FN_CONDITION(GetIKState) {
 					arResult.dVal = pCtrl->GetGrabIKEnable();
 					break;
 				default:
-					__assume(0);
-					break;
+					std::unreachable();
 			}
 		}
 	}

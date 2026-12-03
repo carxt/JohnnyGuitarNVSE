@@ -18,6 +18,7 @@ inline constexpr float& NiPoint4::operator[](uint32_t i) noexcept {
 			case 1: return y;
 			case 2: return z;
 			case 3: return w;
+			default: std::unreachable();
 		}
 	}
 	else {
@@ -33,6 +34,7 @@ inline constexpr const float& NiPoint4::operator[](uint32_t i) const noexcept {
 			case 1: return y;
 			case 2: return z;
 			case 3: return w;
+			default: std::unreachable();
 		}
 	}
 	else {

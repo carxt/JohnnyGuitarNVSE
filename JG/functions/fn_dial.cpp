@@ -74,6 +74,8 @@ SCRIPT_FN_EXECUTE(DialogResponseAddRelatedTopic) {
 			case ConversationTopicType::FOLLOW_UP:
 				pConvData->GetFollowUp()->AddAt(iPosition, pTopic);
 				break;
+			default:
+				std::unreachable();
 		}
 	}
 	return true;
@@ -102,6 +104,8 @@ SCRIPT_FN_EXECUTE(DialogResponseRelatedGetAll) {
 				case ConversationTopicType::FOLLOW_UP:
 					pConvData->GetFollowUp()->ForEach(addToArray);
 					break;
+				default:
+					std::unreachable();
 			}
 		}
 	}

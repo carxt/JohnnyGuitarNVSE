@@ -245,7 +245,7 @@ SCRIPT_FN_EXECUTE(SetAlphaPropertyValue) {
 			pAlpha->SetTestRef(static_cast<uint8_t>(uiValue));
 			break;
 		default:
-			__assume(0);
+			std::unreachable();
 		}
 
 		InvalidateRenderPasses(kObjects.second);
@@ -286,7 +286,7 @@ SCRIPT_FN_EXECUTE(GetAlphaPropertyValue) {
 			arResult.dVal = pAlpha->GetTestRef();
 			break;
 		default:
-			__assume(0);
+			std::unreachable();;
 		}
 	}
 	return true;
@@ -330,7 +330,7 @@ SCRIPT_FN_EXECUTE(SetStencilPropertyValue) {
 			pStencil->SetStencilFunction(static_cast<NiStencilProperty::TestFunction>(uiValue));
 			break;
 		default:
-			__assume(0);
+			std::unreachable();;
 		}
 
 		InvalidateRenderPasses(kObjects.second);
@@ -377,7 +377,7 @@ SCRIPT_FN_EXECUTE(GetStencilPropertyValue) {
 			arResult.dVal = pStencil->GetStencilFunction();
 			break;
 		default:
-			__assume(0);
+			std::unreachable();;
 		}
 	}
 	return true;
@@ -476,7 +476,7 @@ SCRIPT_FN_EXECUTE(UpdateScenegraph) {
 				UpdateObjectPalette(pRoot, pTarget, eType == NiUpdateType::OBJECT_PALETTE_ADD);
 				break;
 			default:
-				__assume(0);
+				std::unreachable();;
 			}
 			arResult.dVal = bQueue ? 2 : 1;
 		}
@@ -910,7 +910,7 @@ SCRIPT_FN_EXECUTE(SetNiLightValue) {
 				pSpotLight->SetSpotExponent(fValue);
 				break;
 			default:
-				__assume(0);
+				std::unreachable();;
 		}
 
 		arResult.dVal = 1;
@@ -956,7 +956,7 @@ SCRIPT_FN_EXECUTE(GetNiLightValue) {
 				arResult.dVal = pSpotLight->GetSpotExponent();
 				break;
 			default:
-				__assume(0);
+				std::unreachable();;
 		}
 	}
 	return true;
@@ -985,7 +985,7 @@ SCRIPT_FN_EXECUTE(SetNiLightColor) {
 				pLight->SetAmbientColor(kColor);
 				break;
 			default:
-				__assume(0);
+				std::unreachable();;
 		}
 
 		arResult.dVal = 1;
@@ -1023,7 +1023,7 @@ SCRIPT_FN_EXECUTE(GetNiLightColor) {
 				kColor = pLight->GetAmbientColor();
 				break;
 			default:
-				__assume(0);
+				std::unreachable();;
 		}
 
 		pRed->data = kColor.r;
@@ -1094,7 +1094,7 @@ static SPEC_NOINLINE bool __fastcall ToggleAddonNodes(NiNode* apNode, ToggleAddo
 			}
 			break;
 		default:
-			__assume(0);
+			std::unreachable();;
 	}
 	return bResult;
 }
