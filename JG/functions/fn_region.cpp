@@ -55,7 +55,7 @@ SCRIPT_FN_EXECUTE(GetNthRegionWeatherType) {
 		if (pWeatherData && !pWeatherData->kWeatherList.IsEmpty()) {
 			auto pItem = pWeatherData->kWeatherList.GetAt(iIndex);
 			if (pItem && pItem->GetItem() && pItem->GetItem()->pWeather)
-				arResult.dVal = pItem->GetItem()->pWeather->GetFormID();
+				arResult.SetForm(pItem->GetItem()->pWeather);
 		}
 	}
 	return true;
