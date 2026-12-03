@@ -165,7 +165,7 @@ SCRIPT_FN_EXECUTE(ar_IsFormInList) {
 	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &uiArrayID, &pFormList, &bFullMatch)) [[unlikely]]
 		return true;
 
-	if (!pFormList || !IS_TYPE(pFormList, BGSListForm)) [[unlikely]]
+	if (!pFormList || !IS_FORM_TYPE(pFormList, BGSListForm)) [[unlikely]]
 		return true;
 
 	NVSEArrayVar* pArray = g_arrInterface->LookupArrayByID(uiArrayID);
@@ -212,7 +212,7 @@ SCRIPT_FN_EXECUTE(SetUIUpdateSound) {
 	arResult.Reset();
 	TESSound* pSound = nullptr;
 	uint32_t uiType = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSound, &uiType) && pSound && IS_TYPE(pSound, TESSound) && uiType >= 1 && uiType <= 4) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSound, &uiType) && pSound && IS_FORM_TYPE(pSound, TESSound) && uiType >= 1 && uiType <= 4) {
 		ExtraUISounds::SetQuestSound(pSound, QuestUpdateManager::UpdateType(uiType - 1));
 		arResult.dVal = 1;
 	}

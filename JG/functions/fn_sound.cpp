@@ -24,7 +24,7 @@ SCRIPT_FN_EXECUTE(StopSoundAlt) {
 	TESSound* pSoundForm = nullptr;
 	TESObjectREFR* pSourceRef = nullptr;
 	float fFadeOutTime = -1.f;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSoundForm, &pSourceRef, &fFadeOutTime) && pSoundForm && IS_TYPE(pSoundForm, TESSound) && pSourceRef) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSoundForm, &pSourceRef, &fFadeOutTime) && pSoundForm && IS_FORM_TYPE(pSoundForm, TESSound) && pSourceRef) {
 		BSAudioManager* pMgr = BSAudioManager::GetSingleton();
 
 		std::scoped_lock kLock(pMgr->kProcessingCritSection);
@@ -60,7 +60,7 @@ SCRIPT_FN_EXECUTE(StopSoundAlt) {
 SCRIPT_FN_EXECUTE(StopSoundLooping) {
 	arResult.Reset();
 	TESSound* pSoundForm = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSoundForm) && pSoundForm && IS_TYPE(pSoundForm, TESSound)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSoundForm) && pSoundForm && IS_FORM_TYPE(pSoundForm, TESSound)) {
 		BSAudioManager* pMgr = BSAudioManager::GetSingleton();
 
 		std::scoped_lock lock(pMgr->kProcessingCritSection);
@@ -87,7 +87,7 @@ SCRIPT_FN_EXECUTE(PlaySoundFade) {
 	TESSound* pSoundForm = nullptr;
 	float fTime = -1.f;
 	uint32_t uiSeekPos = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSoundForm, &fTime, &uiSeekPos) && pSoundForm && IS_TYPE(pSoundForm, TESSound)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pSoundForm, &fTime, &uiSeekPos) && pSoundForm && IS_FORM_TYPE(pSoundForm, TESSound)) {
 		TESObjectREFR* pRef = apCallerRef;
 		if (!pRef)
 			pRef = PlayerCharacter::GetSingleton();

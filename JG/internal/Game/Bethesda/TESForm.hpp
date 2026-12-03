@@ -7,8 +7,7 @@
 #include "BSTCaseInsensitiveStringMap.hpp"
 #include "Gamebryo/NiTLargePrimitiveArray.hpp"
 
-#define IS_ID(form, type) (form->GetFormType() == FORM_TYPE::##type)
-#define NOT_ID(form, type) (form->GetFormType() != FORM_TYPE::##type)
+#define IS_FORM_TYPE(form, type) (form->GetFormType() == FORM_TYPE::##type)
 
 class NiColor;
 class BGSSaveGameBuffer;

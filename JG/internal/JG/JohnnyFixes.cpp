@@ -47,7 +47,7 @@ namespace JohnnyFixes {
 						TESForm* pForm = pIter->GetItem();
 						pIter = pIter->GetNext();
 
-						if (IS_ID(pForm, TESAmmo)) {
+						if (IS_FORM_TYPE(pForm, TESAmmo)) {
 							int32_t iCount = pInvChanges->GetObjectCount(static_cast<TESAmmo*>(pForm));
 							if (iCount > 0)
 								return pForm;

@@ -94,7 +94,7 @@ SCRIPT_FN_EXECUTE(ShowBarberMenuEx) {
 	uint32_t uiFlags = 0;
 	BGSListForm* pFormList = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &uiFlags, &pFormList)) {
-		if (pFormList && !IS_ID(pFormList, BGSListForm))
+		if (pFormList && !IS_FORM_TYPE(pFormList, BGSListForm))
 			pFormList = nullptr;
 
 		FilteredBarberMenu::ShowMenu(uiFlags, pFormList);
@@ -137,7 +137,7 @@ SCRIPT_FN_EXECUTE(SetCustomReputationChangeIcon) {
 	TESReputation* pReputation = nullptr;
 	int32_t iTier = 0;
 	char cPath[MAX_PATH] = {};
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pReputation, &iTier, &cPath) && pReputation && IS_TYPE(pReputation, TESReputation) && iTier >= 1 && iTier <= 4) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pReputation, &iTier, &cPath) && pReputation && IS_FORM_TYPE(pReputation, TESReputation) && iTier >= 1 && iTier <= 4) {
 		const ExtraReputationIcons::Tier eTier = static_cast<ExtraReputationIcons::Tier>(iTier - 1);
 		assert(ScriptUtils::InRange(eTier));
 		ExtraReputationIcons::Set(pReputation, eTier, cPath);
@@ -151,7 +151,7 @@ SCRIPT_FN_EXECUTE(GetCustomReputationChangeIcon) {
 	TESReputation* pReputation = nullptr;
 	int32_t iTier = 0;
 	const char* pIcon = "";
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pReputation, &iTier) && pReputation && IS_TYPE(pReputation, TESReputation) && ((iTier == -1) || (iTier >= 1 && iTier <= 4))) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pReputation, &iTier) && pReputation && IS_FORM_TYPE(pReputation, TESReputation) && ((iTier == -1) || (iTier >= 1 && iTier <= 4))) {
 		const char* pCustomIcon = nullptr;
 		if (iTier == -1)
 			// Current icon
@@ -267,7 +267,7 @@ SCRIPT_FN_EXECUTE(SetWorldSpaceMapTexture) {
 	arResult.Reset();
 	TESWorldSpace* pWorldSpace = nullptr;
 	char cPath[MAX_PATH] = {};
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pWorldSpace, &cPath) && pWorldSpace && IS_TYPE(pWorldSpace, TESWorldSpace)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pWorldSpace, &cPath) && pWorldSpace && IS_FORM_TYPE(pWorldSpace, TESWorldSpace)) {
 		pWorldSpace->SetTextureName(cPath);
 		arResult.dVal = 1;
 	}
@@ -278,7 +278,7 @@ SCRIPT_FN_EXECUTE(GetWorldSpaceMapTexture) {
 	arResult.Reset();
 	TESWorldSpace* pWorldSpace = nullptr;
 	char cPath[MAX_PATH] = {};
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pWorldSpace) && pWorldSpace && IS_TYPE(pWorldSpace, TESWorldSpace) && pWorldSpace->GetTextureNameLength()) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pWorldSpace) && pWorldSpace && IS_FORM_TYPE(pWorldSpace, TESWorldSpace) && pWorldSpace->GetTextureNameLength()) {
 		strcpy_s(cPath, pWorldSpace->GetTextureName());
 		g_strInterface->Assign(PASS_COMMAND_ARGS, cPath);
 		if (Script::GetConsoleOuput())
@@ -290,9 +290,9 @@ SCRIPT_FN_EXECUTE(GetWorldSpaceMapTexture) {
 SCRIPT_FN_EXECUTE(SetCustomMapMarkerIcon) {
 	TESObjectREFR* form;
 	char iconPath[MAX_PATH] = {};
-	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &form, &iconPath) || !form || (!IS_TYPE(form, BGSListForm) && (!form->IsReference() || !form->IsMapMarker() || !form->GetExtra()->HasExtra<ExtraMapMarker>())))
+	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &form, &iconPath) || !form || (!IS_FORM_TYPE(form, BGSListForm) && (!form->IsReference() || !form->IsMapMarker() || !form->GetExtra()->HasExtra<ExtraMapMarker>())))
 		return true;
-	if (IS_TYPE(form, BGSListForm)) {
+	if (IS_FORM_TYPE(form, BGSListForm)) {
 		BSSimpleList<TESForm*>* pIter = ((BGSListForm*)form)->GetFormList();
 		while (pIter && !pIter->IsEmpty()) {
 			TESObjectREFR* ref = (TESObjectREFR*)pIter->GetItem();
