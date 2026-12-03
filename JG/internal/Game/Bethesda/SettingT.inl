@@ -20,6 +20,7 @@ inline void SettingT<COLLECTION>::InitCollection() {
 
 // GAME - 0x44F570
 // GECK - 0x41C8D0
+template<>
 inline void SettingT<INISettingCollection>::InitCollection() {
 #ifdef GAME
 	CdeclCall(0x44F570);
@@ -30,6 +31,7 @@ inline void SettingT<INISettingCollection>::InitCollection() {
 
 // GAME - 0x4DE4A0
 // GECK - 0x40E150
+template<>
 inline void SettingT<INIPrefSettingCollection>::InitCollection() {
 #ifdef GAME
 	CdeclCall(0x4DE4A0);
@@ -39,6 +41,7 @@ inline void SettingT<INIPrefSettingCollection>::InitCollection() {
 }
 
 // GAME - 0x45D190
+template<>
 inline void SettingT<RendererSettingCollection>::InitCollection() {
 #ifdef GAME
 	CdeclCall(0x45D190);
@@ -53,6 +56,7 @@ inline void SettingT<RendererSettingCollection>::InitCollection() {
 
 // GAME - 0x404A80
 // GECK - 0x472C70
+template<>
 inline void SettingT<GameSettingCollection>::InitCollection() {
 #ifdef GAME
 	CdeclCall(0x404A80);
@@ -69,6 +73,7 @@ inline COLLECTION* SettingT<COLLECTION>::GetCollection() {
 
 // GAME - 0x44F560
 // GECK - 0x41CBC0
+template<>
 inline INISettingCollection* SettingT<INISettingCollection>::GetCollection() {
 #ifdef GAME
 	return CdeclCall<INISettingCollection*>(0x44F560);
@@ -79,6 +84,7 @@ inline INISettingCollection* SettingT<INISettingCollection>::GetCollection() {
 
 // GAME - 0x4DE490
 // GECK - 0x40E1A0
+template<>
 inline INIPrefSettingCollection* SettingT<INIPrefSettingCollection>::GetCollection() {
 #ifdef GAME
 	return CdeclCall<INIPrefSettingCollection*>(0x4DE490);
@@ -88,6 +94,7 @@ inline INIPrefSettingCollection* SettingT<INIPrefSettingCollection>::GetCollecti
 }
 
 // GAME - 0x45D180
+template<>
 inline RendererSettingCollection* SettingT<RendererSettingCollection>::GetCollection() {
 #ifdef GAME
 	return CdeclCall<RendererSettingCollection*>(0x45D180);
@@ -98,6 +105,7 @@ inline RendererSettingCollection* SettingT<RendererSettingCollection>::GetCollec
 }
 
 // GAME - 0x404A70
+template<>
 inline GameSettingCollection* SettingT<GameSettingCollection>::GetCollection() {
 #ifdef GAME
 	return CdeclCall<GameSettingCollection*>(0x404A70);
@@ -109,6 +117,7 @@ inline GameSettingCollection* SettingT<GameSettingCollection>::GetCollection() {
 
 #ifdef GAME
 // GAME - 0x632E20
+template<>
 inline BlendSettingCollection* SettingT<BlendSettingCollection>::GetCollection() {
 	return CdeclCall<BlendSettingCollection*>(0x632E20);
 }
