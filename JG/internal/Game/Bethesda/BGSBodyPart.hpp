@@ -9,15 +9,16 @@ class BGSDebris;
 class BGSExplosion;
 class BGSImpactDataSet;
 class NiAVObject;
+class QueuedFile;
 
-#ifdef GAME
-class BGSBodyPart : public BaseFormComponent {
-#else
 class BGSBodyPart {
-#endif
 public:
 	BGSBodyPart();
 	~BGSBodyPart();
+
+#ifdef GAME
+	virtual void	Preload(IO_TASK_PRIORITY aePriority, QueuedFile* apParent);
+#endif
 
 	struct ALIGN1 _BodyPartFlags {
 		enum Flags : uint8_t {
