@@ -46,14 +46,10 @@ EXTERN_DLL_EXPORT bool __stdcall GetAllowMemPools() {
 	return ThreadLocalMemPoolToggle::bAllowMemPools;
 }
 
-EXTERN_DLL_EXPORT bool __stdcall GetSetAllowMemPools(bool abVal) {
+EXTERN_DLL_EXPORT bool __stdcall SetAllowMemPools(bool abVal) {
 	const bool bOrg = ThreadLocalMemPoolToggle::bAllowMemPools;
 	ThreadLocalMemPoolToggle::bAllowMemPools = abVal;
 	return bOrg;
-}
-
-EXTERN_DLL_EXPORT void __stdcall SetAllowMemPools(bool abVal) {
-	ThreadLocalMemPoolToggle::bAllowMemPools = abVal;
 }
 
 STACK_FRAME_OPT_RESET

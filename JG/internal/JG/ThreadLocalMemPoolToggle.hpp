@@ -7,12 +7,11 @@ namespace ThreadLocalMemPoolToggle {
 }
 
 EXTERN_DLL_EXPORT bool __stdcall GetAllowMemPools();
-EXTERN_DLL_EXPORT bool __stdcall GetSetAllowMemPools(bool abVal);
-EXTERN_DLL_EXPORT void __stdcall SetAllowMemPools(bool abVal);
+EXTERN_DLL_EXPORT bool __stdcall SetAllowMemPools(bool abVal);
 
 class AutoMemPoolToggle {
 	bool bOrgVal;
 public:
-	AutoMemPoolToggle(bool abVal) noexcept : bOrgVal(GetSetAllowMemPools(abVal)) {};
+	AutoMemPoolToggle(bool abVal) noexcept : bOrgVal(SetAllowMemPools(abVal)) {};
 	~AutoMemPoolToggle() noexcept { SetAllowMemPools(bOrgVal); }
 };
