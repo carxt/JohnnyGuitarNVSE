@@ -4,15 +4,15 @@
 static uint32_t uiLastIndex = 0;
 static TESObject* pLastObject = nullptr;
 
-inline uint32_t TESObjectList::GetSize() const {
+uint32_t TESObjectList::GetSize() const {
 	return uiCount;
 }
 
-inline TESObject* TESObjectList::GetHead() const {
+TESObject* TESObjectList::GetHead() const {
 	return pHead;
 }
 
-inline TESObject* TESObjectList::GetTail() const {
+TESObject* TESObjectList::GetTail() const {
 	return pTail;
 }
 
