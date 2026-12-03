@@ -355,10 +355,8 @@ namespace CameraOverlay {
 
 		template <uint32_t auiAddress, int32_t aiOffset>
 		class RenderHookDetour {
-		public:
 			static inline HookUtils::CallDetour kDetour;
 
-			template <int32_t aiOffset>
 			static bool __cdecl RenderHook() {
 				uint8_t* pEBP = GetParentBasePtr(_AddressOfReturnAddress());
 				BSRenderedTexture* pTexture = *reinterpret_cast<BSRenderedTexture**>(pEBP + aiOffset);
@@ -366,8 +364,9 @@ namespace CameraOverlay {
 				return CdeclCall<bool>(kDetour);
 			}
 
+		public:
 			RenderHookDetour() {
-				kDetour.ReplaceCall(auiAddress, RenderHook<aiOffset>);
+				kDetour.ReplaceCall(auiAddress, RenderHook);
 			}
 		};
 
