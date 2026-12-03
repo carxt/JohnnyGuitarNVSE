@@ -27,7 +27,7 @@ public:
 
 	struct IMPACT_SWAP_DATA {
 		IMPACT_MATERIAL_TYPE	eType;
-		BGSImpactData*			pOrdData;
+		BGSImpactData*			pOrgData;
 		BGSImpactData*			pNewData;
 	};
 
