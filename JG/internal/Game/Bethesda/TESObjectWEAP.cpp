@@ -104,7 +104,7 @@ bool TESObjectWEAP::GetHasScope() const {
 }
 
 void TESObjectWEAP::SetHasScope(bool abVal) {
-	kData.ucFlags.bHasScope;
+	kData.ucFlags.bHasScope = abVal;
 }
 
 // GAME - 0x891B70
