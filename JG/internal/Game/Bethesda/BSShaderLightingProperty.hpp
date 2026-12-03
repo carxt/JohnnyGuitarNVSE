@@ -69,19 +69,21 @@ public:
 			COUNT					= 37
 		};
 
-		union Toggles {
-			struct {
-				float bUseVertexColors;
-				float fNormalStrength;
-				float fEnvMapScale;
-				float fHasMask;
-			};
+		struct Toggles {
+			float bUseVertexColors;
 
-			struct {
-				float bUseVertexColors;
-				float bUseFog;
-				float fSpecularity;
-				float fAlphaTestRef;
+			union {
+				struct {
+					float fNormalStrength;
+					float fEnvMapScale;
+					float fHasMask;
+				};
+
+				struct {
+					float bUseFog;
+					float fSpecularity;
+					float fAlphaTestRef;
+				};
 			};
 		};
 
