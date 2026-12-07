@@ -59,7 +59,7 @@ namespace ZeroAllocFixes {
 		static constexpr uint32_t uiReturnAddr = 0x504629;
 		static constexpr uint32_t uiExitAddr = 0x5046E6;
 		__asm {
-			mov     eax, [edx]
+			mov     eax, [ebx]
 			test	eax, eax
 			jz		EXIT
 
