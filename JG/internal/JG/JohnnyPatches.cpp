@@ -289,7 +289,7 @@ namespace JohnnyPatches {
 		NewNiObjects::Install();
 	}
 
-	void PostLoadInit() {
+	void PostPostLoadInit() {
 #ifdef GAME
 		if (bUseFormSkeletons)
 			FormSkeletons::Install();

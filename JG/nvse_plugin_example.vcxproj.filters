@@ -1372,6 +1372,9 @@
     <ClCompile Include="internal\JG\Fixes\ZeroAllocFixes.cpp">
       <Filter>internal\JG\Fixes</Filter>
     </ClCompile>
+    <ClCompile Include="JohnnyLoaders.cpp">
+      <Filter>internal\JG\Core</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\nvse\nvse\GameAPI.h">
@@ -3696,6 +3699,9 @@
     </ClInclude>
     <ClInclude Include="internal\JG\Fixes\ZeroAllocFixes.hpp">
       <Filter>internal\JG\Fixes</Filter>
+    </ClInclude>
+    <ClInclude Include="JohnnyLoaders.hpp">
+      <Filter>internal\JG\Core</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
