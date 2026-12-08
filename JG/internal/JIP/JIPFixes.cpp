@@ -95,6 +95,30 @@ namespace {
 namespace JIPFixes {
 
 #ifdef GAME
+	namespace ActorEventHandlerFix {
+
+		static void InitHooks() {
+			// After a successful erase, skip flag clearing if this actor still has callbacks for the event.
+			// When the set is empty, keep JIP's actor check, map removal, and hook user decrement.
+			constexpr auto patchAddress = 0x10018FB7;
+			static constexpr char patch[] =
+				"\x83\x7B\x0C\x00"                         // cmp dword ptr [ebx+0xC], 0
+				"\x0F\x85\x9F\x00\x00\x00"                 // jne 0x10019060 (next actor)
+				"\x8B\x4D\xD4"                             // mov ecx, [ebp-0x2C]
+				"\x8B\x01"                                 // mov eax, [ecx]
+				"\x81\xB8\x00\x01\x00\x00\x60\x03\x8D\x00" // cmp dword ptr [eax+0x100], 0x8D0360
+				"\x75\x0B"                                 // jne 0x10018FDD (remove map entry)
+				"\x8A\x45\xFE"                             // mov al, [ebp-2]
+				"\xF6\xD0"                                 // not al
+				"\x20\x81\x07\x01\x00\x00";                // and byte ptr [ecx+0x107], al
+			static_assert(sizeof(patch) - 1 == 0x10018FDD - patchAddress);
+			const auto address = JIPUtils::GetAddress(patchAddress);
+			HookUtils::SafeWriteBuf(address, patch);
+			FlushInstructionCache(GetCurrentProcess(), reinterpret_cast<const void*>(address), sizeof(patch) - 1);
+		}
+
+	}
+
 	namespace ConsoleCmdFix {
 
 		class ScriptCompileData {
@@ -2612,6 +2636,7 @@ namespace JIPFixes {
 		ProjectileLightFix::InitHooks();
 		ModelFixes::InitHooks();
 		FormFlagsFix::InitHooks();
+		ActorEventHandlerFix::InitHooks();
 #endif
 	}
 
