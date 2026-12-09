@@ -16,7 +16,7 @@ SCRIPT_FN_EXECUTE(SetTerminalMenuItemFlags) {
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiMenuEntry = 0;
 	uint32_t uiFlags;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry, &uiFlags) && pTerminal && IS_TYPE(pTerminal, BGSTerminal)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry, &uiFlags) && pTerminal && IS_FORM_TYPE(pTerminal, BGSTerminal)) {
 		auto pPos = pTerminal->GetMenuItemList()->GetAt(uiMenuEntry);
 		if (pPos && pPos->GetItem()) {
 			pPos->GetItem()->ucFlags = uiFlags;
@@ -29,7 +29,7 @@ SCRIPT_FN_EXECUTE(GetTerminalMenuItemFlags) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiMenuEntry = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry) && pTerminal && IS_TYPE(pTerminal, BGSTerminal)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry) && pTerminal && IS_FORM_TYPE(pTerminal, BGSTerminal)) {
 		auto pPos = pTerminal->GetMenuItemList()->GetAt(uiMenuEntry);
 		if (pPos && pPos->GetItem()) {
 			arResult.dVal = pPos->GetItem()->ucFlags;
@@ -44,7 +44,7 @@ SCRIPT_FN_EXECUTE(RemoveTerminalMenuItem) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiMenuEntry = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry) && pTerminal && IS_TYPE(pTerminal, BGSTerminal)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry) && pTerminal && IS_FORM_TYPE(pTerminal, BGSTerminal)) {
 		auto pPos = pTerminal->GetMenuItemList()->GetAt(uiMenuEntry);
 		if (pPos && pPos->GetItem()) {
 			auto pItem = pPos->GetItem();
@@ -59,7 +59,7 @@ SCRIPT_FN_EXECUTE(RemoveTerminalMenuItem) {
 SCRIPT_FN_EXECUTE(GetTerminalMenuItemCount) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal) && pTerminal && IS_TYPE(pTerminal, BGSTerminal)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal) && pTerminal && IS_FORM_TYPE(pTerminal, BGSTerminal)) {
 		arResult.dVal = pTerminal->GetMenuItemList()->ItemsInList();
 		if (Script::GetConsoleOuput()) 
 			Interface::PrintLine("GetTerminalMenuItemCount >> %.f", arResult);
@@ -71,7 +71,7 @@ SCRIPT_FN_EXECUTE(GetTerminalMenuItemSubmenu) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiMenuEntry = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry) && pTerminal && IS_TYPE(pTerminal, BGSTerminal)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry) && pTerminal && IS_FORM_TYPE(pTerminal, BGSTerminal)) {
 		auto pPos = pTerminal->GetMenuItemList()->GetAt(uiMenuEntry);
 		if (pPos && pPos->GetItem() && pPos->GetItem()->pSubMenu)
 			arResult.SetForm(pPos->GetItem()->pSubMenu);
@@ -84,7 +84,7 @@ SCRIPT_FN_EXECUTE(SetTerminalMenuItemSubmenu) {
 	BGSTerminal* pTerminal = nullptr;
 	BGSTerminal* pSubMenu = nullptr;
 	uint32_t uiMenuEntry = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry, &pSubMenu) && pTerminal && IS_TYPE(pTerminal, BGSTerminal) && pSubMenu && IS_TYPE(pSubMenu, BGSTerminal)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry, &pSubMenu) && pTerminal && IS_FORM_TYPE(pTerminal, BGSTerminal) && pSubMenu && IS_FORM_TYPE(pSubMenu, BGSTerminal)) {
 		auto pPos = pTerminal->GetMenuItemList()->GetAt(uiMenuEntry);
 		if (pPos && pPos->GetItem()) {
 			pPos->GetItem()->pSubMenu = pSubMenu;
@@ -99,7 +99,7 @@ SCRIPT_FN_EXECUTE(SetTerminalMenuItemNote) {
 	BGSTerminal* pTerminal = nullptr;
 	BGSNote* pNote = nullptr;
 	uint32_t uiMenuEntry = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry, &pNote) && pTerminal && IS_TYPE(pTerminal, BGSTerminal) && pNote && IS_TYPE(pNote, BGSNote)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry, &pNote) && pTerminal && IS_FORM_TYPE(pTerminal, BGSTerminal) && pNote && IS_FORM_TYPE(pNote, BGSNote)) {
 		auto pPos = pTerminal->GetMenuItemList()->GetAt(uiMenuEntry);
 		if (pPos && pPos->GetItem()) {
 			pPos->GetItem()->pDisplayNote = pNote;
@@ -113,7 +113,7 @@ SCRIPT_FN_EXECUTE(GetTerminalMenuItemNote) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiMenuEntry = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry) && pTerminal && IS_TYPE(pTerminal, BGSTerminal)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiMenuEntry) && pTerminal && IS_FORM_TYPE(pTerminal, BGSTerminal)) {
 		auto pPos = pTerminal->GetMenuItemList()->GetAt(uiMenuEntry);
 		if (pPos && pPos->GetItem() && pPos->GetItem()->pDisplayNote)
 			arResult.SetForm(pPos->GetItem()->pDisplayNote);
@@ -126,7 +126,7 @@ SCRIPT_FN_EXECUTE(SetTerminalMenuItemText) {
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiTextType = 0, uiMenuEntry = 0;
 	char cText[MAX_PATH];
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiTextType, &uiMenuEntry, &cText) && pTerminal && IS_TYPE(pTerminal, BGSTerminal) && uiTextType > 0) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiTextType, &uiMenuEntry, &cText) && pTerminal && IS_FORM_TYPE(pTerminal, BGSTerminal) && uiTextType > 0) {
 		auto pPos = pTerminal->GetMenuItemList()->GetAt(uiMenuEntry);
 		if (pPos && pPos->GetItem()) {
 			if (uiTextType == 1) {
@@ -147,7 +147,7 @@ SCRIPT_FN_EXECUTE(GetTerminalMenuItemText) {
 	BGSTerminal* pTerminal = nullptr;
 	uint32_t uiTextType = 0, uiMenuEntry = 0;
 	const char* pText = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiTextType, &uiMenuEntry) && pTerminal && IS_TYPE(pTerminal, BGSTerminal) && uiTextType > 0) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal, &uiTextType, &uiMenuEntry) && pTerminal && IS_FORM_TYPE(pTerminal, BGSTerminal) && uiTextType > 0) {
 		auto pPos = pTerminal->GetMenuItemList()->GetAt(uiMenuEntry);
 		if (pPos && pPos->GetItem()) {
 			if (uiTextType == 1) {
@@ -167,7 +167,7 @@ SCRIPT_FN_EXECUTE(GetTerminalMenuItemText) {
 SCRIPT_FN_EXECUTE(AddTerminalMenuItem) {
 	arResult.Reset();
 	BGSTerminal* pTerminal = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal) && pTerminal && IS_TYPE(pTerminal, BGSTerminal)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTerminal) && pTerminal && IS_FORM_TYPE(pTerminal, BGSTerminal)) {
 		TERMINAL_MENU_ITEM* pItem = BSMemory::create<TERMINAL_MENU_ITEM, 0x500960>();
 		if (pItem) {
 			pTerminal->AddMenuItem(pItem);

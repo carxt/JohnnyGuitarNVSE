@@ -20,7 +20,7 @@ TESRegionDataMap* __fastcall GetMapData(const TESRegion* apRegion) {
 SCRIPT_FN_EXECUTE(GetNthRegionWeatherGlobal) {
 	TESRegion* pRegion = nullptr;
 	int iIndex = -1;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iIndex) && iIndex > 0 && pRegion && IS_TYPE(pRegion, TESRegion)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iIndex) && iIndex > 0 && pRegion && IS_FORM_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData && !pWeatherData->kWeatherList.IsEmpty()) {
 			auto pItem = pWeatherData->kWeatherList.GetAt(iIndex);
@@ -35,7 +35,7 @@ SCRIPT_FN_EXECUTE(GetNthRegionWeatherChance) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	int32_t iIndex = -1;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iIndex) && iIndex > 0 && pRegion && IS_TYPE(pRegion, TESRegion)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iIndex) && iIndex > 0 && pRegion && IS_FORM_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData && !pWeatherData->kWeatherList.IsEmpty()) {
 			auto pItem = pWeatherData->kWeatherList.GetAt(iIndex);
@@ -50,12 +50,12 @@ SCRIPT_FN_EXECUTE(GetNthRegionWeatherType) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	int32_t iIndex = -1;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iIndex) && iIndex > 0 && pRegion && IS_TYPE(pRegion, TESRegion)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iIndex) && iIndex > 0 && pRegion && IS_FORM_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData && !pWeatherData->kWeatherList.IsEmpty()) {
 			auto pItem = pWeatherData->kWeatherList.GetAt(iIndex);
 			if (pItem && pItem->GetItem() && pItem->GetItem()->pWeather)
-				arResult.dVal = pItem->GetItem()->pWeather->GetFormID();
+				arResult.SetForm(pItem->GetItem()->pWeather);
 		}
 	}
 	return true;
@@ -65,7 +65,7 @@ SCRIPT_FN_EXECUTE(SetRegionMapName) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	char cName[MAX_PATH];
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &cName) && pRegion && IS_TYPE(pRegion, TESRegion)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &cName) && pRegion && IS_FORM_TYPE(pRegion, TESRegion)) {
 		TESRegionDataMap* pMapData = GetMapData(pRegion);
 		if (pMapData) {
 			pMapData->SetMapName(cName);
@@ -82,7 +82,7 @@ SCRIPT_FN_EXECUTE(SetRegionMapName) {
 
 SCRIPT_FN_EXECUTE(GetRegionMapName) {
 	TESRegion* pRegion = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_FORM_TYPE(pRegion, TESRegion)) {
 		TESRegionDataMap* pMapData = GetMapData(pRegion);
 		if (pMapData) 
 			g_strInterface->Assign(PASS_COMMAND_ARGS, pMapData->GetMapName());
@@ -94,7 +94,7 @@ SCRIPT_FN_EXECUTE(GetRegionWeathers) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_FORM_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
 			auto pIter = pWeatherData->kWeatherList.GetHead();
@@ -116,7 +116,7 @@ SCRIPT_FN_EXECUTE(GetRegionWeathers) {
 SCRIPT_FN_EXECUTE(ClearRegionWeathers) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_FORM_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
 			pWeatherData->kWeatherList.FlushList();
@@ -128,7 +128,7 @@ SCRIPT_FN_EXECUTE(ClearRegionWeathers) {
 
 SCRIPT_FN_EXECUTE(GetRegionWeatherOverride) {
 	TESRegion* pRegion = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_FORM_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
 			arResult.dVal = pWeatherData->bOverride;
@@ -144,7 +144,7 @@ SCRIPT_FN_EXECUTE(SetRegionWeatherOverride) {
 	TESRegion* pRegion = nullptr;
 	int bOverride = -1;
 	arResult.Reset();
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &bOverride) && pRegion && IS_TYPE(pRegion, TESRegion)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &bOverride) && pRegion && IS_FORM_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* weatherData = GetWeatherData(pRegion);
 		if (weatherData) {
 			weatherData->bOverride = bOverride;
@@ -156,7 +156,7 @@ SCRIPT_FN_EXECUTE(SetRegionWeatherOverride) {
 
 SCRIPT_FN_EXECUTE(GetRegionWeatherPriority) {
 	TESRegion* pRegion = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_TYPE(pRegion, TESRegion)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_FORM_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
 			arResult.dVal = pWeatherData->GetPriority();
@@ -172,7 +172,7 @@ SCRIPT_FN_EXECUTE(SetRegionWeatherPriority) {
 	TESRegion* pRegion = nullptr;
 	int32_t iPriority = -1;
 	arResult.Reset();
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iPriority) && pRegion && IS_TYPE(pRegion, TESRegion) && iPriority >= 0 && iPriority <= 100) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &iPriority) && pRegion && IS_FORM_TYPE(pRegion, TESRegion) && iPriority >= 0 && iPriority <= 100) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
 			pWeatherData->SetPriority(iPriority);
@@ -186,7 +186,7 @@ SCRIPT_FN_EXECUTE(IsWeatherInRegion) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	TESWeather* pWeather = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &pWeather) && pRegion && IS_TYPE(pRegion, TESRegion) && pWeather && IS_TYPE(pWeather, TESWeather)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &pWeather) && pRegion && IS_FORM_TYPE(pRegion, TESRegion) && pWeather && IS_FORM_TYPE(pWeather, TESWeather)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
 			auto pIter = pWeatherData->kWeatherList.GetHead();
@@ -213,7 +213,7 @@ SCRIPT_FN_EXECUTE(RemoveRegionWeather) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
 	TESWeather* pWeather = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &pWeather) && pRegion && IS_TYPE(pRegion, TESRegion) && pWeather && IS_TYPE(pWeather, TESWeather)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &pWeather) && pRegion && IS_FORM_TYPE(pRegion, TESRegion) && pWeather && IS_FORM_TYPE(pWeather, TESWeather)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
 			auto pIter = pWeatherData->kWeatherList.GetHead();
@@ -242,7 +242,7 @@ SCRIPT_FN_EXECUTE(AddRegionWeather) {
 	TESWeather* pWeather = nullptr;
 	uint32_t uiChance = 0;
 	TESGlobal* pChanceVar = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &pWeather, &uiChance, &pChanceVar) && pRegion && IS_TYPE(pRegion, TESRegion) && pWeather && IS_TYPE(pWeather, TESWeather)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion, &pWeather, &uiChance, &pChanceVar) && pRegion && IS_FORM_TYPE(pRegion, TESRegion) && pWeather && IS_FORM_TYPE(pWeather, TESWeather)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
 			auto pIter = pWeatherData->kWeatherList.GetHead();

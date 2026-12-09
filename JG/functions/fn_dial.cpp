@@ -18,7 +18,7 @@ SCRIPT_FN_EXECUTE(DialogResponseGetResponseAmount)
 {
 	TESTopicInfo* dialogResponse = nullptr;
 	arResult.Reset();
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &dialogResponse) && dialogResponse && IS_TYPE(dialogResponse, TESTopicInfo))
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &dialogResponse) && dialogResponse && IS_FORM_TYPE(dialogResponse, TESTopicInfo))
 	{
 		arResult.dVal = DialogueResponseOverride::GetResponseAmount(dialogResponse->GetFormID());
 	}
@@ -37,7 +37,7 @@ SCRIPT_FN_EXECUTE(SetDialogResponseOverrideValues) {
 	TESIdleForm* speakerAnim = *(TESIdleForm**)0x11CA244;
 	TESIdleForm* listenerAnim = *(TESIdleForm**)0x11CA244;
 
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &dialogResponse, &responseNumber, &setOrRemove, &responseEmotion, &responseEmotionValue, &speakerAnim, &listenerAnim, &flags) && dialogResponse && IS_TYPE(dialogResponse, TESTopicInfo))
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &dialogResponse, &responseNumber, &setOrRemove, &responseEmotion, &responseEmotionValue, &speakerAnim, &listenerAnim, &flags) && dialogResponse && IS_FORM_TYPE(dialogResponse, TESTopicInfo))
 	{
 		if (setOrRemove > 0)
 		{
@@ -59,7 +59,7 @@ SCRIPT_FN_EXECUTE(DialogResponseAddRelatedTopic) {
 	TESTopic* pTopic = nullptr;
 	ConversationTopicType eType = ConversationTopicType::NONE;
 	int32_t iPosition = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo, &pTopic, &eType, &iPosition) && pTopicInfo && IS_TYPE(pTopicInfo, TESTopicInfo) && InRange(eType)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo, &pTopic, &eType, &iPosition) && pTopicInfo && IS_FORM_TYPE(pTopicInfo, TESTopicInfo) && InRange(eType)) {
 		if (!pTopicInfo->GetConversationData())
 			pTopicInfo->SetConversationData(nullptr);
 
@@ -74,6 +74,8 @@ SCRIPT_FN_EXECUTE(DialogResponseAddRelatedTopic) {
 			case ConversationTopicType::FOLLOW_UP:
 				pConvData->GetFollowUp()->AddAt(iPosition, pTopic);
 				break;
+			default:
+				std::unreachable();
 		}
 	}
 	return true;
@@ -84,7 +86,7 @@ SCRIPT_FN_EXECUTE(DialogResponseRelatedGetAll) {
 	ConversationTopicType eType = ConversationTopicType::NONE;
 	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
 
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo, &eType) && pTopicInfo && IS_TYPE(pTopicInfo, TESTopicInfo) && InRange(eType)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo, &eType) && pTopicInfo && IS_FORM_TYPE(pTopicInfo, TESTopicInfo) && InRange(eType)) {
 		TESConversationData* pConvData = pTopicInfo->GetConversationData();
 		if (pConvData) {
 			auto addToArray = [pArray](BSSimpleList<TESTopic*>* apIter) {
@@ -102,6 +104,8 @@ SCRIPT_FN_EXECUTE(DialogResponseRelatedGetAll) {
 				case ConversationTopicType::FOLLOW_UP:
 					pConvData->GetFollowUp()->ForEach(addToArray);
 					break;
+				default:
+					std::unreachable();
 			}
 		}
 	}
@@ -113,7 +117,7 @@ SCRIPT_FN_EXECUTE(DialogResponseRelatedGetAll) {
 SPEC_NOINLINE SCRIPT_FN_CONDITION(GetSaidOnce) {
 	arResult.dVal = -1;
 	TESTopicInfo* pInfo = aParam1.As<TESTopicInfo*>();
-	if (pInfo && IS_TYPE(pInfo, TESTopicInfo))
+	if (pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo))
 		arResult.dVal = pInfo->GetSaidOnce();
 	return true;
 }
@@ -129,7 +133,7 @@ SCRIPT_FN_EXECUTE(SetSaidOnce) {
 	TESTopicInfo* pInfo = nullptr;
 	uint32_t bSaidOnce = false;
 	uint32_t bSave = true;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo, &bSaidOnce, &bSave) && pInfo && IS_TYPE(pInfo, TESTopicInfo)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo, &bSaidOnce, &bSave) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo)) {
 		if (bSave) {
 			if (bSaidOnce)
 				pInfo->SetSaidOnce();
@@ -151,14 +155,14 @@ SCRIPT_FN_EXECUTE(GetTopicInfo) {
 	NVSEArrayVar* pStoredInfos = g_arrInterface->CreateArray(nullptr, 0, apScript);
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTargetTopic, &pQuest)) {
 
-		if (pQuest && !IS_TYPE(pQuest, TESQuest)) //exclude xMarker 
+		if (pQuest && !IS_FORM_TYPE(pQuest, TESQuest)) //exclude xMarker 
 		{
 
 			return true;
 		}
 
 
-		if (pTargetTopic && !IS_TYPE(pTargetTopic, TESTopic))
+		if (pTargetTopic && !IS_FORM_TYPE(pTargetTopic, TESTopic))
 		{
 			if (!pQuest)
 			{
@@ -225,7 +229,7 @@ SCRIPT_FN_EXECUTE(GetTopicInfo) {
 SCRIPT_FN_EXECUTE(GetParentTopic) {
 	arResult.Reset();
 	TESTopicInfo* pTopicInfo = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo) && pTopicInfo && IS_TYPE(pTopicInfo, TESTopicInfo)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo) && pTopicInfo && IS_FORM_TYPE(pTopicInfo, TESTopicInfo)) {
 		TESTopic* pParentTopic = pTopicInfo->pParentTopic;
 		if (pParentTopic) {
 			arResult.SetForm(pParentTopic);

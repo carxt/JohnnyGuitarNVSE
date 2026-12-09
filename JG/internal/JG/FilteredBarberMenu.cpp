@@ -90,9 +90,9 @@ namespace FilteredBarberMenu {
 			if (!pForm) [[unlikely]]
 				continue;
 
-			if (IS_ID(pForm, TESHair))
+			if (IS_FORM_TYPE(pForm, TESHair))
 				pHairStyles->Add(pForm->GetFormID());
-			else if (IS_ID(pForm, BGSHeadPart))
+			else if (IS_FORM_TYPE(pForm, BGSHeadPart))
 				pBeards->Add(pForm->GetFormID());
 		};
 	}

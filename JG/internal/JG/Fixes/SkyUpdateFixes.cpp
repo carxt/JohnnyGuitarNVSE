@@ -114,7 +114,7 @@ namespace SkyUpdateFixes {
 			__asm {
 				mov     dword ptr[ecx + 0x14], 0 // Overwritten code
 
-				cmp		[ecx + 0x2C], 0			 // Check pClouds
+				cmp		dword ptr[ecx + 0x2C], 0 // Check pClouds
 				jz		EXIT
 
 				mov     ecx, [ecx + 0x2C]

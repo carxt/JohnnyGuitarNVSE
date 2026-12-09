@@ -80,7 +80,7 @@ SCRIPT_FN_EXECUTE(PlayHolotape) {
 
 	BGSNote* pNote = nullptr;
 	BOOL bPlayStartStopSound = TRUE;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pNote, &bPlayStartStopSound) && pNote && IS_TYPE(pNote, BGSNote)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pNote, &bPlayStartStopSound) && pNote && IS_FORM_TYPE(pNote, BGSNote)) {
 		if (pNote->GetNoteType() == BGSNote::Type::VOICE || pNote->GetNoteType() == BGSNote::Type::SOUND) {
 			pMapMenu->PlayHolotape(pNote, bPlayStartStopSound > 0);
 			arResult.dVal = 1;
@@ -94,7 +94,7 @@ SCRIPT_FN_EXECUTE(SetCasinoWinnings) {
 	arResult.Reset();
 	TESCasino* pCasino = nullptr;
 	int32_t iEarnings;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino, &iEarnings) && pCasino && IS_TYPE(pCasino, TESCasino)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino, &iEarnings) && pCasino && IS_FORM_TYPE(pCasino, TESCasino)) {
 		const FormID uiFormID = pCasino->GetFormID();
 		auto pIter = PlayerCharacter::GetSingleton()->pCasinoData;
 		while (pIter && !pIter->IsEmpty()) {
@@ -120,7 +120,7 @@ SCRIPT_FN_EXECUTE(SetCasinoWinnings) {
 SCRIPT_FN_EXECUTE(GetCasinoWinnings) {
 	arResult.Reset();
 	TESCasino* pCasino = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino) && pCasino && IS_TYPE(pCasino, TESCasino)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino) && pCasino && IS_FORM_TYPE(pCasino, TESCasino)) {
 		const FormID uiFormID = pCasino->GetFormID();
 		auto pIter = PlayerCharacter::GetSingleton()->pCasinoData;
 		while (pIter && !pIter->IsEmpty()) {
@@ -140,7 +140,7 @@ SCRIPT_FN_EXECUTE(GetCasinoDeckTexture) {
 	arResult.Reset();
 	TESCasino* pCasino = nullptr;
 	uint32_t uiDeck = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino, &uiDeck) && pCasino && IS_TYPE(pCasino, TESCasino) && uiDeck >= 0 && uiDeck <= 3) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino, &uiDeck) && pCasino && IS_FORM_TYPE(pCasino, TESCasino) && uiDeck >= 0 && uiDeck <= 3) {
 		const char* pPath = pCasino->kTextures[uiDeck].GetTextureName();
 		if (Script::GetConsoleOuput())
 			Interface::PrintLine("GetCasinoDeckTexture >> %s", pPath);
@@ -154,7 +154,7 @@ SCRIPT_FN_EXECUTE(SetCasinoDeckTexture) {
 	TESCasino* pCasino = nullptr;
 	uint32_t uiDeck;
 	char cPath[MAX_PATH] = {};
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino, &uiDeck, &cPath) && pCasino && IS_TYPE(pCasino, TESCasino) && cPath[0] && uiDeck >= 0 && uiDeck <= 3) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino, &uiDeck, &cPath) && pCasino && IS_FORM_TYPE(pCasino, TESCasino) && cPath[0] && uiDeck >= 0 && uiDeck <= 3) {
 		pCasino->kTextures[uiDeck].SetTextureName(cPath);
 		arResult.dVal = 1;
 	}
@@ -176,7 +176,7 @@ SCRIPT_FN_EXECUTE(SetCasinoChip) {
 	arResult.Reset();
 	TESCasino* pCasino = nullptr;
 	TESForm* pChip = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino, &pChip) && pCasino && IS_TYPE(pCasino, TESCasino) && pChip && IS_TYPE(pChip, TESCasinoChips)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCasino, &pChip) && pCasino && IS_FORM_TYPE(pCasino, TESCasino) && pChip && IS_FORM_TYPE(pChip, TESCasinoChips)) {
 		pCasino->kData.uiCasinoChipID = pChip->GetFormID();
 		arResult.dVal = 1;
 	}
@@ -194,7 +194,7 @@ SCRIPT_FN_EXECUTE(ClearMediaLocationControllerOverride) {
 SCRIPT_FN_EXECUTE(SetMediaLocationControllerOverride) {
 	arResult.Reset();
 	MediaLocationController* pCtrl = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCtrl) && pCtrl && IS_TYPE(pCtrl, MediaLocationController)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCtrl) && pCtrl && IS_FORM_TYPE(pCtrl, MediaLocationController)) {
 		MediaLocationControllerTweaks::SetOverride(pCtrl);
 		arResult.dVal = 1;
 	}
@@ -1240,7 +1240,7 @@ SCRIPT_FN_EXECUTE(ApplyWeaponPoison) {
 	//removal support by jazzisparis
 	arResult.Reset();
 	AlchemyItem* pPoison = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pPoison) && (!pPoison || (IS_TYPE(pPoison, AlchemyItem) && pPoison->CanBePoison()))) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pPoison) && (!pPoison || (IS_FORM_TYPE(pPoison, AlchemyItem) && pPoison->CanBePoison()))) {
 		TESObjectWEAP* pWeapon = nullptr;
 		ExtraDataList* pExtraDataList = nullptr;
 		if (apCallerRef->IsActor()) {
@@ -1451,7 +1451,7 @@ SCRIPT_FN_EXECUTE(GetGrenadeHoldTime) {
 SCRIPT_FN_EXECUTE(GetWeaponsForMod) {
 	arResult.Reset();
 	TESObjectIMOD* pTargetMod = nullptr;
-	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &pTargetMod) || !pTargetMod || NOT_ID(pTargetMod, TESObjectIMOD))
+	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &pTargetMod) || !pTargetMod || !IS_FORM_TYPE(pTargetMod, TESObjectIMOD))
 		return true;
 
 	TESDataHandler* pDataHandler = TESDataHandler::GetSingleton();

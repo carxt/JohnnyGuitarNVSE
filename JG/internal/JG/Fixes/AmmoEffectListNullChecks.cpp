@@ -8,7 +8,7 @@ namespace AmmoEffectListNullChecks {
 	STACK_FRAME_OPT_ENABLE
 
 	static SPEC_NOINLINE BSSimpleList<TESAmmoEffect*>* __fastcall GetAmmoEffectsCheckType(TESForm* apForm, uintptr_t auiAddress) {
-		if (IS_ID(apForm, TESAmmo))
+		if (IS_FORM_TYPE(apForm, TESAmmo))
 			return ThisCall<BSSimpleList<TESAmmoEffect*>*>(auiAddress, apForm);
 		return nullptr;
 	}

@@ -338,6 +338,7 @@ inline const T* BSStringT<T>::c_str() const noexcept {
 
 #ifdef GAME
 // GAME - 0x403970
+template<>
 inline BSStringT<char>::BSStringT() noexcept {
 	ThisCall(0x403970, this);
 }
@@ -345,6 +346,7 @@ inline BSStringT<char>::BSStringT() noexcept {
 
 // GAME - 0x40C0E0
 // GECK - 0x4070F0
+template<>
 inline BSStringT<char>::BSStringT(const char* apText) noexcept {
 #ifdef GAME
 	ThisCall(0x40C0E0, this, apText);
@@ -355,6 +357,7 @@ inline BSStringT<char>::BSStringT(const char* apText) noexcept {
 
 // GAME - 0x4047F0
 // GECK - 0x4070C0
+template<>
 inline BSStringT<char>::BSStringT(const BSStringT<char>& arSrc) noexcept {
 #ifdef GAME
 	ThisCall(0x4047F0, this, &arSrc);
@@ -365,6 +368,7 @@ inline BSStringT<char>::BSStringT(const BSStringT<char>& arSrc) noexcept {
 
 // GAME - 0x4037D0
 // GECK - 0x40CBF0
+template<>
 inline BSStringT<char>::~BSStringT() noexcept {
 #ifdef GAME
 	ThisCall(0x4037D0, this);
@@ -375,6 +379,7 @@ inline BSStringT<char>::~BSStringT() noexcept {
 
 // GAME - 0x4048E0
 // GECK - 0x405280
+template<>
 inline uint32_t BSStringT<char>::GetLength() const noexcept {
 #ifdef GAME
 	return ThisCall<uint32_t>(0x4048E0, this);
@@ -385,11 +390,13 @@ inline uint32_t BSStringT<char>::GetLength() const noexcept {
 
 #ifdef GAME
 // GAME - 0x4039C0
+template<>
 inline void BSStringT<char>::SetLength(uint32_t auiLength) noexcept {
 	ThisCall(0x4039C0, this, auiLength);
 }
 
 // GAME - 0x403A00
+template<>
 inline void BSStringT<char>::SetMaxLength(uint32_t auiLength) noexcept {
 	ThisCall(0x403A00, this, auiLength);
 }
@@ -397,6 +404,7 @@ inline void BSStringT<char>::SetMaxLength(uint32_t auiLength) noexcept {
 
 // GAME - 0x4037F0
 // GECK - 0x405B40
+template<>
 inline bool BSStringT<char>::Set(const char* apText, uint32_t auiLength) noexcept {
 #ifdef GAME
 	return ThisCall<bool>(0x4037F0, this, apText, auiLength);
@@ -407,6 +415,7 @@ inline bool BSStringT<char>::Set(const char* apText, uint32_t auiLength) noexcep
 
 // GAME - 0x438470
 // GECK - 0x406710
+template<>
 inline bool BSStringT<char>::Set(const BSStringT<char>& arSource) noexcept {
 #ifdef GAME
 	return ThisCall<bool>(0x438470, this, &arSource);
@@ -417,6 +426,7 @@ inline bool BSStringT<char>::Set(const BSStringT<char>& arSource) noexcept {
 
 // GAME - 0x408A80
 // GECK - 0x40BB10
+template<>
 inline int32_t BSStringT<char>::StrCmp(const char* apText, bool abNotCaseSensitive) const noexcept {
 #ifdef GAME
 	return ThisCall<int32_t>(0x408A80, this, apText, abNotCaseSensitive);
@@ -427,6 +437,7 @@ inline int32_t BSStringT<char>::StrCmp(const char* apText, bool abNotCaseSensiti
 
 // GAME - 0x404820
 // GECK - 0x405C40
+template<>
 inline BSStringT<char>& BSStringT<char>::operator+=(const char* apText) noexcept {
 #ifdef GAME
 	return ThisCall<BSStringT<char>&>(0x404820, this, apText);
@@ -437,6 +448,7 @@ inline BSStringT<char>& BSStringT<char>::operator+=(const char* apText) noexcept
 
 // GAME - 0x7E0D80
 // GECK - 0x406810
+template<>
 inline BSStringT<char>& BSStringT<char>::operator+=(const BSStringT<char>& arOther) noexcept {
 #ifdef GAME
 	return ThisCall<BSStringT<char>&>(0x7E0D80, this, &arOther);
@@ -447,6 +459,7 @@ inline BSStringT<char>& BSStringT<char>::operator+=(const BSStringT<char>& arOth
 
 // GAME - 0x406F90
 // GECK - 0x4069E0
+template<>
 inline void BSStringT<char>::VSPrintF(const char* apFmt, va_list args) noexcept {
 #ifdef GAME
 	ThisCall(0x406F90, this, apFmt, args);
@@ -461,6 +474,7 @@ inline void BSStringT<char>::VSPrintF(const char* apFmt, va_list args) noexcept 
 
 // GAME - 0xAFFF50
 // GECK - 0x8A0E30
+template<>
 inline bool BSStringT<wchar_t>::Set(const wchar_t* apText, uint32_t auiLength) noexcept {
 #ifdef GAME
 	return ThisCall<bool>(0xAFFF50, this, apText, auiLength);
@@ -471,6 +485,7 @@ inline bool BSStringT<wchar_t>::Set(const wchar_t* apText, uint32_t auiLength) n
 
 // GAME - 0xB00120
 // GECK - 0x8A1000
+template<>
 inline BSStringT<wchar_t>& BSStringT<wchar_t>::operator+=(const wchar_t* apText) noexcept {
 #ifdef GAME
 	return ThisCall<BSStringT<wchar_t>&>(0xB00120, this, apText);

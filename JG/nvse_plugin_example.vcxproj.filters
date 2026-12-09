@@ -1378,6 +1378,12 @@
     <ClCompile Include="internal\JG\ThreadLocalMemPoolToggle.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
+    <ClCompile Include="internal\JG\Fixes\ZeroAllocFixes.cpp">
+      <Filter>internal\JG\Fixes</Filter>
+    </ClCompile>
+    <ClCompile Include="JohnnyLoaders.cpp">
+      <Filter>internal\JG\Core</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\nvse\nvse\GameAPI.h">
@@ -3634,7 +3640,7 @@
     <ClInclude Include="internal\Game\Gamebryo\NiGeometryData.hpp">
       <Filter>internal\Game\Gamebryo</Filter>
     </ClInclude>
-    <ClInclude Include="internal\Game\Gamebryo\NIShaderDeclaration.hpp">
+    <ClInclude Include="internal\Game\Gamebryo\NiShaderDeclaration.hpp">
       <Filter>internal\Game\Gamebryo</Filter>
     </ClInclude>
     <ClInclude Include="internal\Game\Gamebryo\NiSkinData.hpp">
@@ -3711,6 +3717,12 @@
     </ClInclude>
     <ClInclude Include="internal\JG\ThreadLocalMemPoolToggle.hpp">
       <Filter>internal\JG\Features</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\Fixes\ZeroAllocFixes.hpp">
+      <Filter>internal\JG\Fixes</Filter>
+    </ClInclude>
+    <ClInclude Include="JohnnyLoaders.hpp">
+      <Filter>internal\JG\Core</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -19,6 +19,7 @@ inline constexpr float& NiColorA::operator[](uint32_t i) noexcept {
             case 1: return g;
             case 2: return b;
             case 3: return a;
+            default: std::unreachable();
         }
     }
     else {
@@ -34,6 +35,7 @@ inline constexpr const float& NiColorA::operator[](uint32_t i) const noexcept {
             case 1: return g;
             case 2: return b;
             case 3: return a;
+            default: std::unreachable();
         }
     }
     else {

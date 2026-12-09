@@ -16,6 +16,7 @@ inline constexpr float& NiColor::operator[](uint32_t i) noexcept {
             case 0: return r;
             case 1: return g;
             case 2: return b;
+            default: std::unreachable();
         }
     }
     else {
@@ -30,6 +31,7 @@ inline constexpr const float& NiColor::operator[](uint32_t i) const noexcept {
             case 0: return r;
             case 1: return g;
             case 2: return b;
+            default: std::unreachable();
         }
     }
     else {

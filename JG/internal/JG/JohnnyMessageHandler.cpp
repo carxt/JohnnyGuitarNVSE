@@ -1,5 +1,6 @@
 #include "JohnnyMessageHandler.hpp"
 #include "JohnnyPatches.hpp"
+#include "JohnnyLoaders.hpp"
 #ifdef GAME
 #include "BarterFilter.hpp"
 #include "CameraOverlay.hpp"
@@ -37,25 +38,24 @@ DWORD dwGameStartTimestamp = 0;
 
 // The reason we're doing functions per event is because we don't want a massive, cache destroying message handler function
 
+static SPEC_NOINLINE void PostQueryPlugins() {
+	JohnnyLoaders::OnPostQueryPlugins();
+}
+
+static SPEC_NOINLINE void PostLoad() {
+	JohnnyLoaders::OnPostLoad();
+}
+
 static SPEC_NOINLINE void PostPostLoad() {
-	if (JohnnyPatches::bFixJIP) {
-		JIPFixes::InitCommandHooks();
-		JIPFixes::InitHooks();
-	}
-#ifdef GAME
-	JohnnyPatches::PostLoadInit();
-	ScriptUtils::InitData();
-#endif
+	JohnnyLoaders::OnPostPostLoad();
 }
 
 #ifdef GAME
 static SPEC_NOINLINE void DeferredInit() {
-	if (JohnnyPatches::bFixJIP)
-		JIPFixes::InitDeferredHooks();
+	JohnnyLoaders::OnDeferredInit();
 
 	dwGameStartTimestamp = GetTickCount();
-	JohnnyPatches::DeferredInit();
-	CameraOverlay::Init();
+
 	EDIDRestoration::PrintErrors();
 	NiGlobalStringTable::RemoveUnusedStrings();
 
@@ -110,10 +110,11 @@ static void PostLoadGame() {
 	NiGlobalStringTable::RemoveUnusedStrings();
 	CameraOverlay::ReInit();
 }
+#endif
 
 void JohnnyMessageHandler::Handler(NVSEMessagingInterface::Message* apMessage) {
 	const uint32_t eMessageType = apMessage->type;
-
+#ifdef GAME
 	// Not needed at the moment, and gets called more often than the rest - thus, skip early
 	if (eMessageType >= NVSEMessagingInterface::kMessage_OnFramePresent && eMessageType <= NVSEMessagingInterface::kMessage_OnNonPersistentFormUnload) [[likely]]
 		return;
@@ -126,6 +127,12 @@ void JohnnyMessageHandler::Handler(NVSEMessagingInterface::Message* apMessage) {
 	}
 	else {
 		switch (eMessageType) {
+			[[unlikely]] case NVSEMessagingInterface::kMessage_PostQueryPlugins:
+				PostQueryPlugins();
+				break;
+			[[unlikely]] case NVSEMessagingInterface::kMessage_PostLoad:
+				PostLoad();
+				break;
 			[[unlikely]] case NVSEMessagingInterface::kMessage_PostPostLoad:
 				PostPostLoad();
 				break;
@@ -143,14 +150,21 @@ void JohnnyMessageHandler::Handler(NVSEMessagingInterface::Message* apMessage) {
 				break;
 		}
 	}
-}
 #else
-void JohnnyMessageHandler::Handler(NVSEMessagingInterface::Message* apMessage) {
-	const uint32_t eMessageType = apMessage->type;
+	MEMORY_CONTEXT(MC_DEFAULT);
 
-	if (eMessageType == NVSEMessagingInterface::kMessage_PostPostLoad) {
-		MEMORY_CONTEXT(MC_DEFAULT);
-		PostPostLoad();
+	switch (eMessageType) {
+		[[unlikely]] case NVSEMessagingInterface::kMessage_PostQueryPlugins:
+			PostQueryPlugins();
+			break;
+		[[unlikely]] case NVSEMessagingInterface::kMessage_PostLoad:
+			PostLoad();
+			break;
+		[[unlikely]] case NVSEMessagingInterface::kMessage_PostPostLoad:
+			PostPostLoad();
+			break;
+		default:
+			break;
 	}
-}
 #endif
+}

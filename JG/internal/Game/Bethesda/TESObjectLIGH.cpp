@@ -40,7 +40,7 @@ bool TESObjectLIGH::GetDynamic() const {
 
 // GAME - 0x50DDB0
 void TESObjectLIGH::SetDynamic(bool abVal) {
-    kData.uiFlags.bDynamic;
+    kData.uiFlags.bDynamic = abVal;
 }
 
 // GAME - 0x46F070

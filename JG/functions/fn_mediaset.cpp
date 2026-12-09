@@ -7,7 +7,7 @@
 SCRIPT_FN_EXECUTE(GetAcousticSpace) {
 	arResult.Reset();
 	TESObjectCELL* pCell = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCell) && pCell && IS_TYPE(pCell, TESObjectCELL)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCell) && pCell && IS_FORM_TYPE(pCell, TESObjectCELL)) {
 		BGSAcousticSpace* pAcousticSpace = pCell->GetAcousticSpace();
 		if (pAcousticSpace)
 			arResult.SetForm(pAcousticSpace);
@@ -23,13 +23,13 @@ SCRIPT_FN_EXECUTE(SetAcousticSpace) {
 	TESObjectCELL* pCell = nullptr;
 	BGSAcousticSpace* pAcousticSpace = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCell, pAcousticSpace) && pCell) {
-		if (!IS_TYPE(pCell, TESObjectCELL)) [[unlikely]] {
+		if (!IS_FORM_TYPE(pCell, TESObjectCELL)) [[unlikely]] {
 			if (Script::GetConsoleOuput())
 				Interface::PrintLine("SetAcousticSpace >> Passed an invalid cell");
 			return true;
 		}
 
-		if (pAcousticSpace && !IS_TYPE(pAcousticSpace, BGSAcousticSpace)) [[unlikely]] {
+		if (pAcousticSpace && !IS_FORM_TYPE(pAcousticSpace, BGSAcousticSpace)) [[unlikely]] {
 			if (Script::GetConsoleOuput())
 				Interface::PrintLine("SetAcousticSpace >> Passed an invalid acoustic space");
 			return true;
@@ -81,7 +81,7 @@ SCRIPT_FN_EXECUTE(AudioMarkerGetController) {
 
 SCRIPT_FN_EXECUTE(AudioMarkerSetController) {
 	MediaLocationController* pController;
-	if (apCallerRef && ExtractArgsEx(EXTRACT_ARGS_EX, &pController) && pController && IS_TYPE(pController, MediaLocationController)) {
+	if (apCallerRef && ExtractArgsEx(EXTRACT_ARGS_EX, &pController) && pController && IS_FORM_TYPE(pController, MediaLocationController)) {
 		AudioMarkerData* pMarkerData = apCallerRef->GetAudioMarkerData();
 		if (pMarkerData) {
 			pMarkerData->uiMediaLocationController = pController->GetFormID();
@@ -173,7 +173,7 @@ SCRIPT_FN_EXECUTE(GetMediaSetTraitNumeric) {
 	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	int32_t iTrait = -1;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &iTrait) && pMediaSet && IS_TYPE(pMediaSet, MediaSet)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &iTrait) && pMediaSet && IS_FORM_TYPE(pMediaSet, MediaSet)) {
 		switch (iTrait) {
 		case 0:
 			arResult.dVal = pMediaSet->GetType();
@@ -222,7 +222,7 @@ SCRIPT_FN_EXECUTE(SetMediaSetTraitNumeric) {
 	MediaSet* pMediaSet = nullptr;
 	int32_t iTrait = -1;
 	float fValue = -1;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &iTrait, &fValue) && pMediaSet && IS_TYPE(pMediaSet, MediaSet)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &iTrait, &fValue) && pMediaSet && IS_FORM_TYPE(pMediaSet, MediaSet)) {
 		arResult.dVal = 1;
 		switch (iTrait) {
 		case 0:
@@ -271,7 +271,7 @@ SCRIPT_FN_EXECUTE(GetMediaSetTraitSound) {
 	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	int32_t iSoundType = -1;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &iSoundType) && pMediaSet && IS_TYPE(pMediaSet, MediaSet)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &iSoundType) && pMediaSet && IS_FORM_TYPE(pMediaSet, MediaSet)) {
 		TESSound* pSound = nullptr;
 		switch (iSoundType) {
 		case 0:
@@ -293,8 +293,8 @@ SCRIPT_FN_EXECUTE(SetMediaSetTraitSound) {
 	MediaSet* pMediaSet = nullptr;
 	TESSound* pSound = nullptr;
 	int32_t iSoundType = -1;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &iSoundType, &pSound) && pMediaSet && IS_TYPE(pMediaSet, MediaSet)) {
-		if (pSound && !IS_TYPE(pSound, TESSound))
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &iSoundType, &pSound) && pMediaSet && IS_FORM_TYPE(pMediaSet, MediaSet)) {
+		if (pSound && !IS_FORM_TYPE(pSound, TESSound))
 			return true;
 
 		switch (iSoundType) {
@@ -315,7 +315,7 @@ SCRIPT_FN_EXECUTE(GetMediaSetTraitString) {
 	arResult.Reset();
 	MediaSet* pMediaSet = nullptr;
 	uint32_t uiLayer = UINT_MAX;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &uiLayer) && pMediaSet && IS_TYPE(pMediaSet, MediaSet)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &uiLayer) && pMediaSet && IS_FORM_TYPE(pMediaSet, MediaSet)) {
 		if (uiLayer < 6) {
 			const char* pName = pMediaSet->kLayers[uiLayer].strName.c_str();
 			g_strInterface->Assign(PASS_COMMAND_ARGS, pName);
@@ -331,7 +331,7 @@ SCRIPT_FN_EXECUTE(SetMediaSetTraitString) {
 	MediaSet* pMediaSet = nullptr;
 	uint32_t uiLayer = UINT_MAX;
 	char cName[MAX_PATH] = {};
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &uiLayer, &cName) && pMediaSet && IS_TYPE(pMediaSet, MediaSet)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pMediaSet, &uiLayer, &cName) && pMediaSet && IS_FORM_TYPE(pMediaSet, MediaSet)) {
 		if (uiLayer < 6) {
 			pMediaSet->kLayers[uiLayer].strName.Set(cName);
 			arResult.dVal = 1;

@@ -30,6 +30,7 @@
 #endif
 #include "Fixes/FileFixes.hpp"
 #include "Fixes/AddonNodeMap.hpp"
+#include "Fixes/ZeroAllocFixes.hpp"
 
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
@@ -46,7 +47,7 @@ namespace JohnnyFixes {
 						TESForm* pForm = pIter->GetItem();
 						pIter = pIter->GetNext();
 
-						if (IS_ID(pForm, TESAmmo)) {
+						if (IS_FORM_TYPE(pForm, TESAmmo)) {
 							int32_t iCount = pInvChanges->GetObjectCount(static_cast<TESAmmo*>(pForm));
 							if (iCount > 0)
 								return pForm;
@@ -280,6 +281,8 @@ namespace JohnnyFixes {
 		FileFixes::Install();
 
 		AddonNodeMap::Install();
+		
+		ZeroAllocFixes::Install();
 	}
 
 }

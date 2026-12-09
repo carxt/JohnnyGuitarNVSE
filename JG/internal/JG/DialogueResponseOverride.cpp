@@ -51,11 +51,11 @@ namespace DialogueResponseOverride {
 					responseCol->emotionValue = GameSettingCollection::iStandardEmotionValue->Int();
 				}
 
-				if (IS_TYPE(diaItem->second.m_speakerAnimation, TESIdleForm) || (diaItem->second.m_speakerAnimation == NULL))
+				if (IS_FORM_TYPE(diaItem->second.m_speakerAnimation, TESIdleForm) || (diaItem->second.m_speakerAnimation == NULL))
 				{
 					responseCol->speakerAnimation = diaItem->second.m_speakerAnimation;
 				}
-				if (IS_TYPE(diaItem->second.m_listenerAnimation, TESIdleForm) || (diaItem->second.m_listenerAnimation == NULL))
+				if (IS_FORM_TYPE(diaItem->second.m_listenerAnimation, TESIdleForm) || (diaItem->second.m_listenerAnimation == NULL))
 				{
 					responseCol->listenerAnimation = diaItem->second.m_listenerAnimation;
 				}

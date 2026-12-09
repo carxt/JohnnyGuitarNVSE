@@ -2,6 +2,7 @@
 
 #include "NiTPointerAllocator.hpp"
 
+template<>
 inline SPEC_RESTRICT void* NiTPointerAllocator<size_t>::Allocate() {
 #ifdef GAME
     return ThisCall<void*>(0x43A010, this);
@@ -10,6 +11,7 @@ inline SPEC_RESTRICT void* NiTPointerAllocator<size_t>::Allocate() {
 #endif
 }
 
+template<>
 inline void NiTPointerAllocator<size_t>::Deallocate(void* apData) {
 #ifdef GAME
     ThisCall(0x45CEE0, this, apData);

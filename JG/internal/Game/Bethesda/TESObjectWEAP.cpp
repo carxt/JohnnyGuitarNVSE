@@ -104,7 +104,7 @@ bool TESObjectWEAP::GetHasScope() const {
 }
 
 void TESObjectWEAP::SetHasScope(bool abVal) {
-	kData.ucFlags.bHasScope;
+	kData.ucFlags.bHasScope = abVal;
 }
 
 // GAME - 0x891B70
@@ -669,7 +669,7 @@ ANIM_GROUP_TYPE TESObjectWEAP::GetReloadAnim(bool abModValue) const {
 
 void TESObjectWEAP::SetReloadAnim(ANIM_GROUP_TYPE aeAnim) {
 	kData.ucReloadAnim = aeAnim - ANIM_GROUP_TYPE::_RELOAD_START;
-	bIsLoopingReload = aeAnim >= ANIM_GROUP_TYPE::_LOOPING_RELOAD_START && aeAnim <= ANIM_GROUP_TYPE::_RELOAD_START;
+	bIsLoopingReload = aeAnim >= ANIM_GROUP_TYPE::_LOOPING_RELOAD_START && aeAnim <= ANIM_GROUP_TYPE::_RELOAD_END;
 }
 
 void TESObjectWEAP::SetModReloadAnim(ANIM_GROUP_TYPE aeAnim) {

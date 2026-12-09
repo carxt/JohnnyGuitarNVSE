@@ -11,9 +11,9 @@ public:
 	TESObject*		pTail;
 	TESObjectCELL*	pOwner;
 
-	inline uint32_t		GetSize() const;
-	inline TESObject*	GetHead() const;
-	inline TESObject*	GetTail() const;
+	uint32_t	GetSize() const;
+	TESObject*	GetHead() const;
+	TESObject*	GetTail() const;
 
 	TESObject* GetAt(uint32_t auiIndex) const;
 
