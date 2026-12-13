@@ -1,6 +1,6 @@
 #include "DialogueResponseOverride.hpp"
 #include "Bethesda/GameSettingCollection.hpp"
-#include "JohnnyGameSettings.hpp"
+#include "JG/JohnnyGameSettings.hpp"
 
 #include "Shared/SafeWrite/SafeWrite.hpp"
 

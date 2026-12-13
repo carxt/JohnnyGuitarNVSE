@@ -25,18 +25,20 @@
 #include "Bethesda/MagicShaderHitEffect.hpp"
 #include "Bethesda/BGSChangeFlags.hpp"
 
-#include "JG/CustomCameraShake.hpp"
-#include "JG/CustomHUDShake.hpp"
-#include "JG/DisabledArrowKeys.hpp"
-#include "JG/DisabledLevelUp.hpp"
-#include "JG/DisabledMuzzleFlashLights.hpp"
-#include "JG/DisabledSaves.hpp"
+#include "events/JohnnyEvents.hpp"
+
+#include "JG/Features/CustomCameraShake.hpp"
+#include "JG/Features/CustomHUDShake.hpp"
+#include "JG/Features/DisabledArrowKeys.hpp"
+#include "JG/Features/DisabledLevelUp.hpp"
+#include "JG/Features/DisabledMuzzleFlashLights.hpp"
+#include "JG/Features/DisabledSaves.hpp"
+#include "JG/Features/MediaLocationControllerTweaks.hpp"
+#include "JG/Features/NPCAccuracy.hpp"
+#include "JG/Features/WorldToScreen.hpp"
+
 #include "JG/JohnnyPatches.hpp"
-#include "JG/MediaLocationControllerTweaks.hpp"
-#include "JG/NPCAccuracy.hpp"
 #include "JG/ScriptUtils.hpp"
-#include "JG/WorldToScreen.hpp"
-#include <Events/JohnnyEvents.hpp>
 
 #include "NVSE/InventoryRef.hpp"
 

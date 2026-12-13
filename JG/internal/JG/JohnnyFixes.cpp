@@ -27,7 +27,7 @@
 #include "Fixes/GarbageCollectorTweaks.hpp"
 #include "Fixes/RefPositionUpdateFix.hpp"
 #include "Fixes/MapMarkerCleanup.hpp"
-#include "EditorIDRestoration.hpp"
+#include "Features/EditorIDRestoration.hpp"
 #endif
 #include "Fixes/FileFixes.hpp"
 #include "Fixes/AddonNodeMap.hpp"

@@ -38,12 +38,12 @@
 #include "Shared/Utils/StackObject.hpp"
 
 #include "events/LambdaVariableContext.h"
-#include "JG/AnimActivationHeight.hpp"
-#include "JG/BarterFilter.hpp"
-#include "JG/ExternalEmittanceOnBases.hpp"
-#include "JG/JGSetList.hpp"
+#include "JG/Features/AnimActivationHeight.hpp"
+#include "JG/Features/BarterFilter.hpp"
+#include "JG/Features/ExternalEmittanceOnBases.hpp"
+#include "JG/Features/LandRemapping.hpp"
 #include "JG/JohnnyExtraData.hpp"
-#include "JG/LandRemapping.hpp"
+#include "JG/JGSetList.hpp"
 #include "JG/TaskQueue.hpp"
 
 #include <numbers>

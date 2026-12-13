@@ -6,7 +6,7 @@
 #include "Bethesda/TESHair.hpp"
 #include "Bethesda/Interface.hpp"
 
-#include "JGSetList.hpp"
+#include "JG/JGSetList.hpp"
 
 #include "Shared/SafeWrite/SafeWrite.hpp"
 

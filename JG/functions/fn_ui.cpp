@@ -7,10 +7,10 @@
 #include "Bethesda/ItemChange.hpp"
 #include "Bethesda/PlayerCharacter.hpp"
 
-#include "JG/ExtraMarkerIcons.hpp"
-#include "JG/ExtraMiscStats.hpp"
-#include "JG/ExtraReputationIcons.hpp"
-#include "JG/FilteredBarberMenu.hpp"
+#include "JG/Features/ExtraMarkerIcons.hpp"
+#include "JG/Features/ExtraMiscStats.hpp"
+#include "JG/Features/ExtraReputationIcons.hpp"
+#include "JG/Features/FilteredBarberMenu.hpp"
 #include "JG/ScriptUtils.hpp"
 
 #include "NVSE/InventoryRef.hpp"

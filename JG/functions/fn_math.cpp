@@ -1,7 +1,7 @@
 #include "fn_math.h"
 #include "misc/misc.h"
 #include "netimmerse.h"
-#include "JG/WorldToScreen.hpp"
+#include "JG/Features/WorldToScreen.hpp"
 
 #include "Bethesda/HitData.hpp"
 #include "Bethesda/TESMain.hpp"

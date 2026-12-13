@@ -19,11 +19,11 @@
 
 #include "JG/JohnnyPluginData.hpp"
 #ifdef GAME
-#include "JG/DisabledSaves.hpp"
-#include "JG/CustomHUDShake.hpp"
-#include "JG/AnimActivationHeight.hpp"
-#include "JG/ExternalEmittanceOnBases.hpp"
-#include "JG/FilteredBarberMenu.hpp"
+#include "JG/Features/DisabledSaves.hpp"
+#include "JG/Features/CustomHUDShake.hpp"
+#include "JG/Features/AnimActivationHeight.hpp"
+#include "JG/Features/ExternalEmittanceOnBases.hpp"
+#include "JG/Features/FilteredBarberMenu.hpp"
 
 ExpressionEvaluatorUtils s_expEvalUtils;
 #endif

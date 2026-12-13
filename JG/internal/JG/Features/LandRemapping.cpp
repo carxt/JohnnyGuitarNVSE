@@ -1,6 +1,6 @@
 #include "LandRemapping.hpp"
 #include "GameForms.h"
-#include "JohnnySerialization.hpp"
+#include "JG/JohnnySerialization.hpp"
 #include "Bethesda/BSShaderManager.hpp"
 #include "Bethesda/TESMain.hpp"
 #include "Bethesda/FixedStrings.hpp"
