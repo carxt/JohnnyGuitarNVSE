@@ -1,7 +1,6 @@
 #pragma once
 
 #include "BSMemObject.hpp"
-#include "ThreadSafeStructures.hpp"
 
 class SPEC_EMPTY_BASES InterfacedClass {
 public:

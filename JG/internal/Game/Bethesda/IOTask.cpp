@@ -1,4 +1,12 @@
 #include "IOTask.hpp"
+#ifdef EDITOR
+#include "IOManager.hpp"
+#endif
+
+// GAME - 0x43CC60
+IO_TASK_PRIORITY IOTask::GetIOTaskPriority() const {
+    return static_cast<IO_TASK_PRIORITY>(GetPriority());
+}
 
 // GAME - 0x4405B0
 void IOTask::SetIOTaskPriority(IO_TASK_PRIORITY aePriority) {
@@ -14,25 +22,25 @@ uint8_t IOTask::GetPriority() const {
 #ifdef GAME
     return ThisCall<uint8_t>(0x43CC80, this);
 #else
-    return GetPriorityFromKey(iKey);
+    return GetPriorityFromKey(tKey);
 #endif
 }
 
 // GAME - 0x4405D0
-void IOTask::SetPriority(uint8_t aePriority) {
+void IOTask::SetPriority(uint8_t aucPriority) {
 #ifdef GAME
-    ThisCall(0x4405D0, this, aePriority);
+    ThisCall(0x4405D0, this, aucPriority);
 #else
-    iKey = (uint64_t(aePriority) << 16) + (iKey & 0xFFFFFFFFFF00FFFF);
+    reinterpret_cast<IOTaskKey&>(tKey).ucPriority = aucPriority;
 #endif
 }
 
 // GAME - 0x43DBB0
-void IOTask::SetKey(uint8_t aeFileIndex, uint32_t auiOffset, uint8_t aePriority, uint16_t ausCounter) {
+void IOTask::SetKey(uint8_t aucFileIndex, uint32_t auiOffset, uint8_t aucPriority, uint16_t ausCounter) {
 #ifdef GAME
-    ThisCall(0x43DBB0, this, aeFileIndex, auiOffset, aePriority, ausCounter);
+    ThisCall(0x43DBB0, this, aucFileIndex, auiOffset, aucPriority, ausCounter);
 #else
-    iKey = uint64_t(ausCounter) + (uint64_t(auiOffset) << 24) + (uint64_t(aePriority) << 16) + (uint64_t(aeFileIndex) << 56);
+    tKey = IOTaskKey(aucFileIndex, auiOffset, aucPriority, ausCounter);
 #endif
 }
 
@@ -40,20 +48,34 @@ void IOTask::SetKey(uint8_t aeFileIndex, uint32_t auiOffset, uint8_t aePriority,
 void IOTask::AddToPostProcessQueue() {
 #ifdef GAME
 	ThisCall(0x43D690, this);
+#else
+    IOManager::GetSingleton()->AddPostProcessTask(this);
 #endif
 }
 
+uint8_t IOTask::GetFileIndexFromKey(const int64_t& arKey) {
+    return reinterpret_cast<const IOTaskKey&>(arKey).ucFileIndex;
+}
+
 // GAME - 0x43CCA0
-uint8_t IOTask::GetPriorityFromKey(int64_t& arKey) {
-    return arKey >> 16;
+uint8_t IOTask::GetPriorityFromKey(const int64_t& arKey) {
+    return reinterpret_cast<const IOTaskKey&>(arKey).ucPriority;
 }
 
 // GAME - 0x43DC10
 uint32_t IOTask::GetNextCounter() {
-    return InterlockedIncrement(&iStaticCounter);
+#ifdef GAME
+    return CdeclCall<uint32_t>(0x43DC10);
+#else
+    return BSAtomicIncrement(iStaticCounter.Get());
+#endif
 }
 
 // GAME - 0x43DC30
 uint32_t IOTask::GetNextOffset() {
-    return InterlockedIncrement(&iStaticOffset);
+#ifdef GAME
+    return CdeclCall<uint32_t>(0x43DC30);
+#else
+    return BSAtomicIncrement(iStaticOffset.Get());
+#endif
 }

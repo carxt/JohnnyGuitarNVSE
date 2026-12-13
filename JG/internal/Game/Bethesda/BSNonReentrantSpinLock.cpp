@@ -1,4 +1,5 @@
 #include "BSNonReentrantSpinLock.hpp"
+#include "BSAtomic.hpp"
 
 BSNonReentrantSpinLock::BSNonReentrantSpinLock() {
 	uiLock = 0;
@@ -8,12 +9,12 @@ BSNonReentrantSpinLock::~BSNonReentrantSpinLock() {
 };
 
 void BSNonReentrantSpinLock::Lock() {
-	while (InterlockedCompareExchange(&uiLock, 1, 0))
+	while (BSAtomicCompareExchange(uiLock, 0, 1))
 		Sleep(0);
 }
 
 bool BSNonReentrantSpinLock::TryLock() {
-	return InterlockedCompareExchange(&uiLock, 1, 0) == 0;
+	return BSAtomicCompareExchange(uiLock, 0, 1) == 0;
 }
 
 void BSNonReentrantSpinLock::Unlock() {

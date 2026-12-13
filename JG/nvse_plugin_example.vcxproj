@@ -524,6 +524,12 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     <ClCompile Include="internal\Game\Bethesda\BGSDebris.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BGSDefaultObjectManager.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BGSDestructibleObjectForm.cpp" />
+    <ClCompile Include="internal\Game\Bethesda\BGSDistantObjectBlock.cpp" />
+    <ClCompile Include="internal\Game\Bethesda\BGSDistantObjectBlockLoadTask.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_GECK|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="internal\Game\Bethesda\BGSEncounterZone.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BGSEquipType.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BGSExplosion.cpp" />
@@ -579,8 +585,21 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     </ClCompile>
     <ClCompile Include="internal\Game\Bethesda\BGSTalkingActivator.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BGSTerminal.cpp" />
+    <ClCompile Include="internal\Game\Bethesda\BGSTerrainChunk.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_GECK|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="internal\Game\Bethesda\BGSTerrainChunkLoadTask.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_GECK|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="internal\Game\Bethesda\BGSTerrainManager.cpp" />
+    <ClCompile Include="internal\Game\Bethesda\BGSTerrainNode.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BGSTextureSet.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BGSTouchSpellForm.cpp" />
+    <ClCompile Include="internal\Game\Bethesda\bhkThreadMemoryRouter.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BipedAnim.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BSAnimGroupSequence.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BSArchive.cpp" />
@@ -642,7 +661,9 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     <ClCompile Include="internal\Game\Bethesda\BSTaskletGroup.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BSTaskletGroupData.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BSTaskletManager.cpp" />
+    <ClCompile Include="internal\Game\Bethesda\BSTaskThread.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BSTextureManager.cpp" />
+    <ClCompile Include="internal\Game\Bethesda\BSTexturePalette.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BSTimer.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BSUtilities.cpp" />
     <ClCompile Include="internal\Game\Bethesda\BSWin32TaskletData.cpp" />
@@ -706,6 +727,7 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug_GECK|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_GECK|Win32'">true</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="internal\Game\Bethesda\ExteriorCellLoader.cpp" />
     <ClCompile Include="internal\Game\Bethesda\ExtraActivateRef.cpp" />
     <ClCompile Include="internal\Game\Bethesda\ExtraDataList.cpp" />
     <ClCompile Include="internal\Game\Bethesda\FalloutRadio.cpp">
@@ -743,6 +765,7 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     </ClCompile>
     <ClCompile Include="internal\Game\Bethesda\InventoryChanges.cpp" />
     <ClCompile Include="internal\Game\Bethesda\InventoryIterator.cpp" />
+    <ClCompile Include="internal\Game\Bethesda\IOManager.cpp" />
     <ClCompile Include="internal\Game\Bethesda\IOTask.cpp" />
     <ClCompile Include="internal\Game\Bethesda\ItemChange.cpp" />
     <ClCompile Include="internal\Game\Bethesda\LowProcess.cpp">
@@ -1538,6 +1561,12 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     <ClInclude Include="internal\Game\Bethesda\BGSDebris.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BGSDefaultObjectManager.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BGSDestructibleObjectForm.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\BGSDistantObjectBlock.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\BGSDistantObjectBlockLoadTask.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_GECK|Win32'">true</ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\BGSEncounterZone.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BGSEntryPoint.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BGSEntryPointFunctionData.hpp" />
@@ -1640,14 +1669,28 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     <ClInclude Include="internal\Game\Bethesda\BGSStaticCollection.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BGSTalkingActivator.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BGSTerminal.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\BGSTerrainChunk.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_GECK|Win32'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="internal\Game\Bethesda\BGSTerrainChunkLoadTask.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_GECK|Win32'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="internal\Game\Bethesda\BGSTerrainManager.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\BGSTerrainNode.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BGSTextureModel.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BGSTextureSet.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BGSTouchSpellForm.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BGSVoiceType.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\bhkThreadMemoryRouter.hpp" />
     <ClInclude Include="internal\Game\Bethesda\bhkTTNode.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BipedAnim.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSAnimGroupSequence.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSArchive.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\BSAtomic.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSAudio.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSAudioListener.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSAudioManager.hpp" />
@@ -1740,6 +1783,10 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     <ClInclude Include="internal\Game\Bethesda\BSTaskletGroup.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSTaskletGroupData.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSTaskletManager.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\BSTaskManager.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\BSTaskManagerIterator.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\BSTaskManagerThread.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\BSTaskThread.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSTCaseInsensitiveStringMap.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSTCommonLLMessageQueue.hpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_GECK|Win32'">true</ExcludedFromBuild>
@@ -1758,6 +1805,7 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\BSTempEffect.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSTextureManager.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\BSTexturePalette.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSTextureSet.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSTFreeList.hpp" />
     <ClInclude Include="internal\Game\Bethesda\BSTimer.hpp" />
@@ -1857,6 +1905,12 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     <ClInclude Include="internal\Game\Bethesda\EffectSetting.hpp" />
     <ClInclude Include="internal\Game\Bethesda\EnchantmentItem.hpp" />
     <ClInclude Include="internal\Game\Bethesda\Explosion.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug_GECK|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_GECK|Win32'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="internal\Game\Bethesda\ExteriorCellLoader.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\ExteriorCellLoaderTask.hpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_GECK|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug_GECK|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_GECK|Win32'">true</ExcludedFromBuild>
@@ -1963,6 +2017,7 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\InventoryChanges.hpp" />
     <ClInclude Include="internal\Game\Bethesda\InventoryIterator.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\IOManager.hpp" />
     <ClInclude Include="internal\Game\Bethesda\IOTask.hpp" />
     <ClInclude Include="internal\Game\Bethesda\ItemChange.hpp" />
     <ClInclude Include="internal\Game\Bethesda\LipSyncBackgroundManager.hpp" />
@@ -1978,6 +2033,7 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_GECK|Win32'">true</ExcludedFromBuild>
     </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\LockFreeMap.hpp" />
+    <ClInclude Include="internal\Game\Bethesda\LockFreePriorityQueue.hpp" />
     <ClInclude Include="internal\Game\Bethesda\LockFreeQueue.hpp" />
     <ClInclude Include="internal\Game\Bethesda\LowProcess.hpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_GECK|Win32'">true</ExcludedFromBuild>
@@ -2792,6 +2848,7 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     <None Include="internal\Game\Bethesda\BSSimpleList.inl" />
     <None Include="internal\Game\Bethesda\BSStringT.inl" />
     <None Include="internal\Game\Bethesda\BSTask.inl" />
+    <None Include="internal\Game\Bethesda\BSTaskManager.inl" />
     <None Include="internal\Game\Bethesda\BSTCommonLLMessageQueue.inl">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_GECK|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug_GECK|Win32'">true</ExcludedFromBuild>

@@ -1,51 +1,52 @@
 #pragma once
 
 #include "BSTask.hpp"
+#include "BSAtomic.hpp"
+
+template<typename T>
+inline uint32_t BSTask<T>::GetRefCount() const {
+	return uiRefCount;
+}
 
 // GAME - 0x92C870
 template<typename T>
 inline void BSTask<T>::IncRefCount() {
-	InterlockedIncrement(&uiRefCount);
+	BSAtomicIncrement(uiRefCount);
 }
 
 // GAME - 0x44DD60
 // GECK - 0x4BBB60
 template<typename T>
 inline void BSTask<T>::DecRefCount() {
-	if (!InterlockedDecrement(&uiRefCount))
+	if (!BSAtomicDecrement(uiRefCount))
 		delete this;
 }
 
 // GAME - 0x449190
 template<typename T>
 inline bool BSTask<T>::SwitchState(BS_TASK_STATE aeCurrentState, BS_TASK_STATE aeNewState) {
-	return InterlockedCompareExchange(reinterpret_cast<LONG*>(&eState), LONG(aeNewState), LONG(aeCurrentState)) == aeCurrentState;
+	return CompareAndSwapEx(eState, aeNewState, aeCurrentState);
 }
 
 // GAME - 0x69B080
 template<typename T>
 inline bool BSTask<T>::IsPending() const {
-	return eState == BS_TASK_STATE_PENDING;
+	return eState == BS_TASK_STATE::PENDING;
 }
 
 // GAME - 0x5287E0
 template<typename T>
 inline bool BSTask<T>::IsCompleted() const {
-	return eState == BS_TASK_STATE_COMPLETED;
+	return eState == BS_TASK_STATE::COMPLETED;
 }
 
 template<typename T>
 inline bool BSTask<T>::IsCancelled() const {
-	return eState == BS_TASK_STATE_CANCELED;
+	return eState == BS_TASK_STATE::CANCELED;
 }
 
 // GAME - 0x44E0D0
 template<typename T>
 inline T BSTask<T>::GetKey() const {
-	return iKey;
-}
-
-template<typename T>
-inline uint8_t BSTask<T>::GetFileIndexFromKey() const {
-	return (iKey >> 56) & 0xFF;
+	return tKey;
 }

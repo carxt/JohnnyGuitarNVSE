@@ -1959,6 +1959,31 @@ struct _IOTaskPriority {
 };
 using IO_TASK_PRIORITY = _IOTaskPriority::Priority;
 
+struct _IOFileIndex {
+	enum Index {
+		TEXTURES	= 0,
+		MESHES		= 1,
+		SOUNDS		= 2,
+		MISC		= 3,
+		COUNT,
+	};
+};
+using IO_FILE_INDEX = _IOFileIndex::Index;
+
+struct _BSTaskState {
+	enum State {
+		PENDING			= 0,
+		QUEUED			= 1,
+		MOVING			= 2,
+		RUNNING			= 3,
+		FINISHED		= 4,
+		COMPLETED		= 5,
+		CANCELED		= 6,
+		POST_PROCESSING	= 7,
+	};
+};
+using BS_TASK_STATE = _BSTaskState::State;
+
 struct _BSCullingType {
 	enum Type : uint32_t {
 		NORMAL						= 0, // Normal culling

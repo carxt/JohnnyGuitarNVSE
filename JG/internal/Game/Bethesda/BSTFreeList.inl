@@ -1,6 +1,7 @@
 #pragma once
 
 #include "BSTFreeList.hpp"
+#include "BSAtomic.hpp"
 
 template<typename T>
 inline BSTFreeListElem<T>::BSTFreeListElem() : pNext(nullptr) {
@@ -46,14 +47,12 @@ inline void BSTFreeList<T>::Deallocate(BSTFreeListElem<T>*& apElement) {
 
 template<typename T>
 inline void BSTFreeList<T>::Lock() {
-	while (InterlockedCompareExchange(&uiLock, 0u, 1u));
-	_mm_mfence();
+	while (BSAtomicCompareExchange(uiLock, 0, 1));
 }
 
 template<typename T>
 inline void BSTFreeList<T>::Unlock() {
-	_mm_mfence();
-	InterlockedCompareExchange(&uiLock, 1u, 0u);
+	BSAtomicCompareExchange(uiLock, 1, 0);
 }
 
 template<typename T>
