@@ -1375,6 +1375,9 @@
     <ClCompile Include="JohnnyLoaders.cpp">
       <Filter>internal\JG\Core</Filter>
     </ClCompile>
+    <ClCompile Include="internal\JG\Fixes\MapMarkerCleanup.cpp">
+      <Filter>internal\JG\Fixes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\nvse\nvse\GameAPI.h">
@@ -3702,6 +3705,9 @@
     </ClInclude>
     <ClInclude Include="JohnnyLoaders.hpp">
       <Filter>internal\JG\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\Fixes\MapMarkerCleanup.hpp">
+      <Filter>internal\JG\Fixes</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
