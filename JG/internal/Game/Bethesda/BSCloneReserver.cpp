@@ -1,4 +1,5 @@
 #include "BSCloneReserver.hpp"
+#include "BSAtomic.hpp"
 
 // GAME - 0x4B0DA0
 BSCloneReserver::BSCloneReserver(NiAVObject* apObject, uint32_t auiCount) {
@@ -22,7 +23,7 @@ void BSCloneReserver::KillClones() {
 
 // GAME - 0x92C870
 void BSCloneReserver::IncRefCount() {
-	InterlockedIncrement(&uiRefCount);
+	BSAtomicIncrement(uiRefCount);
 }
 
 // GAME - 0x4B0EF0

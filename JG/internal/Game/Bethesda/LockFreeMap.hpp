@@ -123,15 +123,20 @@ public:
 		K								tLastKey;
 		Bitfield<_State>				ucFlags;
 
-		void SetStartedBucket(bool abVal);
+		void SetStartedBucket(bool abVal) { ucFlags.bStartedBucket = abVal; }
 		bool GetStartedBucket() const { return ucFlags.bStartedBucket; };
 
-		void SetFinished(bool abVal);
-		bool GetFinished() const;
+		void SetFinished(bool abVal) { ucFlags.bFinished = abVal; }
+		bool GetFinished() const { return ucFlags.bFinished; };
 
-		void SetBucket(uint32_t auiBucket);
+		void SetBucket(uint32_t auiBucket) {
+			ClearKey();
+			uiBucket = auiBucket;
+			SetStartedBucket(false);
+			SetFinished(false);
+		}
 
-		void Reset();
+		void Reset() { SetBucket(0); }
 	};
 
 

@@ -23,7 +23,7 @@ public:
 	BSTFreeList();
 	virtual ~BSTFreeList();
 
-	uint32_t			uiLock;
+	volatile uint32_t	uiLock;
 	BSTFreeListElem<T>*	pFree;
 
 	bool Allocate(BSTFreeListElem<T>*& apElement, const T& arItem);

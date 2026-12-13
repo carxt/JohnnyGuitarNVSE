@@ -1,5 +1,8 @@
 #include "NiAVObject.hpp"
 #include "NiBound.hpp"
+#ifdef EDITOR
+#include "Bethesda/BSAtomic.hpp"
+#endif
 
 // GAME - 0x6A9540
 const NiTransform& NiAVObject::GetLocalTransform() const {
@@ -553,7 +556,7 @@ void NiAVObject::AddGarbageMark() {
 #ifdef GAME
 	ThisCall(0x868740, this);
 #else
-	InterlockedExchange(&m_uiRefCount, m_uiRefCount | 0x40000000u);
+	BSAtomicAssign(m_uiRefCount, m_uiRefCount | 0x40000000u);
 #endif
 }
 
@@ -562,6 +565,6 @@ void NiAVObject::RemoveGarbageMark() {
 #ifdef GAME
 	ThisCall(0x868CE0, this);
 #else
-	InterlockedExchange(&m_uiRefCount, m_uiRefCount & ~0x40000000u);
+	BSAtomicAssign(m_uiRefCount, m_uiRefCount & ~0x40000000u);
 #endif
 }

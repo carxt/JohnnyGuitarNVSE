@@ -17,7 +17,6 @@ class QueuedChildren;
 class QueuedReference;
 class Character;
 class AttachDistant3DTask;
-class BSTaskManagerThread;
 
 class ModelLoader;
 
@@ -52,91 +51,11 @@ public:
 	uint32_t			unk03C;				// 03C uninitialized
 };
 
-// 40
-class QueuedActor : public QueuedReference {
-public:
-	QueuedActor();
-	~QueuedActor();
-};
-
-// 40
-class QueuedCreature : public QueuedActor {
-public:
-	QueuedCreature();
-	~QueuedCreature();
-};
-
-// 48
-class QueuedCharacter : public QueuedActor {
-public:
-	QueuedCharacter();
-	~QueuedCharacter();
-
-	typedef RefNiRefObject RefQueuedHead;
-
-	RefQueuedHead* refQueuedHead;	// 040
-	RefNiRefObject* unk044;	// 044
-};
-
-// 48
-class QueuedPlayer : public QueuedCharacter {
-public:
-	QueuedPlayer();
-	~QueuedPlayer();
-};
-
 class Model // NiObject
 {
 	const char* path;		// 004
 	uint32_t		counter;	// 008
 	NiNode* ninode;	// 00C
-};
-
-// 58
-class BGSDistantObjectBlockLoadTask : public QueuedFileEntry
-{
-public:
-	BGSDistantObjectBlockLoadTask();
-	~BGSDistantObjectBlockLoadTask();
-
-	virtual void Unk_0C(void);
-
-	uint8_t byte30; // 30
-	uint8_t byte31; // 31
-	uint8_t byte32; // 32
-	uint8_t byte33; // 33
-	int cellX; // 34
-	int cellY; // 38
-	uint32_t lodLevel; // 3C
-	void* lodNode14; // 40
-	TESWorldSpace* worldSpc; // 44
-	NiRefObject* object48; // 48
-	NiRefObject* object4C; // 4C
-	uint8_t byte50; // 50
-	uint8_t byte51; // 51
-	uint8_t byte52; // 52
-	uint8_t byte53; // 53
-	uint32_t unk54; // 54
-};
-
-static_assert(sizeof(BGSDistantObjectBlockLoadTask) == 0x58);
-
-// 44
-class QueuedModel : public QueuedFileEntry {
-public:
-	QueuedModel();
-	~QueuedModel();
-
-	virtual void Unk_0C(uint32_t arg0);
-
-	Model* model;		// 030
-	TESModel* tesModel;		// 034
-	uint32_t		baseFormClass;	// 038	table at offset : 0x045C708. Pickable, invisible, unpickable ? 6 is VisibleWhenDistant or internal
-	uint8_t		flags;			// 03C	bit 0 and bit 1 init'd by parms, bit 2 set after textureSwap, bit 3 is model set, bit 4 is file found.
-	uint8_t		pad03D[3];		// 03D
-	float		flt040;			// 040
-
-	// There are at least 3 Create/Initiator
 };
 
 // 30
@@ -176,17 +95,6 @@ public:
 
 	ModelLoader* modelLoader;	// 038	Init"d by arg2
 	RefNiObject* unk03C;		// 03C	Init"d by arg1
-};
-
-// 38
-class QueuedHead : public QueuedFile {
-public:
-	QueuedHead();
-	~QueuedHead();
-
-	TESNPC* npc;				// 028
-	BSFaceGenNiNode* faceNiNodes[2];	// 02C OBSE presumably male and female
-	uint32_t			unk034;				// 034
 };
 
 class AnimIdle;
