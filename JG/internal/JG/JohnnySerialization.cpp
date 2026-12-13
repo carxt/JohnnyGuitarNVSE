@@ -1,6 +1,6 @@
 #include "JohnnySerialization.hpp"
-#include <JG/ExtraMiscStats.hpp>
-#include <JG/LandRemapping.hpp>
+#include "Features/ExtraMiscStats.hpp"
+#include "Features/LandRemapping.hpp"
 
 #include "Shared/Utils/DebugLog.hpp"
 

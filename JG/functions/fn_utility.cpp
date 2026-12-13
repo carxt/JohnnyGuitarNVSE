@@ -14,12 +14,12 @@
 #include "Bethesda/TES.hpp"
 #include "Bethesda/Controls.hpp"
 
-#include "JG/CameraOverride.hpp"
-#include "JG/DisabledLevelUp.hpp"
-#include "JG/ExtraReputationIcons.hpp"
-#include "JG/ExtraUISounds.hpp"
-#include "JG/JohnnyPatches.hpp"
+#include "JG/Features/CameraOverride.hpp"
+#include "JG/Features/DisabledLevelUp.hpp"
+#include "JG/Features/ExtraReputationIcons.hpp"
+#include "JG/Features/ExtraUISounds.hpp"
 #include "JG/JohnnyRadios.hpp"
+#include "JG/JohnnyPatches.hpp"
 #include "JG/ScriptUtils.hpp"
 #include "JIP/JIPUtils.hpp"
 

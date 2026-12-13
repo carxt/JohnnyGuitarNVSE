@@ -1,5 +1,5 @@
 #include "ExternalEmittanceOnBases.hpp"
-#include "JohnnyExtraData.hpp"
+#include "JG/JohnnyExtraData.hpp"
 
 #include "Bethesda/TESObjectREFR.hpp"
 

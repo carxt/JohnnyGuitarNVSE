@@ -388,7 +388,7 @@
     <ClCompile Include="internal\JG\JohnnyCommands.cpp">
       <Filter>internal\JG\Core</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\WorldToScreen.cpp">
+    <ClCompile Include="internal\JG\Features\WorldToScreen.cpp">
       <Filter>internal\JG</Filter>
     </ClCompile>
     <ClCompile Include="internal\JG\Fixes\DeathSoundFix.cpp">
@@ -400,79 +400,79 @@
     <ClCompile Include="internal\JG\Fixes\RadioSkipOGGWAVPatch.cpp">
       <Filter>internal\JG\Fixes</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\NPCAccuracy.cpp">
+    <ClCompile Include="internal\JG\Features\NPCAccuracy.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\FilteredBarberMenu.cpp">
+    <ClCompile Include="internal\JG\Features\FilteredBarberMenu.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\LandRemapping.cpp">
+    <ClCompile Include="internal\JG\Features\LandRemapping.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\FixedStringsRework.cpp">
+    <ClCompile Include="internal\JG\Features\FixedStringsRework.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\ExtraUISounds.cpp">
+    <ClCompile Include="internal\JG\Features\ExtraUISounds.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\ExtraReputationIcons.cpp">
+    <ClCompile Include="internal\JG\Features\ExtraReputationIcons.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\ExtraMiscStats.cpp">
+    <ClCompile Include="internal\JG\Features\ExtraMiscStats.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\ExtraMarkerIcons.cpp">
+    <ClCompile Include="internal\JG\Features\ExtraMarkerIcons.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\EditorIDRestoration.cpp">
+    <ClCompile Include="internal\JG\Features\EditorIDRestoration.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\DisabledSaves.cpp">
+    <ClCompile Include="internal\JG\Features\DisabledSaves.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\DisabledMuzzleFlashLights.cpp">
+    <ClCompile Include="internal\JG\Features\DisabledMuzzleFlashLights.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\DisabledLevelUp.cpp">
+    <ClCompile Include="internal\JG\Features\DisabledLevelUp.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\DisabledArrowKeys.cpp">
+    <ClCompile Include="internal\JG\Features\DisabledArrowKeys.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\DialogueResponseOverride.cpp">
+    <ClCompile Include="internal\JG\Features\DialogueResponseOverride.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\CustomHUDShake.cpp">
+    <ClCompile Include="internal\JG\Features\CustomHUDShake.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\CustomCameraShake.cpp">
+    <ClCompile Include="internal\JG\Features\CustomCameraShake.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\CameraOverride.cpp">
+    <ClCompile Include="internal\JG\Features\CameraOverride.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\CameraOverlay.cpp">
+    <ClCompile Include="internal\JG\Features\CameraOverlay.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\BarterFilter.cpp">
+    <ClCompile Include="internal\JG\Features\BarterFilter.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\AnimActivationHeight.cpp">
+    <ClCompile Include="internal\JG\Features\AnimActivationHeight.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\AddItemMessages.cpp">
+    <ClCompile Include="internal\JG\Features\AddItemMessages.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
     <ClCompile Include="internal\JG\Fixes\SkyUpdateFixes.cpp">
       <Filter>internal\JG\Fixes</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\MediaLocationControllerTweaks.cpp">
+    <ClCompile Include="internal\JG\Features\MediaLocationControllerTweaks.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
     <ClCompile Include="internal\Game\Bethesda\TESModelTextureSwap.cpp">
       <Filter>internal\Game\Bethesda</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\NewNiObjects.cpp">
+    <ClCompile Include="internal\JG\Features\NewNiObjects.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
     <ClCompile Include="internal\Game\Bethesda\BGSChangeFlags.cpp">
@@ -493,7 +493,7 @@
     <ClCompile Include="internal\Game\Gamebryo\NiRenderer.cpp">
       <Filter>internal\Game\Gamebryo</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\FormSkeletons.cpp">
+    <ClCompile Include="internal\JG\Features\FormSkeletons.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
     <ClCompile Include="internal\Game\Bethesda\BSDirectoryEntry.cpp">
@@ -508,7 +508,7 @@
     <ClCompile Include="internal\Game\Bethesda\BSCriticalSection.cpp">
       <Filter>internal\Game\Bethesda</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\BSAUpgrade.cpp">
+    <ClCompile Include="internal\JG\Features\BSAUpgrade.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
     <ClCompile Include="internal\Game\Bethesda\BGSMessageIcon.cpp">
@@ -517,7 +517,7 @@
     <ClCompile Include="internal\Game\Obsidian\TESReputation.cpp">
       <Filter>internal\Game\Obsidian</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\ExternalEmittanceOnBases.cpp">
+    <ClCompile Include="internal\JG\Features\ExternalEmittanceOnBases.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
     <ClCompile Include="internal\Game\Gamebryo\NiExtraData.cpp">
@@ -1219,7 +1219,7 @@
     <ClCompile Include="internal\Game\Obsidian\FalloutAudioMedia.cpp">
       <Filter>internal\Game\Obsidian</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\NamedSpellLights.cpp">
+    <ClCompile Include="internal\JG\Features\NamedSpellLights.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
     <ClCompile Include="internal\Game\Bethesda\Archive.cpp">
@@ -1366,7 +1366,7 @@
     <ClCompile Include="internal\NVSE\FormExtraData.cpp">
       <Filter>internal\NVSE</Filter>
     </ClCompile>
-    <ClCompile Include="internal\JG\ThreadLocalMemPoolToggle.cpp">
+    <ClCompile Include="internal\JG\Features\ThreadLocalMemPoolToggle.cpp">
       <Filter>internal\JG\Features</Filter>
     </ClCompile>
     <ClCompile Include="internal\JG\Fixes\ZeroAllocFixes.cpp">
@@ -2086,7 +2086,7 @@
     <ClInclude Include="internal\JG\JohnnyCommands.hpp">
       <Filter>internal\JG\Core</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\WorldToScreen.hpp">
+    <ClInclude Include="internal\JG\Features\WorldToScreen.hpp">
       <Filter>internal\JG</Filter>
     </ClInclude>
     <ClInclude Include="internal\JG\Fixes\DeathSoundFix.hpp">
@@ -2098,67 +2098,67 @@
     <ClInclude Include="internal\JG\Fixes\QuestObjectiveDisplayFix.hpp">
       <Filter>internal\JG\Fixes</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\FilteredBarberMenu.hpp">
+    <ClInclude Include="internal\JG\Features\FilteredBarberMenu.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\NPCAccuracy.hpp">
+    <ClInclude Include="internal\JG\Features\NPCAccuracy.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\LandRemapping.hpp">
+    <ClInclude Include="internal\JG\Features\LandRemapping.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\FixedStringsRework.hpp">
+    <ClInclude Include="internal\JG\Features\FixedStringsRework.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\ExtraUISounds.hpp">
+    <ClInclude Include="internal\JG\Features\ExtraUISounds.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\ExtraReputationIcons.hpp">
+    <ClInclude Include="internal\JG\Features\ExtraReputationIcons.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\ExtraMiscStats.hpp">
+    <ClInclude Include="internal\JG\Features\ExtraMiscStats.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\ExtraMarkerIcons.hpp">
+    <ClInclude Include="internal\JG\Features\ExtraMarkerIcons.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\EditorIDRestoration.hpp">
+    <ClInclude Include="internal\JG\Features\EditorIDRestoration.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\DisabledSaves.hpp">
+    <ClInclude Include="internal\JG\Features\DisabledSaves.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\DisabledMuzzleFlashLights.hpp">
+    <ClInclude Include="internal\JG\Features\DisabledMuzzleFlashLights.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\DisabledLevelUp.hpp">
+    <ClInclude Include="internal\JG\Features\DisabledLevelUp.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\DisabledArrowKeys.hpp">
+    <ClInclude Include="internal\JG\Features\DisabledArrowKeys.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\DialogueResponseOverride.hpp">
+    <ClInclude Include="internal\JG\Features\DialogueResponseOverride.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\CustomHUDShake.hpp">
+    <ClInclude Include="internal\JG\Features\CustomHUDShake.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\CustomCameraShake.hpp">
+    <ClInclude Include="internal\JG\Features\CustomCameraShake.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\CameraOverride.hpp">
+    <ClInclude Include="internal\JG\Features\CameraOverride.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\CameraOverlay.hpp">
+    <ClInclude Include="internal\JG\Features\CameraOverlay.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\BarterFilter.hpp">
+    <ClInclude Include="internal\JG\Features\BarterFilter.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\AnimActivationHeight.hpp">
+    <ClInclude Include="internal\JG\Features\AnimActivationHeight.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\AddItemMessages.hpp">
+    <ClInclude Include="internal\JG\Features\AddItemMessages.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
     <ClInclude Include="internal\JG\Fixes\SkyUpdateFixes.hpp">
@@ -2167,7 +2167,7 @@
     <ClInclude Include="internal\Game\Bethesda\BSWindModifier.hpp">
       <Filter>internal\Game\Bethesda</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\MediaLocationControllerTweaks.hpp">
+    <ClInclude Include="internal\JG\Features\MediaLocationControllerTweaks.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\TESModelTextureSwap.hpp">
@@ -2176,7 +2176,7 @@
     <ClInclude Include="internal\Game\Bethesda\QuestUpdateManager.hpp">
       <Filter>internal\Game\Bethesda</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\NewNiObjects.hpp">
+    <ClInclude Include="internal\JG\Features\NewNiObjects.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\BGSLoadGameSubBuffer.hpp">
@@ -2218,10 +2218,10 @@
     <ClInclude Include="internal\Game\Gamebryo\NiRect.hpp">
       <Filter>internal\Game\Gamebryo</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\FormSkeletons.hpp">
+    <ClInclude Include="internal\JG\Features\FormSkeletons.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\ExternalEmittanceOnBases.hpp">
+    <ClInclude Include="internal\JG\Features\ExternalEmittanceOnBases.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\BGSMessageIcon.hpp">
@@ -2242,7 +2242,7 @@
     <ClInclude Include="internal\Game\Bethesda\BSXFlags.hpp">
       <Filter>internal\Game\Bethesda</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\BSAUpgrade.hpp">
+    <ClInclude Include="internal\JG\Features\BSAUpgrade.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\BSDirectoryEntry.hpp">
@@ -3535,7 +3535,7 @@
     <ClInclude Include="internal\Game\Obsidian\FalloutAudioMedia.hpp">
       <Filter>internal\Game\Obsidian</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\NamedSpellLights.hpp">
+    <ClInclude Include="internal\JG\Features\NamedSpellLights.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\Archive.hpp">
@@ -3730,7 +3730,7 @@
     <ClInclude Include="internal\NVSE\FormExtraData.hpp">
       <Filter>internal\NVSE</Filter>
     </ClInclude>
-    <ClInclude Include="internal\JG\ThreadLocalMemPoolToggle.hpp">
+    <ClInclude Include="internal\JG\Features\ThreadLocalMemPoolToggle.hpp">
       <Filter>internal\JG\Features</Filter>
     </ClInclude>
     <ClInclude Include="internal\JG\Fixes\ZeroAllocFixes.hpp">

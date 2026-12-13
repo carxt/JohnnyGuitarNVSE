@@ -5,7 +5,7 @@
 #include <vector>
 #include <stack>
 #ifdef GAME
-#include "JG/EditorIDRestoration.hpp"
+#include "JG/Features/EditorIDRestoration.hpp"
 #endif
 
 #define DEBUG_PRINTS 0

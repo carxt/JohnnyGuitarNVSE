@@ -4,7 +4,7 @@
 #include "Bethesda/ItemChange.hpp"
 #include "Bethesda/PlayerCharacter.hpp"
 
-#include "JGSetList.hpp"
+#include "JG/JGSetList.hpp"
 
 #include "Shared/SafeWrite/SafeWrite.hpp"
 

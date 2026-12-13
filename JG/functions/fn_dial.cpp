@@ -1,8 +1,8 @@
 #include "fn_dial.h"
 #include "Bethesda/TESDataHandler.hpp"
 
-#include "JG\DialogueResponseOverride.hpp"
-#include "JG\ScriptUtils.hpp"
+#include "JG/Features/DialogueResponseOverride.hpp"
+#include "JG/ScriptUtils.hpp"
 using namespace ScriptUtils;
 
 enum class ConversationTopicType {

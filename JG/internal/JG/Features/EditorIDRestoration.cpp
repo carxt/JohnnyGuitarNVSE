@@ -1,5 +1,5 @@
 #include "EditorIDRestoration.hpp"
-#include "JohnnyExtraData.hpp"
+#include "JG/JohnnyExtraData.hpp"
 #include "Bethesda/MenuConsole.hpp"
 #include "Bethesda/TESObjectREFR.hpp"
 #include "Bethesda/AutoMemContext.hpp"

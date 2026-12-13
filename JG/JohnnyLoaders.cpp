@@ -5,8 +5,7 @@
 #include "events/LambdaVariableContext.h"
 #include "events/JohnnyEvents.hpp"
 
-#include "JG/ThreadLocalMemPoolToggle.hpp"
-#include "JG/FixedStringsRework.hpp"
+
 #include "JG/JohnnyCommands.hpp"
 #include "JG/JohnnyExtraData.hpp"
 #include "JG/JohnnyFixes.hpp"
@@ -15,11 +14,13 @@
 #include "JG/JohnnyPatches.hpp"
 #include "JG/JohnnyPluginData.hpp"
 #include "JG/TaskQueue.hpp"
+#include "JG/Features/ThreadLocalMemPoolToggle.hpp"
+#include "JG/Features/FixedStringsRework.hpp"
 #ifdef GAME
-#include "JG/EditorIDRestoration.hpp"
+#include "JG/Features/EditorIDRestoration.hpp"
+#include "JG/Features/CameraOverlay.hpp"
 #include "JG/JohnnySerialization.hpp"
 #include "JG/ScriptUtils.hpp"
-#include "JG/CameraOverlay.hpp"
 #endif
 
 #include "JIP/JIPFixes.hpp"
