@@ -3,6 +3,7 @@
 #include "ExtraData/JGExtraData.hpp"
 #ifdef GAME
 #include "ExtraData/JGExtraEmittanceSource.hpp"
+#include "ExtraData/JGTopicInfoExtra.hpp"
 #endif
 
 namespace JohnnyExtraData {

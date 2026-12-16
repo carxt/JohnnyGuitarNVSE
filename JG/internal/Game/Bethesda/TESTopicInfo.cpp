@@ -278,6 +278,15 @@ TESTopic* TESTopicInfo::GetParentTopic() const {
 }
 #endif
 
+// GAME - 0x61E780
+ResponseListWrapper* TESTopicInfo::GetResponseList(ResponseListWrapper* apWrapper) {
+#ifdef GAME
+	return ThisCall<ResponseListWrapper*>(0x61E780, this, apWrapper);
+#else
+	return &kResponses;
+#endif
+}
+
 // GAME - 0x61EB60
 Script* TESTopicInfo::GetResultScript(DIALOGUE_SCRIPT_TYPE aeType) {
 #ifdef GAME

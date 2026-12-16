@@ -183,6 +183,8 @@ public:
 	TESTopic* GetParentTopic() const;
 #endif
 
+	ResponseListWrapper* GetResponseList(ResponseListWrapper* apWrapper = nullptr);
+
 	Script* GetResultScript(DIALOGUE_SCRIPT_TYPE aeType);
 
 	bool CheckCondition(bool& abDispositionFailure, TESQuest* apQuest, TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;
