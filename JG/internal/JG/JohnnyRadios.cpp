@@ -1,31 +1,45 @@
 #include "JohnnyRadios.hpp"
+#include "Bethesda/TESObjectREFR.hpp"
+#include "Bethesda/FalloutRadio.hpp"
+
 #include <unordered_set>
-#include <GameForms.h>
 
 namespace JohnnyRadios {
-	static ULONGLONG timer = GetTickCount64();
-	std::unordered_set<FormID> availableRadios;
+
+	using FormIDSet = std::unordered_set<FormID>;
+
+	static uint64_t ullTimer = GetTickCount64();
+	static FormIDSet* pAvailableRadios;
 
 	void Reset() {
-		availableRadios.clear();
+		if (pAvailableRadios)
+			pAvailableRadios->clear();
 	}
 
 	void Update() {
-		if (((GetTickCount64() - timer) > 1000) || availableRadios.empty()) {
-			timer = GetTickCount64();
-			availableRadios.clear();
-			availableRadios.insert(0);
-			tList<TESObjectACTI>* discoveredRadios = CdeclCall<tList<TESObjectACTI>*>(0x79C080);
-			for (auto radioIter = discoveredRadios->Begin(); !radioIter.End(); radioIter.Next()) {
-				if (*radioIter) {
-					availableRadios.insert((*radioIter)->GetFormID());
+		BSSimpleList<TESObjectREFR*>* pIter = FalloutRadio::GetDiscoveredStationsList();
+		if (pIter && !pIter->IsEmpty()) {
+			if (!pAvailableRadios)
+				pAvailableRadios = new FormIDSet();
+
+			if (pAvailableRadios->empty() || (GetTickCount64() - ullTimer) > 1000) {
+				ullTimer = GetTickCount64();
+
+				pAvailableRadios->clear();
+				pAvailableRadios->insert(0);
+
+				while (pIter && !pIter->IsEmpty()) {
+					TESObjectREFR* pRef = pIter->GetItem();
+					if (pRef && !pRef->GetTemporary()) [[likely]]
+						pAvailableRadios->insert(pRef->GetFormID());
+					pIter = pIter->GetNext();
 				}
 			}
 		}
+	}
 
+	bool __fastcall IsAvailable(FormID auiFormID) {
+		return pAvailableRadios && pAvailableRadios->contains(auiFormID);
 	}
-	bool IsAvailable(FormID formID)
-	{
-		return availableRadios.count(formID) > 0;
-	}
+
 }
