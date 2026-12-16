@@ -1,14 +1,16 @@
 #include "FormExtraData.hpp"
 
+#include <memory>
 #include <forward_list>
+
 #include <shared/Utils/DebugLog.hpp>
 
-static std::forward_list<std::pair<NiFixedString&, const char*>>* pRegistrationQueue = nullptr;
+static std::unique_ptr<std::forward_list<std::pair<NiFixedString&, const char*>>> spRegistrationQueue = nullptr;
 
 SPEC_NOINLINE bool __fastcall NVSE::FormExtraData::RegisterExtraData(NiFixedString& arName, const char* apName) {
-	if (!pRegistrationQueue)
-		pRegistrationQueue = new std::forward_list<std::pair<NiFixedString&, const char*>>();
-	pRegistrationQueue->push_front({ arName, apName });
+	if (!spRegistrationQueue)
+		spRegistrationQueue = std::make_unique<std::forward_list<std::pair<NiFixedString&, const char*>>>();
+	spRegistrationQueue->push_front({ arName, apName });
 	return true;
 }
 
@@ -18,12 +20,11 @@ void __fastcall NVSE::FormExtraData::Init(NVSEDataInterface* apNVSEData) {
 	pfRemoveByName	= static_cast<decltype(pfRemoveByName)>(apNVSEData->GetFunc(NVSEDataInterface::kNVSEData_PluginFormExtraDataRemoveByName));
 	pfRemoveByPtr	= static_cast<decltype(pfRemoveByPtr)>(apNVSEData->GetFunc(NVSEDataInterface::kNVSEData_PluginFormExtraDataRemoveByPtr));
 
-	if (pRegistrationQueue) {
-		for (auto& rItem : *pRegistrationQueue) {
+	if (spRegistrationQueue) {
+		for (auto& rItem : *spRegistrationQueue) {
 			rItem.first = rItem.second;
 			_MESSAGE("Registering Form ExtraData \"%s\"", rItem.second);
 		}
-		delete pRegistrationQueue;
-		pRegistrationQueue = nullptr;
+		spRegistrationQueue.reset();
 	}
 }
