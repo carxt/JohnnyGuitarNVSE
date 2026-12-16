@@ -36,9 +36,6 @@ SCRIPT_FN_EXECUTE(DumpQuestObjectiveList) { //Does not update Tweaks.
 	return true;
 }
 
-template<typename T>
-using ScrapVector = std::vector<T, BSScrapAllocator<T>>;
-
 SCRIPT_FN_EXECUTE(PushUIQuestToTop) {
 	TESQuest* pQuest = nullptr;
 	arResult.Reset();
@@ -49,8 +46,8 @@ SCRIPT_FN_EXECUTE(PushUIQuestToTop) {
 	if (kList.IsEmpty())
 		return true;
 
-	ScrapVector<BGSQuestObjective*> kMatching;
-	ScrapVector<BGSQuestObjective*> kOthers;
+	BSScrapVector<BGSQuestObjective*> kMatching;
+	BSScrapVector<BGSQuestObjective*> kOthers;
 
 	auto node = kList.GetHead();
 	while (node && !node->IsEmpty()) {

@@ -3799,6 +3799,9 @@
     <ClInclude Include="internal\JG\ExtraData\JGTopicInfoExtra.hpp">
       <Filter>internal\JG\ExtraData</Filter>
     </ClInclude>
+    <ClInclude Include="..\shared\BSMemory\BSScrapContainers.hpp">
+      <Filter>shared\BSMemory</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="exports.def" />

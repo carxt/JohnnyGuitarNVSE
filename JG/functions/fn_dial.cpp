@@ -5,10 +5,6 @@
 
 #include "JG/Features/DialogueResponseOverride.hpp"
 #include "JG/ScriptUtils.hpp"
-using namespace ScriptUtils;
-
-template<typename T>
-using ScrapVector = std::vector<T, BSScrapAllocator<T>>;
 
 enum class ConversationTopicType {
 	NONE = -1,
@@ -51,7 +47,7 @@ SCRIPT_FN_EXECUTE(DialogResponseAddRelatedTopic) {
 	TESTopic* pTopic = nullptr;
 	ConversationTopicType eType = ConversationTopicType::NONE;
 	int32_t iPosition = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo, &pTopic, &eType, &iPosition) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo) && InRange(eType)) {
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo, &pTopic, &eType, &iPosition) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo) && ScriptUtils::InRange(eType)) {
 		if (!pInfo->GetConversationData())
 			pInfo->SetConversationData(nullptr);
 
@@ -76,8 +72,8 @@ SCRIPT_FN_EXECUTE(DialogResponseAddRelatedTopic) {
 SCRIPT_FN_EXECUTE(DialogResponseRelatedGetAll) {
 	TESTopicInfo* pInfo = nullptr;
 	ConversationTopicType eType = ConversationTopicType::NONE;
-	ScrapVector<NVSEArrayElement> kTopics;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo, &eType) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo) && InRange(eType)) {
+	ScriptUtils::NVSEScrapVector kTopics;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo, &eType) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo) && ScriptUtils::InRange(eType)) {
 		TESConversationData* pConvData = pInfo->GetConversationData();
 		if (pConvData) {
 			auto addToArray = [&kTopics](BSSimpleList<TESTopic*>* apIter) {
@@ -100,10 +96,8 @@ SCRIPT_FN_EXECUTE(DialogResponseRelatedGetAll) {
 			}
 		}
 	}
-	NVSEArrayVar* pArray = g_arrInterface->CreateArray(kTopics.data(), kTopics.size(), apScript);
-	g_arrInterface->AssignCommandResult(pArray, arResult);
+	ScriptUtils::AssignArray(kTopics, apScript, arResult);
 	return true;
-
 }
 
 SPEC_NOINLINE SCRIPT_FN_CONDITION(GetSaidOnce) {
@@ -139,7 +133,7 @@ SCRIPT_FN_EXECUTE(SetSaidOnce) {
 	return true;
 }
 
-static void __fastcall GatherTopicInfos(TESTopic* apTargetTopic, TESQuest* apQuest, ScrapVector<NVSEArrayElement>& arInfos) {
+static void __fastcall GatherTopicInfos(TESTopic* apTargetTopic, TESQuest* apQuest, ScriptUtils::NVSEScrapVector& arInfos) {
 	if (apQuest && !IS_FORM_TYPE(apQuest, TESQuest)) //exclude xMarker 
 		return;
 
@@ -202,12 +196,11 @@ SCRIPT_FN_EXECUTE(GetTopicInfo) {
 	arResult.Reset();
 	TESTopic* pTargetTopic = nullptr;
 	TESQuest* pQuest = nullptr;
-	ScrapVector<NVSEArrayElement> kInfos;
+	ScriptUtils::NVSEScrapVector kInfos;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTargetTopic, &pQuest))
 		GatherTopicInfos(pTargetTopic, pQuest, kInfos);
 
-	NVSEArrayVar* pStoredInfos = g_arrInterface->CreateArray(kInfos.data(), kInfos.size(), apScript);
-	g_arrInterface->AssignCommandResult(pStoredInfos, arResult);
+	ScriptUtils::AssignArray(kInfos, apScript, arResult);
 	return true;
 }
 

@@ -3,6 +3,8 @@
 #include "Bethesda/TESDataHandler.hpp"
 #include "Bethesda/Interface.hpp"
 
+#include "JG/ScriptUtils.hpp"
+
 TESRegionDataWeather* __fastcall GetWeatherData(const TESRegion* apRegion) {
 	TESRegionData* pData = apRegion->GetRegionDataList()->Find(REGION_DATA_ID::WEATHER);
 	if (pData)
@@ -93,7 +95,7 @@ SCRIPT_FN_EXECUTE(GetRegionMapName) {
 SCRIPT_FN_EXECUTE(GetRegionWeathers) {
 	arResult.Reset();
 	TESRegion* pRegion = nullptr;
-	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
+	ScriptUtils::NVSEScrapVector kEffects;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pRegion) && pRegion && IS_FORM_TYPE(pRegion, TESRegion)) {
 		TESRegionDataWeather* pWeatherData = GetWeatherData(pRegion);
 		if (pWeatherData) {
@@ -101,7 +103,7 @@ SCRIPT_FN_EXECUTE(GetRegionWeathers) {
 			while (pIter && !pIter->IsEmpty()) {
 				WeatherEntry* pEntry = pIter->GetItem();
 				if (pEntry) {
-					g_arrInterface->AppendElement(pArray, NVSEArrayElement(pEntry->pWeather));
+					kEffects.push_back(pEntry->pWeather);
 					if (Script::GetConsoleOuput())
 						Interface::PrintLine(pEntry->pWeather->GetFormEditorID());
 				}
@@ -109,7 +111,7 @@ SCRIPT_FN_EXECUTE(GetRegionWeathers) {
 			}
 		}
 	}
-	g_arrInterface->AssignCommandResult(pArray, arResult);
+	ScriptUtils::AssignArray(kEffects, apScript, arResult);
 	return true;
 }
 

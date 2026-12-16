@@ -5,7 +5,7 @@
 #include "Bethesda/TESFaction.hpp"
 #include "Bethesda/TESCombatStyle.hpp"
 
-#include "Shared/BSMemory/BSMemoryUtils.hpp"
+#include "shared/BSMemory/BSScrapContainers.hpp"
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
 #include <unordered_map>
@@ -14,9 +14,6 @@
 namespace NPCAccuracy {
 
 	using AccuracyMultMap = std::unordered_map<FormID, float>;
-
-	template<typename T>
-	using ScrapVector = std::vector<T, BSScrapAllocator<T>>;
 
 	struct alignas(32) AccuracyMultipliers {
 		enum MultType {
@@ -69,8 +66,8 @@ namespace NPCAccuracy {
 
 	static AccuracyMultipliers* pMultipliers = nullptr;
 
-	static SPEC_NOINLINE ScrapVector<FormID> __fastcall GetFactionsInList(const BSSimpleList<FactionRank*>* apList) {
-		ScrapVector<FormID> kFactions;
+	static SPEC_NOINLINE BSScrapVector<FormID> __fastcall GetFactionsInList(const BSSimpleList<FactionRank*>* apList) {
+		BSScrapVector<FormID> kFactions;
 		auto pIter = apList->GetHead();
 		while (pIter && !pIter->IsEmpty()) {
 			const FactionRank* pRank = pIter->GetItem();
@@ -81,13 +78,13 @@ namespace NPCAccuracy {
 		return kFactions;
 	}
 
-	static SPEC_NOINLINE ScrapVector<FormID> __fastcall GetFactionsForActor(Actor* apActor) {
+	static SPEC_NOINLINE BSScrapVector<FormID> __fastcall GetFactionsForActor(Actor* apActor) {
 		TESActorBase* pActorBase = static_cast<TESActorBase*>(apActor->GetTemplateObjectReference());
-		ScrapVector<FormID> kFactions = GetFactionsInList(pActorBase->GetFactionList());
+		BSScrapVector<FormID> kFactions = GetFactionsInList(pActorBase->GetFactionList());
 
 		const ExtraFactionChanges* pFactionChanges = apActor->GetExtra()->GetExtraData<ExtraFactionChanges>();
 		if (pFactionChanges && pFactionChanges->pFactionChanges) {
-			ScrapVector<FormID> kAdditionalFactions = GetFactionsInList(pFactionChanges->pFactionChanges);
+			BSScrapVector<FormID> kAdditionalFactions = GetFactionsInList(pFactionChanges->pFactionChanges);
 			kFactions.append_range(kAdditionalFactions);
 
 			std::ranges::sort(kFactions);
@@ -110,7 +107,7 @@ namespace NPCAccuracy {
 		if (pCombatStyle) [[likely]]
 			fMultiplier *= pMultipliers->GetMultiplier(pCombatStyle, AccuracyMultipliers::COMBAT_STYLE);
 
-		const ScrapVector<uint32_t> kFactions = GetFactionsForActor(apActor);
+		const BSScrapVector<uint32_t> kFactions = GetFactionsForActor(apActor);
 		for (FormID uiFactionFormID : kFactions) {
 			fMultiplier *= pMultipliers->GetMultiplier(uiFactionFormID, AccuracyMultipliers::FACTION);
 		}

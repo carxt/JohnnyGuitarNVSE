@@ -1205,10 +1205,7 @@ namespace JIPFixes {
 				NiPointer<BSRenderedTexture>	spReflectionTexture;
 			};
 
-			// Holy crap, stl sucks
-			using ScrapMap = std::unordered_map<WaterShaderProperty*, WaterShaderEntry, std::hash<WaterShaderProperty*>, std::equal_to<WaterShaderProperty*>, BSScrapAllocator<std::pair<WaterShaderProperty* const, WaterShaderEntry>>>;
-
-			ScrapMap kWaterShaderProps;
+			BSScrapUnorderedMap<WaterShaderProperty*, WaterShaderEntry> kWaterShaderProps;
 
 			bool __fastcall DowngradeWaterShader(WaterShaderProperty* apWaterShaderProp) {
 				if (apWaterShaderProp->bDisplacement)
@@ -1283,12 +1280,12 @@ namespace JIPFixes {
 					0x101E2EC
 				);
 
-				new (&kWaterShaderProps) ScrapMap();
+				new (&kWaterShaderProps) BSScrapUnorderedMap<WaterShaderProperty*, WaterShaderEntry>();
 			}
 
 			void __fastcall Destroy() {
 				RestoreWaterShaders();
-				kWaterShaderProps.~ScrapMap();
+				kWaterShaderProps.~BSScrapUnorderedMap<WaterShaderProperty*, WaterShaderEntry>();
 			}
 		};
 

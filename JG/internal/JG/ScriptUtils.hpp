@@ -1,5 +1,8 @@
 #pragma once
 
+#include "shared/BSMemory/BSScrapContainers.hpp"
+#include <PluginAPI.h>
+
 class NiAVObject;
 class TESForm;
 class TESObject;
@@ -9,6 +12,8 @@ class BGSLoadGameSubBuffer;
 class Animation;
 
 namespace ScriptUtils {
+
+	using NVSEScrapVector = BSScrapVector<NVSEArrayElement>;
 
 	template<typename T>
 		requires (T::NONE < T::COUNT)
@@ -51,6 +56,9 @@ namespace ScriptUtils {
 	void __fastcall UpdateReference3D(TESObjectREFR* apReference);
 
 	TESObject* __fastcall GetTESObject(const TESForm* apForm);
+
+	SPEC_NOINLINE void __fastcall AssignArray(NVSEScrapVector& arArray, Script* apScript, ScriptResult& arResult);
+
 }
 
 namespace ScriptUtils {

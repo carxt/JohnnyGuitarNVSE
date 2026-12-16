@@ -568,20 +568,16 @@ bool __fastcall ValidTempEffect(const EffectItem* apEffectItem) {
 		|| (eArchetype >= EffectArchetypes::Type::CONCUSSION);
 }
 
-template<typename KEY, typename DATA>
-using ScrapMap = std::unordered_map<KEY, DATA, std::hash<KEY>, std::equal_to<KEY>, BSScrapAllocator<std::pair<const KEY, DATA>>>;
-
 SCRIPT_FN_EXECUTE(GetTempIngestibleEffects) {
 	arResult.Reset();
-	NVSEArrayVar* pEffArr = g_arrInterface->CreateArray(nullptr, 0, apScript);
-
 	Actor* pActor = PlayerCharacter::GetSingleton();
 	if (apCallerRef && apCallerRef->IsActor())
 		pActor = static_cast<Actor*>(apCallerRef);
 
+	ScriptUtils::NVSEScrapVector kEffects;
 	auto pList = pActor->GetActiveEffectList();
 	if (pList && !pList->IsEmpty()) {
-		ScrapMap<TESForm*, std::pair<float, float>> kTempEffectMap;
+		BSScrapUnorderedMap<TESForm*, std::pair<float, float>> kTempEffectMap;
 		while (pList && !pList->IsEmpty()) {
 			const ActiveEffect* pEffect = pList->GetItem();
 			pList = pList->GetNext();
@@ -605,11 +601,11 @@ SCRIPT_FN_EXECUTE(GetTempIngestibleEffects) {
 			for (auto& effect : kTempEffectMap) {
 				NVSEArrayVar* pEffArrInner = g_arrInterface->CreateArray(nullptr, 0, apScript);
 				g_arrInterface->AppendElements(pEffArrInner, effect.first, effect.second.first, effect.second.second);
-				g_arrInterface->AppendElement(pEffArr, NVSEArrayElement(pEffArrInner));
+				kEffects.push_back(pEffArrInner);
 			}
 		}
 	}
-	g_arrInterface->AssignCommandResult(pEffArr, arResult);
+	ScriptUtils::AssignArray(kEffects, apScript, arResult);
 	return true;
 }
 
@@ -693,8 +689,8 @@ SCRIPT_FN_EXECUTE(AddNavmeshObstacle) {
 
 SCRIPT_FN_EXECUTE(GetPlayingEffectShaders) {
 	arResult.Reset();
+	ScriptUtils::NVSEScrapVector kEffects;
 	auto pIter = ProcessLists::GetSingleton()->kMagicEffects.GetHead();
-	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
 	while (pIter && !pIter->IsEmpty()) {
 		NiPointer<BSTempEffect> spEffect = pIter->GetItem();
 		pIter = pIter->GetNext();
@@ -703,12 +699,10 @@ SCRIPT_FN_EXECUTE(GetPlayingEffectShaders) {
 			continue;
 
 		MagicShaderHitEffect* pHitEffect = spEffect->NiDynamicCast<MagicShaderHitEffect>();
-		if (pHitEffect && pHitEffect->GetFinished() && pHitEffect->GetTarget() == apCallerRef) {
-			g_arrInterface->AppendElement(pArray, NVSEArrayElement(pHitEffect->pEffectShader));
-		}
+		if (pHitEffect && pHitEffect->GetFinished() && pHitEffect->GetTarget() == apCallerRef)
+			kEffects.push_back(NVSEArrayElement(pHitEffect->pEffectShader));
 	}
-
-	g_arrInterface->AssignCommandResult(pArray, arResult);
+	ScriptUtils::AssignArray(kEffects, apScript, arResult);
 	return true;
 }
 
@@ -797,9 +791,8 @@ SCRIPT_FN_EXECUTE(GetCompassHostiles) {
 		if (fHasPerk > 0.f)
 			bHasImprovedDetection = true;
 	}
-
 	const bool bSkipInvisible = bSkipInvisibleArg > 0;
-	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
+	ScriptUtils::NVSEScrapVector kEnemies;
 	auto pIter = PlayerCharacter::GetSingleton()->pPerceivedActors;
 	while (pIter && !pIter->IsEmpty()) {
 		const PlayerCharacter::PerceivedActor* pTarget = pIter->GetItem();
@@ -807,10 +800,11 @@ SCRIPT_FN_EXECUTE(GetCompassHostiles) {
 		if (pTarget->bIsHostile) {
 			if (bSkipInvisible && !bHasImprovedDetection && IsActorInvisible(pTarget->pActor))
 				continue;
-			g_arrInterface->AppendElement(pArray, NVSEArrayElement(pTarget->pActor));
+
+			kEnemies.push_back(NVSEArrayElement(pTarget->pActor));
 		}
 	}
-	g_arrInterface->AssignCommandResult(pArray, arResult);
+	ScriptUtils::AssignArray(kEnemies, apScript, arResult);
 	return true;
 }
 
@@ -1457,8 +1451,7 @@ SCRIPT_FN_EXECUTE(GetWeaponsForMod) {
 		return true;
 
 	TESDataHandler* pDataHandler = TESDataHandler::GetSingleton();
-	NVSEArrayVarInterface::Array* weaponArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
-
+	ScriptUtils::NVSEScrapVector kWeapons;
 	pDataHandler->pObjects->ForEach([&](TESObject* apObject) {
 		if (apObject->GetFormType() != FORM_TYPE::TESObjectWEAP)
 			return;
@@ -1466,15 +1459,14 @@ SCRIPT_FN_EXECUTE(GetWeaponsForMod) {
 		TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>(apObject);
 		for (uint32_t uiSlot = 0; uiSlot < 3; uiSlot++) {
 			if (pWeapon->pModObjects[uiSlot] == pTargetMod) {
-				g_arrInterface->AppendElement(weaponArray, NVSEArrayElement(pWeapon));
+				kWeapons.push_back(NVSEArrayElement(pWeapon));
 				break;
 			}
 		}
 	});
-
-	g_arrInterface->AssignCommandResult(weaponArray, arResult);
+	ScriptUtils::AssignArray(kWeapons, apScript, arResult);
 	if (Script::GetConsoleOuput())
-		Interface::PrintLine("GetWeaponsForMod >> Found %d weapon(s)", g_arrInterface->GetArraySize(weaponArray));
+		Interface::PrintLine("GetWeaponsForMod >> Found %d weapon(s)", kWeapons.size());
 
 	return true;
 }
