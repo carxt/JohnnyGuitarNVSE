@@ -1,6 +1,4 @@
 #pragma once
-#include <unordered_map>
-#include <unordered_set>
 
 namespace ExtraMiscStats {
 	
@@ -8,9 +6,9 @@ namespace ExtraMiscStats {
 	void Install();
 	void Update();
 
-	bool InitStat(const char* name);
-	bool ModStat(const char* name, int mod);
-	int GetStat(const char* name);
+	bool __fastcall InitStat(const char* apName);
+	bool __fastcall ModStat(const char* apName, int32_t aiMod);
+	int32_t __fastcall GetStat(const char* apName);
 
 	// Serialization interface
 	using WriteFunc = bool (*)(const void*, uint32_t);

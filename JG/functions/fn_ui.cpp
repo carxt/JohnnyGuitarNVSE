@@ -104,30 +104,33 @@ SCRIPT_FN_EXECUTE(ShowBarberMenuEx) {
 }
 
 SCRIPT_FN_EXECUTE(InitExtraMiscStat) {
-	char name[MAX_PATH] = {};
 	arResult.Reset();
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &name)) {
-		arResult.dVal = ExtraMiscStats::InitStat(name);
+	char cName[MAX_PATH] = {};
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cName)) {
+		arResult.dVal = ExtraMiscStats::InitStat(cName);
 	}
 	return true;
 }
 
 SCRIPT_FN_EXECUTE(ModExtraMiscStat) {
-	char name[MAX_PATH] = {};
-	int mod;
 	arResult.Reset();
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &name, &mod)) {
-		arResult.dVal = ExtraMiscStats::ModStat(name, mod);
+	char cName[MAX_PATH] = {};
+	int32_t iModValue = 0;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cName, &iModValue)) {
+		arResult.dVal = ExtraMiscStats::ModStat(cName, iModValue);
 	}
 	return true;
 }
 
 SCRIPT_FN_EXECUTE(GetExtraMiscStat) {
-	char name[MAX_PATH] = {};
 	arResult.Reset();
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &name)) {
-		arResult.dVal = ExtraMiscStats::GetStat(name);
-		if (Script::GetConsoleOuput()) Interface::PrintLine("GetExtraMiscStat \"%s\": %.f", name, arResult);
+	char cName[MAX_PATH] = {};
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cName)) {
+		const int32_t iResult = ExtraMiscStats::GetStat(cName);
+		if (Script::GetConsoleOuput()) 
+			Interface::PrintLine("GetExtraMiscStat \"%s\": %i", cName, iResult);
+
+		arResult.dVal = iResult;
 	}
 	return true;
 }
