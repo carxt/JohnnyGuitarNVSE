@@ -283,7 +283,7 @@ namespace JIPFixes {
 				NiUpdateData kData;
 				pTarget->UpdateTransformAndBounds(kData);
 
-				pCopy->m_uiFlags.Set(0x80000000);
+				pCopy->m_uiFlags.bIsInserted = true;
 
 				if (pCopy->m_uiFlags.GetBit(29)) {
 					NiAVObject* pIter = pCopy;
@@ -316,7 +316,7 @@ namespace JIPFixes {
 					else {
 						NiNode* pNode = NiNode::Create();
 						pNode->SetName(strTargetName);
-						pNode->m_uiFlags.Set(0x80000000);
+						pNode->m_uiFlags.bIsInserted = true;
 
 						NiNode* pParent = apTarget->GetParent();
 
@@ -339,7 +339,7 @@ namespace JIPFixes {
 			else if (apTarget->IsNode() && !apRoot->GetObjectByName(strTargetName)) {
 				NiNode* pNode = NiNode::Create();
 				pNode->SetName(strTargetName);
-				pNode->m_uiFlags.Set(0x80000000);
+				pNode->m_uiFlags.bIsInserted = true;
 				static_cast<NiNode*>(apTarget)->AttachChild(pNode, true);
 				ScriptUtils::AddObjectToPalette(apRoot, pNode);
 			}
