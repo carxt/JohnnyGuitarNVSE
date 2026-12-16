@@ -120,6 +120,8 @@ namespace JohnnyLoaders {
 		if (!bQueryCompleted && apNVSE) {
 			bQueryCompleted = true;
 
+			TaskQueue::Initialize();
+
 			JohnnyPatches::ReadINI();
 
 #ifdef EDITOR

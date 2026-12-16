@@ -31,6 +31,8 @@ public:
 
 class TaskQueue {
 public:
+	static SPEC_NOINLINE void __fastcall Initialize();
+
 	static SPEC_NOINLINE void __fastcall QueueTask(const QueuedTask& arTask) noexcept;
 	
 	static SPEC_NOINLINE void __fastcall ExecuteTasks() noexcept;
@@ -38,5 +40,5 @@ private:
 	SRWLOCK					kQueueLock = SRWLOCK_INIT;
 	std::queue<QueuedTask>	kTaskQueue;
 
-	static TaskQueue kSingleton;
+	static std::unique_ptr<TaskQueue> spSingleton;
 };
