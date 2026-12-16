@@ -2877,13 +2877,17 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     </None>
     <None Include="internal\Game\Bethesda\SettingT.inl" />
     <None Include="internal\Game\FaceGen\FR2MatrixVTC.inl" />
+    <None Include="internal\Game\Gamebryo\NiBound.inl" />
     <None Include="internal\Game\Gamebryo\NiColor.inl" />
     <None Include="internal\Game\Gamebryo\NiColorA.inl" />
+    <None Include="internal\Game\Gamebryo\NiFrustum.inl" />
     <None Include="internal\Game\Gamebryo\NiMatrix3.inl" />
+    <None Include="internal\Game\Gamebryo\NiPlane.inl" />
     <None Include="internal\Game\Gamebryo\NiPoint2.inl" />
     <None Include="internal\Game\Gamebryo\NiPoint3.inl" />
     <None Include="internal\Game\Gamebryo\NiPoint4.inl" />
     <None Include="internal\Game\Gamebryo\NiQuaternion.inl" />
+    <None Include="internal\Game\Gamebryo\NiRTTI.inl" />
     <None Include="internal\Game\Gamebryo\NiTArray.inl" />
     <None Include="internal\Game\Gamebryo\NiTDefaultAllocator.inl" />
     <None Include="internal\Game\Gamebryo\NiTFixedStringMap.inl" />

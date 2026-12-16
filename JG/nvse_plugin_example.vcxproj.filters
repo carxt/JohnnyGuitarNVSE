@@ -3913,5 +3913,17 @@
     <None Include="internal\Game\Bethesda\BSTaskManager.inl">
       <Filter>internal\Game\Bethesda</Filter>
     </None>
+    <None Include="internal\Game\Gamebryo\NiPlane.inl">
+      <Filter>internal\Game\Gamebryo</Filter>
+    </None>
+    <None Include="internal\Game\Gamebryo\NiBound.inl">
+      <Filter>internal\Game\Gamebryo</Filter>
+    </None>
+    <None Include="internal\Game\Gamebryo\NiFrustum.inl">
+      <Filter>internal\Game\Gamebryo</Filter>
+    </None>
+    <None Include="internal\Game\Gamebryo\NiRTTI.inl">
+      <Filter>internal\Game\Gamebryo</Filter>
+    </None>
   </ItemGroup>
 </Project>

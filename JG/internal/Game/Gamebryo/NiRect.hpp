@@ -5,14 +5,13 @@
 template <class T> 
 class SPEC_EMPTY_BASES NiRect : public BSMemObject {
 public:
-	NiRect(T left = T(0), T right = T(0), T top = T(0), T bottom = T(0)) {
-		m_left = left;
-		m_right = right;
-		m_top = top;
-		m_bottom = bottom;
-	}
+	constexpr NiRect(T aLeft = T(0), T aRight = T(0), T aTop = T(0), T aBottom = T(0)) :
+		m_left(aLeft), m_right(aRight), m_top(aTop), m_bottom(aBottom) {}
 
-	T m_left, m_right, m_top, m_bottom;
+	T m_left;
+	T m_right;
+	T m_top;
+	T m_bottom;
 };
 
 ASSERT_SIZE(NiRect<float>, 0x10);

@@ -7,8 +7,8 @@ class NiMatrix3;
 
 class SPEC_EMPTY_BASES NiQuaternion : public BSMemObject {
 public:
-	NiQuaternion() noexcept;
-	NiQuaternion(float afW, float afX, float afY, float afZ) noexcept;
+	constexpr NiQuaternion() noexcept;
+	constexpr NiQuaternion(float afW, float afX, float afY, float afZ) noexcept;
 	NiQuaternion(float afAngle, const NiPoint3& arAxis) noexcept;
 
 	float m_fW;
@@ -19,30 +19,30 @@ public:
 	static const NiQuaternion ZERO;
 	static const NiQuaternion IDENTITY;
 
-	inline explicit operator float*() noexcept;
+	constexpr explicit operator float*() noexcept;
 
-	inline bool operator==(const NiQuaternion& arOther) const noexcept;
+	constexpr bool operator==(const NiQuaternion& arOther) const noexcept;
 
-	inline NiQuaternion operator-() const noexcept;
+	constexpr NiQuaternion operator-() const noexcept;
 
-	inline NiQuaternion operator+(const NiQuaternion& arOther) const noexcept;
-	inline NiQuaternion operator-(const NiQuaternion& arOther) const noexcept;
-	inline NiQuaternion operator*(const NiQuaternion& arOther) const noexcept;
+	constexpr NiQuaternion operator+(const NiQuaternion& arOther) const noexcept;
+	constexpr NiQuaternion operator-(const NiQuaternion& arOther) const noexcept;
+	constexpr NiQuaternion operator*(const NiQuaternion& arOther) const noexcept;
 
-	inline NiQuaternion operator*(float afVal) const noexcept;
-	inline NiQuaternion operator/(float afVal) const noexcept;
+	constexpr NiQuaternion operator*(float afVal) const noexcept;
+	constexpr NiQuaternion operator/(float afVal) const noexcept;
 
-	inline NiQuaternion& operator+=(const NiQuaternion& arOther) noexcept;
-	inline NiQuaternion& operator-=(const NiQuaternion& arOther) noexcept;
+	constexpr NiQuaternion& operator+=(const NiQuaternion& arOther) noexcept;
+	constexpr NiQuaternion& operator-=(const NiQuaternion& arOther) noexcept;
 
-	inline NiQuaternion& operator*=(float afVal) noexcept;
+	constexpr NiQuaternion& operator*=(float afVal) noexcept;
 
-	inline NiQuaternion& operator/=(float afVal) noexcept;
+	constexpr NiQuaternion& operator/=(float afVal) noexcept;
 
-	inline friend NiQuaternion operator*(float afVal, const NiQuaternion& arOther) noexcept;
+	constexpr friend NiQuaternion operator*(float afVal, const NiQuaternion& arOther) noexcept;
 
-	inline NiQuaternion& operator=(const NiQuaternion& arOther) noexcept;
-	inline NiQuaternion& operator=(float afVal) noexcept;
+	constexpr NiQuaternion& operator=(const NiQuaternion& arOther) noexcept;
+	constexpr NiQuaternion& operator=(float afVal) noexcept;
 
 	void Snap() noexcept;
 
