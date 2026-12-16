@@ -4,13 +4,7 @@
 
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
-class Controls;
-
 namespace CellDataLoadWarning {
-
-	// """Fix""" lmao
-	// Slightly above karut tier
-	// At least makes debugging straightforward
 
 	static bool __fastcall PrintCellErrorMsg(const TESObjectCELL* apCell, const TESFile* apFile) {
 		const char* pType = apCell->GetInterior() ? "interior" : "exterior";
@@ -18,17 +12,12 @@ namespace CellDataLoadWarning {
 		our_snprintf(cMessage, sizeof(cMessage), 
 					 "Failed to load %s cell %08X (\"%s\") from plugin \"%s\"\n\n"
 					 "The plugin was probably saved incorrectly\n\n"
-					 "Try resaving it in xEdit or GECK with latest Extender\n\n"
-					 "Do you want to close the game ?\n"
-					 "(Clicking \"No\" will continue loading, and may crash or lead to instabilities or mising data)", 
+					 "Try resaving it in xEdit or GECK with latest Extender\n\n", 
 					 pType, apCell->GetFormID(), apCell->GetFormEditorID(), apFile->GetName());
 
 		ShowCursor(TRUE);
-		const int32_t iResult = MessageBox(nullptr, cMessage, "Cell Loading Error!", MB_YESNO | MB_ICONERROR | MB_SYSTEMMODAL | MB_SETFOREGROUND);
+		MessageBox(nullptr, cMessage, "Cell Loading Error!", MB_OK | MB_ICONERROR | MB_SYSTEMMODAL | MB_SETFOREGROUND);
 		ShowCursor(FALSE);
-
-		if (iResult == IDYES)
-			DebugBreak();
 
 		return true;
 	}
@@ -51,8 +40,18 @@ namespace CellDataLoadWarning {
 	};
 
 	void Install() {
-		Hook<0x550438>();
-		Hook<0x585D26>();
+		Hook<0x550438>(); // TESObjectCELL::LoadAllTempData
+		Hook<0x585D26>(); // TESWorldSpace::LoadCell
+
+		// Allow cell initialization even after a failed cell load in TESObjectCELL::LoadAllTempData
+		// Fixes crashing caused by (get ready...) uninitalized data (wow).
+		// How will the failed load impact the game? Who knows, but TESWorldSpace::LoadCell also does not care.
+		// In fact, CE's TESObjectCELL::LoadAllTempData also stops caring. Soo...
+		HookUtils::SafeWrite8(0x550386 + 2, 0xF1);
+
+		// While I'm here, remove the arbitrary interior-cell restriction
+		HookUtils::SafeWrite8(0x5503A6 + 2, 0xC4);
+		HookUtils::SafeWrite8(0x5503B9 + 2, 0xB1);
 	}
 
 }
