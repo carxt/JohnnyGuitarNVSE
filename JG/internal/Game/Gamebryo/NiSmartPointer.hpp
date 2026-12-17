@@ -6,11 +6,15 @@ template <class T>
 class SPEC_EMPTY_BASES NiPointer : public BSMemObject {
 public:
 	// GAME - 0x6694E0
-	constexpr NiPointer() : m_pObject(nullptr) {}
+	constexpr NiPointer() noexcept : m_pObject(nullptr) {}
+
+	// GAME - 0x633C90
+	NiPointer(T* apObject) noexcept : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
 
 	// GAME - 0x559A40
-	NiPointer(T* apObject) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
+	NiPointer(const NiPointer& arOther) noexcept : m_pObject(arOther.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
+
+	constexpr NiPointer(NiPointer&& arOther) noexcept : m_pObject(arOther.m_pObject) { arOther.m_pObject = nullptr; }
 	
 	// GAME - 0x45CEC0
 	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
@@ -19,7 +23,9 @@ public:
 
 	// GAME - 0x559450
 	constexpr operator T*() const { return m_pObject; }
+
 	constexpr T& operator*() const { return *m_pObject; }
+
 	constexpr T* operator->() const { return m_pObject; }
 
 	// GAME - 0xC46270, 0xA5F860
@@ -46,12 +52,20 @@ public:
 		return *this;
 	}
 
+	constexpr NiPointer<T>& operator=(NiPointer&& arOther) noexcept {
+		if (m_pObject != arOther.m_pObject) {
+			T* const pOld = m_pObject;
+			m_pObject = arOther.m_pObject;
+			arOther.m_pObject = pOld;
+		}
+		return *this;
+	}
+
 	// GAME - 0x822510
 	constexpr bool operator==(T* apObject) const { return m_pObject == apObject; }
 
 	constexpr bool operator==(const NiPointer& arOther) const { return m_pObject == arOther.m_pObject; }
 
-	// GAME - 0x52AA80
 	constexpr operator bool() const { return m_pObject != nullptr; }
 };
 

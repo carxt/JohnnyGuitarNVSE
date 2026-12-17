@@ -20,6 +20,10 @@ NiFixedString::NiFixedString(const NiFixedString& arString) noexcept {
 	m_kHandle = arString.m_kHandle;
 }
 
+NiFixedString::NiFixedString(NiFixedString&& arString) noexcept : m_kHandle(arString.m_kHandle) {
+	arString.m_kHandle = nullptr;
+}
+
 // GAME - 0x4381B0
 // GECK - 0x43D6E0
 NiFixedString::~NiFixedString() noexcept {
@@ -51,6 +55,15 @@ NiFixedString& NiFixedString::operator=(const NiFixedString& arString) noexcept 
 		NiGlobalStringTable::IncRefCount(kHandle);
 		NiGlobalStringTable::DecRefCount(m_kHandle);
 		m_kHandle = kHandle;
+	}
+	return *this;
+}
+
+NiFixedString& NiFixedString::operator=(NiFixedString&& arString) noexcept {
+	if (m_kHandle != arString.m_kHandle) {
+		const NiGlobalStringTable::GlobalStringHandle kHandle = m_kHandle;
+		m_kHandle = arString.m_kHandle;
+		arString.m_kHandle = kHandle;
 	}
 	return *this;
 }

@@ -9,6 +9,7 @@ public:
 	NiFixedString(std::nullptr_t) noexcept;
 	NiFixedString(const char* apString) noexcept;
 	NiFixedString(const NiFixedString& arString) noexcept;
+	NiFixedString(NiFixedString&& arString) noexcept;
 	~NiFixedString() noexcept;
 
 	NiGlobalStringTable::GlobalStringHandle m_kHandle;
@@ -16,6 +17,7 @@ public:
 	NiFixedString& operator=(std::nullptr_t) noexcept;
 	NiFixedString& operator=(const char* apString) noexcept;
 	NiFixedString& operator=(const NiFixedString& arString) noexcept;
+	NiFixedString& operator=(NiFixedString&& arString) noexcept;
 
 	friend bool operator==(const NiFixedString& arString, std::nullptr_t) noexcept;
 	friend bool operator==(const NiFixedString& arString1, const NiFixedString& arString2) noexcept;
