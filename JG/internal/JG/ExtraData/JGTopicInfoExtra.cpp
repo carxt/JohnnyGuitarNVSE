@@ -28,7 +28,7 @@ bool JGTopicInfoExtra::SetOverride(uint32_t auiID, const Override& arOverride) {
 }
 
 bool JGTopicInfoExtra::RemoveOverride(uint32_t auiID) {
-	if (!spOverrides)
+	if (spOverrides)
 		spOverrides->erase(auiID);
 	return true;
 }
