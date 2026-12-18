@@ -795,6 +795,11 @@ ScriptLocals* TESObjectREFR::GetScriptLocals() const {
 	return ThisCall<ScriptLocals*>(0x5673E0, this);
 }
 
+// GAME - 0x565730
+void TESObjectREFR::InitScript() {
+	ThisCall(0x565730, this);
+}
+
 // GAME - 0x565870
 bool TESObjectREFR::RunScript() {
 	return ThisCall<bool>(0x565870, this);

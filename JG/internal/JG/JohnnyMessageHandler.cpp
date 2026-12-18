@@ -18,6 +18,7 @@
 #include "Features/LandRemapping.hpp"
 #include "Features/MediaLocationControllerTweaks.hpp"
 #include "Features/NPCAccuracy.hpp"
+#include "Features/LeveledReferences.hpp"
 #include "JohnnyFixes.hpp"
 #include "JohnnyPluginData.hpp"
 #include "JohnnyRadios.hpp"
@@ -102,6 +103,7 @@ static void __fastcall GameReset(uint32_t aeType) {
 	CameraOverride::Reset();
 	JohnnyEvents::Reset();
 	LandRemapping::Reset();
+	LeveledReferences::Reset();
 
 	bNoHolotapeStopSound = false;
 }

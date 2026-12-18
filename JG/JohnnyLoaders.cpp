@@ -19,6 +19,7 @@
 #ifdef GAME
 #include "JG/Features/EditorIDRestoration.hpp"
 #include "JG/Features/CameraOverlay.hpp"
+#include "JG/Features/LeveledReferences.hpp"
 #include "JG/JohnnySerialization.hpp"
 #include "JG/ScriptUtils.hpp"
 #endif
@@ -164,6 +165,9 @@ namespace JohnnyLoaders {
 			JIPFixes::InitData();
 			JIPFixes::InitLoadHooks();
 			FixedStringsRework::InitJIPHooks();
+#ifdef GAME
+			LeveledReferences::InitJIPHooks();
+#endif
 		}
 
 		JohnnyExtraData::Init(g_dataInterface);

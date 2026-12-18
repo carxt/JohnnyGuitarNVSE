@@ -94,6 +94,8 @@ public:
 
 	uint8_t GetSaveMod(uint8_t aucIndex) const;
 
+	bool ShouldAddChanges(const TESForm* apForm, bool abForce) const;
+
 	bool GetChange(const TESForm* apForm, BGSChangeFlags aFlags) const;
 
 	bool HasReferenceChangedCells(FormID auiFormID) const;

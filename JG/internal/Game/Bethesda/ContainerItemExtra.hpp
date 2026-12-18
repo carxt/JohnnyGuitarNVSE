@@ -18,6 +18,8 @@ public:
 #ifdef GAME
 	void AddToExtraDataList(ExtraDataList* apExtraList, TESHealthForm* apHealth);
 #endif
+
+	bool IsDefault() const;
 };
 
 ASSERT_SIZE(ContainerItemExtra, 0xC);
