@@ -81,7 +81,7 @@ SPEC_NOINLINE bool JGTopicInfoExtra::RemoveCachedResponse(uint32_t auiID) {
 
 JGTopicInfoExtra::CachedResponse::CachedResponse(const TESResponse& arResponse) {
 	eEmotion = arResponse.GetEmotion();
-	iEmotionValue = arResponse.GetEmotionValue();
+	uiEmotionValue = arResponse.GetEmotionValue();
 	bUseEmotion = arResponse.GetUseEmotion();
 	ucResponseID = arResponse.GetResponseID();
 	pSpeakerIdle = arResponse.GetSpeakerIdle();

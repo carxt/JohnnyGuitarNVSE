@@ -17,8 +17,8 @@ public:
 	NVSE_FED_DEFAULTS(JGTopicInfoExtra);
 
 	struct Override {
-		DIALOGUE_EMOTION	eEmotion		: 3; // Values 0 - 7
-		int32_t				iEmotionValue	: 7; // Values 0 - 100
+		DIALOGUE_EMOTION	eEmotion		: 4; // Values 0 - 8
+		uint32_t			uiEmotionValue	: 7; // Values 0 - 100
 		uint32_t			ucFlags			: 8; // UINT8
 		TESIdleForm*		pSpeakerIdle;
 		TESIdleForm*		pListenerIdle;
@@ -27,8 +27,8 @@ public:
 	struct CachedResponse {
 		CachedResponse(const TESResponse& arResponse);
 
-		DIALOGUE_EMOTION	eEmotion		: 3; // Values 0 - 7
-		int32_t				iEmotionValue	: 7; // Values 0 - 100
+		DIALOGUE_EMOTION	eEmotion		: 4; // Values 0 - 8
+		uint32_t			uiEmotionValue	: 7; // Values 0 - 100
 		BOOL				bUseEmotion		: 1; // bool
 		uint32_t			ucResponseID	: 8; // UINT8
 		TESIdleForm*		pSpeakerIdle;

@@ -48,8 +48,8 @@ namespace DialogueResponseOverride {
 						if (kOverride.eEmotion < DIALOGUE_EMOTION::COUNT)
 							pThis->uiEmotionType = kOverride.eEmotion;
 
-						if (kOverride.iEmotionValue > 0)
-							pThis->uiEmotionValue = kOverride.iEmotionValue;
+						if (kOverride.uiEmotionValue <= 100)
+							pThis->uiEmotionValue = kOverride.uiEmotionValue;
 
 						if (pThis->uiEmotionValue && JohnnyGameSettings::iOverrideDialogueEmotionValues.Int() >= 1)
 							pThis->uiEmotionValue = GameSettingCollection::iStandardEmotionValue->Int();
@@ -89,10 +89,10 @@ namespace DialogueResponseOverride {
 		Hooks::Init();
 	}
 
-	bool __fastcall Set(TESTopicInfo* apInfo, uint32_t auiResponseID, DIALOGUE_EMOTION aeEmotion, int32_t aiEmotionValue, TESIdleForm* apSpeakerIdle, TESIdleForm* apListenerIdle, uint32_t auiFlags) {
+	bool __fastcall Set(TESTopicInfo* apInfo, uint32_t auiResponseID, DIALOGUE_EMOTION aeEmotion, uint32_t auiEmotionValue, TESIdleForm* apSpeakerIdle, TESIdleForm* apListenerIdle, uint32_t auiFlags) {
 		NiPointer spExtra = JGTopicInfoExtra::GetOrCreate(apInfo);
 		if (spExtra)
-			return spExtra->SetOverride(auiResponseID, { aeEmotion, aiEmotionValue, auiFlags, apSpeakerIdle, apListenerIdle });
+			return spExtra->SetOverride(auiResponseID, { aeEmotion, auiEmotionValue, auiFlags, apSpeakerIdle, apListenerIdle });
 		return false;
 	}
 
