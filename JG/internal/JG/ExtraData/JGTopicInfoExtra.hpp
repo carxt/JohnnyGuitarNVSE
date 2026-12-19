@@ -38,15 +38,15 @@ public:
 		NiFixedString		strText;
 	};
 
-	virtual uint32_t GetOverrideCount() const;
-	virtual bool GetOverride(uint32_t auiID, Override& arOverride) const;
-	virtual bool SetOverride(uint32_t auiID, const Override& arOverride);
-	virtual bool RemoveOverride(uint32_t auiID);
+	virtual uint32_t __fastcall GetOverrideCount() const;
+	virtual bool __fastcall GetOverride(uint32_t auiID, Override& arOverride) const;
+	virtual bool __fastcall SetOverride(uint32_t auiID, const Override& arOverride);
+	virtual bool __fastcall RemoveOverride(uint32_t auiID);
 
-	virtual uint32_t GetCachedResponseCount() const;
-	virtual bool GetCachedResponse(uint32_t auiID, CachedResponse& arResponse) const;
-	virtual bool SetCachedResponse(uint32_t auiID, const CachedResponse& arResponse);
-	virtual bool RemoveCachedResponse(uint32_t auiID);
+	virtual uint32_t __fastcall GetCachedResponseCount() const;
+	virtual bool __fastcall GetCachedResponse(uint32_t auiID, CachedResponse& arResponse) const;
+	virtual bool __fastcall SetCachedResponse(uint32_t auiID, const CachedResponse& arResponse);
+	virtual bool __fastcall RemoveCachedResponse(uint32_t auiID);
 
 private:
 	std::unique_ptr<std::map<uint32_t, Override>> spOverrides;
