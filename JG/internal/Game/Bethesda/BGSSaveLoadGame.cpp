@@ -101,6 +101,11 @@ uint8_t BGSSaveLoadGame::GetSaveMod(uint8_t aucIndex) const {
 }
 #endif
 
+// GAME - 0x84A620
+bool BGSSaveLoadGame::ShouldAddChanges(const TESForm* apForm, bool abForce) const {
+	return ThisCall<bool>(0x84A620, this, apForm, abForce);
+}
+
 // GAME - 0x84A6D0
 bool BGSSaveLoadGame::GetChange(const TESForm* apForm, BGSChangeFlags aFlags) const {
 	return ThisCall<bool>(0x84A6D0, this, apForm, aFlags);

@@ -130,7 +130,7 @@ public:
 	virtual void			SetFormID(uint32_t auiID, bool abUpdateFile);
 #ifdef EDITOR
 	virtual void			Unk_83();
-	virtual bool			DialogCallback(HWND ahWindow, int, int, int, int*);
+	virtual bool			DialogCallback(HWND ahWindow, UINT unnamedParam2, WPARAM unnamedParam3, LPARAM unnamedParam4, DWORD&);
 	virtual bool			HasAllRequiredDlgItems(HWND ahWindow) const;
 	virtual void			LoadDialog(HWND ahWindow) const;
 	virtual void			Unk_87(HWND ahWindow);
@@ -364,6 +364,26 @@ public:
 	void RemoveUser(TESForm* apUser);
 	uint32_t GetUserCount() const;
 #endif
+
+	static void AddChunk(uint32_t aeChunkID);
+
+	// GAME - 0x485910
+	template<class T>
+		requires (std::integral<T> || std::floating_point<T>)
+	static void AddChunk(uint32_t aeChunkID, const T& arData) {
+		if constexpr (std::is_integral_v<T>) {
+			__AddChunkData(aeChunkID, &arData, sizeof(T));
+		}
+		else {
+			using FloatType = std::conditional_t<std::same_as<T, float>, uint32_t, uint64_t>;
+			FloatType data = std::bit_cast<FloatType>(arData);
+			__AddChunkData(aeChunkID, &data, sizeof(FloatType));
+		}
+	}
+	
+	static void __AddChunkData(uint32_t aeChunkID, const void* apData, uint32_t auiSize);
+
+	static void AddCompileIndex(FormID& arFormID, const TESFile* apFile);
 
 	static TESForm* GetFormByNumericID(FormID auiFormID);
 	static TESForm* GetFormByEditorID(const char* apEDID);

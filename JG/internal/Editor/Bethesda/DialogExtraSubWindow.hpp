@@ -1,8 +1,17 @@
 #pragma once
 
 #include "Bethesda/BSExtraData.hpp"
+#include "Bethesda/BSSimpleList.hpp"
 
-class SubWindow;
+class SubWindow {
+public:
+	BSSimpleList<HWND>	kWindows;
+	HWND				hDialog;
+	HINSTANCE			hInstance;
+	POINT				kPosition;
+	HWND				hCurrentWindow;
+	HWND				hTempParent;
+};
 
 class DialogExtraSubWindow : public BSExtraData {
 public:

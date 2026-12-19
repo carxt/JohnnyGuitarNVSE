@@ -458,6 +458,36 @@ uint32_t TESForm::GetUserCount() const {
 }
 #endif
 
+// GAME - 0x4856D0
+// GECK - 0x4F9AF0
+void TESForm::AddChunk(uint32_t aeChunkID) {
+#ifdef GAME
+	CdeclCall(0x4856D0, aeChunkID);
+#else
+	CdeclCall(0x4F9AF0, aeChunkID);
+#endif
+}
+
+// GAME - 0x485990
+// GECK - 0x4F8290
+void TESForm::__AddChunkData(uint32_t aeChunkID, const void* apData, uint32_t auiSize) {
+#ifdef GAME
+	CdeclCall(0x485990, aeChunkID, apData, auiSize);
+#else
+	CdeclCall(0x4F8290, aeChunkID, apData, auiSize);
+#endif
+}
+
+// GAME - 0x485D50
+// GECK - 0x4F8680
+void TESForm::AddCompileIndex(FormID& arFormID, const TESFile* apFile) {
+#ifdef GAME
+	CdeclCall(0x485D50, &arFormID, apFile);
+#else
+	CdeclCall(0x4F8680, &arFormID, apFile);
+#endif
+}
+
 // GAME - 0x4839C0
 // GECK - 0x4F9620
 TESForm* TESForm::GetFormByNumericID(FormID auiFormID) {

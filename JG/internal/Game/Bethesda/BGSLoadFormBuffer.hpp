@@ -32,6 +32,8 @@ public:
 	TESForm*						pForm;
 	Bitfield<_LoadFormBufferFlags>	uiFlags;
 	BGSChangeFlags					uiOldChangeFlags;
+
+	bool LoadFormID(FormID& arFormID);
 };
 
 ASSERT_SIZE(BGSLoadFormBuffer, 0x30);

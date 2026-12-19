@@ -340,6 +340,8 @@ public:
 #ifdef GAME
 	ScriptLocals* GetScriptLocals() const;
 
+	void InitScript();
+
 	bool RunScript();
 
 	bool HasSaidTopicInfo(TESTopicInfo* apTopicInfo) const;

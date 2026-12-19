@@ -67,6 +67,9 @@ public:
 
 	void CalculateCurrentFormList(uint16_t ausLevel, uint16_t ausCount, TESContainer* apOut, uint32_t aeAllBelowForce);
 	void CalculateCurrentForm(uint16_t ausLevel, TESForm*& apOutForm, uint16_t& asOutCount, ContainerItemExtra*& apOutExtra, bool abRecurse, uint32_t aeAllBelowForce);
+#ifdef GAME
+	void CalculateCurrentFormListForRef(TESObjectREFR* apRef, TESContainer* apOut);
+#endif
 
 	static TESLeveledList* GetFormAsLeveledList(const TESForm* apForm);
 };

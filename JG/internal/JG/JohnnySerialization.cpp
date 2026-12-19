@@ -1,6 +1,7 @@
 #include "JohnnySerialization.hpp"
 #include "Features/ExtraMiscStats.hpp"
 #include "Features/LandRemapping.hpp"
+#include "Features/LeveledReferences.hpp"
 
 #include "Shared/Utils/DebugLog.hpp"
 
@@ -29,8 +30,9 @@ namespace JohnnySerialization {
 #define SERIALIZATION_VERSION 1
 
 	enum RecordIDs {
-		kRecordID_MiscStats = 'JGMS',
-		kRecordID_LandRemap = 'JGLR',
+		kRecordID_MiscStats			= 'JGMS',
+		kRecordID_LandRemap			= 'JGLR',
+		kRecordID_BaseFormChange	= 'JGBC',
 	};
 
 	static void __cdecl SaveGameCallback(void*) {
@@ -42,46 +44,66 @@ namespace JohnnySerialization {
 			_OpenRecord(kRecordID_LandRemap, SERIALIZATION_VERSION);
 			LandRemapping::SerializeData(_WriteRecordData);
 		}
+		if (LeveledReferences::HasDataToSave()) {
+			_OpenRecord(kRecordID_BaseFormChange, SERIALIZATION_VERSION);
+			LeveledReferences::SerializeData(_WriteRecordData);
+		}
 	}
 
-	static void __cdecl LoadGameCallback(void*)
-	{
-		using namespace ExtraMiscStats;
-		uint32_t type, version, length;
-		while (_GetNextRecordInfo(&type, &version, &length)) {
-			if (version > SERIALIZATION_VERSION) {
-				_MESSAGE("NVSE cosave was made with a newer JohnnyGuitar! %04X has version %i Skipping", type, version);
+	static void __cdecl PreLoadGameCallback(void*) {
+		uint32_t uiType, uiVersion, uiLength;
+		while (_GetNextRecordInfo(&uiType, &uiVersion, &uiLength)) {
+			if (uiVersion > SERIALIZATION_VERSION) {
+				_MESSAGE("NVSE cosave was made with a newer JohnnyGuitar! %04X has version %i Skipping", uiType, uiVersion);
 				continue;
 			}
 
-			switch (type) {
-				case kRecordID_MiscStats: 
+			switch (uiType) {
+				case kRecordID_BaseFormChange: 
 				{
-					
-					ExtraMiscStats::DeserializeData(_ReadRecordData);
+					LeveledReferences::DeserializeData(_ReadRecordData);
 					break;
 				}
-				case kRecordID_LandRemap:
-				{
-					LandRemapping::DeserializeData(_ReadRecordData);
+				default:
 					break;
-				}
-				default: {
-					break;
-				}
 			}
 		}
 	}
 
-	void Init(const NVSEInterface* nvse)
-	{
-		NVSESerializationInterface* serialization = (NVSESerializationInterface*)nvse->QueryInterface(kInterface_Serialization);
-		_WriteRecord = serialization->WriteRecord;
-		_WriteRecordData = serialization->WriteRecordData;
-		_GetNextRecordInfo = serialization->GetNextRecordInfo;
-		_ReadRecordData = serialization->ReadRecordData;
-		_ResolveFormID = serialization->ResolveRefID;
-		_OpenRecord = serialization->OpenRecord;
+	static void __cdecl LoadGameCallback(void*) {
+		uint32_t uiType, uiVersion, uiLength;
+		while (_GetNextRecordInfo(&uiType, &uiVersion, &uiLength)) {
+			if (uiVersion > SERIALIZATION_VERSION) {
+				_MESSAGE("NVSE cosave was made with a newer JohnnyGuitar! %04X has version %i Skipping", uiType, uiVersion);
+				continue;
+			}
+
+			switch (uiType) {
+				case kRecordID_MiscStats: 
+				{
+					ExtraMiscStats::DeserializeData(_ReadRecordData);
+					break;
+				}
+				case kRecordID_LandRemap: 
+				{
+					LandRemapping::DeserializeData(_ReadRecordData);
+					break;
+				}
+				default:
+					break;
+			}
+		}
+	}
+
+	void Init(const NVSEInterface* apNVSE) {
+		uint32_t uiHandle = apNVSE->GetPluginHandle();
+		NVSESerializationInterface* pSerialization = static_cast<NVSESerializationInterface*>(apNVSE->QueryInterface(kInterface_Serialization));
+		_WriteRecord = pSerialization->WriteRecord;
+		_WriteRecordData = pSerialization->WriteRecordData;
+		_GetNextRecordInfo = pSerialization->GetNextRecordInfo;
+		_ReadRecordData = pSerialization->ReadRecordData;
+		_ResolveFormID = pSerialization->ResolveRefID;
+		_OpenRecord = pSerialization->OpenRecord;
 		_WriteRecord8 = serialization->WriteRecord8;
 		_WriteRecord16 = serialization->WriteRecord16;
 		_WriteRecord32 = serialization->WriteRecord32;
@@ -93,8 +115,9 @@ namespace JohnnySerialization {
 		_ResolveMod = serialization->ResolveMod;
 		_GetModType = serialization->GetModType;
 
-		serialization->SetLoadCallback(nvse->GetPluginHandle(), LoadGameCallback);
-		serialization->SetSaveCallback(nvse->GetPluginHandle(), SaveGameCallback);
+		pSerialization->SetPreLoadCallback(uiHandle, PreLoadGameCallback);
+		pSerialization->SetLoadCallback(uiHandle, LoadGameCallback);
+		pSerialization->SetSaveCallback(uiHandle, SaveGameCallback);
 	}
 
 }

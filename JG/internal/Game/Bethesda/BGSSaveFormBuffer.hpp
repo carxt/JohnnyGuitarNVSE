@@ -19,6 +19,9 @@ public:
 	BGSChangeFlags GetChangeFlags() const;
 
 	void RemoveChange(uint32_t auiFlags);
+
+	void SaveFormID(FormID auiFormID, uint32_t auiUnused = 0);
+	void SaveFormID(const TESForm* apForm, uint32_t auiUnused = 0);
 };
 
 ASSERT_SIZE(BGSSaveFormBuffer, 0x24);
