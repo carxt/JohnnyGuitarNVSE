@@ -104,16 +104,16 @@ namespace JohnnySerialization {
 		_ReadRecordData = pSerialization->ReadRecordData;
 		_ResolveFormID = pSerialization->ResolveRefID;
 		_OpenRecord = pSerialization->OpenRecord;
-		_WriteRecord8 = serialization->WriteRecord8;
-		_WriteRecord16 = serialization->WriteRecord16;
-		_WriteRecord32 = serialization->WriteRecord32;
-		_WriteRecord64 = serialization->WriteRecord64;
-		_ReadRecord8 = serialization->ReadRecord8;
-		_ReadRecord16 = serialization->ReadRecord16;
-		_ReadRecord32 = serialization->ReadRecord32;
-		_ReadRecord64 = serialization->ReadRecord64;
-		_ResolveMod = serialization->ResolveMod;
-		_GetModType = serialization->GetModType;
+		_WriteRecord8 = pSerialization->WriteRecord8;
+		_WriteRecord16 = pSerialization->WriteRecord16;
+		_WriteRecord32 = pSerialization->WriteRecord32;
+		_WriteRecord64 = pSerialization->WriteRecord64;
+		_ReadRecord8 = pSerialization->ReadRecord8;
+		_ReadRecord16 = pSerialization->ReadRecord16;
+		_ReadRecord32 = pSerialization->ReadRecord32;
+		_ReadRecord64 = pSerialization->ReadRecord64;
+		_ResolveMod = pSerialization->ResolveMod;
+		_GetModType = pSerialization->GetModType;
 
 		pSerialization->SetPreLoadCallback(uiHandle, PreLoadGameCallback);
 		pSerialization->SetLoadCallback(uiHandle, LoadGameCallback);
