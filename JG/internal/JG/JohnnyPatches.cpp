@@ -24,9 +24,9 @@
 #include "Features/NamedSpellLights.hpp"
 #include "Features/NPCAccuracy.hpp"
 #include "Features/WorldToScreen.hpp"
+#include "Features/MorePluginTypes.hpp"
 #include "Fixes/DeathSoundFix.hpp"
 #include "Fixes/RadioSkipOGGWAVPatch.hpp"
-#include "MorePluginTypes.hpp"
 
 #include "Bethesda/GameSettingCollection.hpp"
 #include "Bethesda/PlayerCharacter.hpp"
