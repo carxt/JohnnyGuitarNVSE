@@ -779,6 +779,16 @@ AudioMarkerData* TESObjectREFR::GetAudioMarkerData() const {
 #endif
 }
 
+// GAME - 0x569060
+// GECK - 0x63E420
+MapMarkerData* TESObjectREFR::GetMapMarkerData() const {
+#ifdef GAME
+	return ThisCall<MapMarkerData*>(0x569060, this);
+#else
+	return ThisCall<MapMarkerData*>(0x63E420, this);
+#endif
+}
+
 // GAME - 0x5656D0
 // GECK - 0x63DCC0
 bool TESObjectREFR::HasScript() const {

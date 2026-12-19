@@ -1,4 +1,5 @@
 #include "TESWorldSpace.hpp"
+#include "TESCellCoord.hpp"
 
 // GECK - 0x6666D0
 uint32_t TESWorldSpace::GetCellCount() const {
@@ -584,12 +585,18 @@ bool TESWorldSpace::IsFixedRef(const TESObjectREFR* apRef) {
 }
 #endif
 
+// GAME - 0x587410
+// GECK - 0x665510
+int32_t TESWorldSpace::GetKeyForCellCoord(int16_t asX, int16_t asY) {
+    return TESCellCoord(asX, asY);
+}
+
 // GAME - 0x587440
 // GECK - 0x665520
-uint32_t TESWorldSpace::GetKeyForWorldCoord(NiPoint3& arPoint) {
+int32_t TESWorldSpace::GetKeyForWorldCoord(NiPoint3& arPoint) {
 #ifdef GAME
-    return CdeclCall<uint32_t>(0x587440, &arPoint);
+    return CdeclCall<int32_t>(0x587440, &arPoint);
 #else
-    return CdeclCall<uint32_t>(0x665520, &arPoint);
+    return CdeclCall<int32_t>(0x665520, &arPoint);
 #endif
 }

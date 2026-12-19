@@ -498,12 +498,6 @@ BSPortalGraph* TESObjectCELL::GetPortalGraph() const {
     return spPortalGraph.m_pObject;
 }
 
-// GAME - 0x587410
-// GECK - 0x665510
-uint32_t TESObjectCELL::GetCoord(int16_t x, int16_t y) {
-    return (int32_t(x) << 16) | uint16_t(y);
-}
-
 // GAME - 0x544C30
 // GECK - 0x625A70
 int32_t TESObjectCELL::GetDataX() const {

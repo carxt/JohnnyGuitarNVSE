@@ -42,6 +42,7 @@
 #include "JG/Features/BarterFilter.hpp"
 #include "JG/Features/ExternalEmittanceOnBases.hpp"
 #include "JG/Features/LandRemapping.hpp"
+#include "JG/Features/LODSwapping.hpp"
 #include "JG/JohnnyExtraData.hpp"
 #include "JG/JGSetList.hpp"
 #include "JG/TaskQueue.hpp"
@@ -56,6 +57,24 @@ extern _InventoryReferenceGetForRefID InventoryRefGetForID;
 
 float(*GetWeaponDPS)(ActorValueOwner* avOwner, TESObjectWEAP* weapon, float condition, uint8_t arg4, ItemChange* entry, uint8_t arg6, uint8_t arg7, int arg8, float arg9, float arg10, uint8_t arg11, uint8_t arg12, TESForm* ammo) =
 (float(*)(ActorValueOwner*, TESObjectWEAP*, float, uint8_t, ItemChange*, uint8_t, uint8_t, int, float, float, uint8_t, uint8_t, TESForm*))0x645380;
+
+namespace {
+	bool __fastcall ValidateWorldCoordinates(const TESWorldSpace* apWorld, int32_t aiX, int32_t aiY) {
+		if (apWorld) {
+			const int32_t iWorldMinX = int32_t(apWorld->kMinCoords.x) >> 12;
+			const int32_t iWorldMinY = int32_t(apWorld->kMinCoords.y) >> 12;
+
+			const int32_t iWorldMaxX = int32_t(apWorld->kMaxCoords.x) >> 12;
+			const int32_t iWorldMaxY = int32_t(apWorld->kMaxCoords.y) >> 12;
+			return aiX <= iWorldMaxX && aiY <= iWorldMaxY && aiX >= iWorldMinX && aiY >= iWorldMinY;
+		}
+		else {
+			constexpr int32_t iMax = 32767;
+			constexpr int32_t iMin = -32768;
+			return aiX <= iMax && aiY <= iMax && aiX >= iMin && aiY >= iMin;
+		}
+	}
+}
 
 SCRIPT_FN_EXECUTE(RemoveNoteQuest) {
 	arResult.Reset();
@@ -2755,21 +2774,7 @@ SCRIPT_FN_EXECUTE(RemapLand) {
 	TESWorldSpace* pWorld = nullptr;
 	int32_t iGridX = INT32_MAX, iGridY = INT32_MAX;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &uiLandID, &pWorld, &iGridX, &iGridY)) {
-		bool bValidCoord;
-		if (pWorld) {
-			const int32_t iWorldMinX = int32_t(pWorld->kMinCoords.x) >> 12;
-			const int32_t iWorldMinY = int32_t(pWorld->kMinCoords.y) >> 12;
-
-			const int32_t iWorldMaxX = int32_t(pWorld->kMaxCoords.x) >> 12;
-			const int32_t iWorldMaxY = int32_t(pWorld->kMaxCoords.y) >> 12;
-			bValidCoord = iGridX <= iWorldMaxX && iGridY <= iWorldMaxY && iGridX >= iWorldMinX && iGridY >= iWorldMinY;
-		}
-		else {
-			constexpr int32_t iMax =  32767;
-			constexpr int32_t iMin = -32768;
-			bValidCoord = iGridX <= iMax && iGridY <= iMax && iGridX >= iMin && iGridY >= iMin;
-		}
-
+		const bool bValidCoord = ValidateWorldCoordinates(pWorld, iGridX, iGridY);
 		if (pWorld && !bValidCoord) {
 			if (Script::GetConsoleOuput())
 				Interface::PrintLine("RemapLand >> You must provide valid cell coordinates");
@@ -3484,6 +3489,18 @@ SCRIPT_FN_EXECUTE(SetAddonNodeSound) {
 			pAddonNode->SetSound(pNewSound);
 			arResult.dVal = 1;
 		}
+	}
+	return true;
+}
+
+SCRIPT_FN_EXECUTE(SwapLandscapeLOD) {
+	arResult.Reset();
+	TESWorldSpace* pWorld = nullptr;
+	int32_t iCellX = INT32_MAX;
+	int32_t iCellY = INT32_MAX;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pWorld, &iCellX, &iCellY) && pWorld && IS_FORM_TYPE(pWorld, TESWorldSpace)) {
+		if (ValidateWorldCoordinates(pWorld, iCellX, iCellY))
+			arResult.dVal = LODSwapping::AddCell(pWorld, iCellX, iCellY, 1);		
 	}
 	return true;
 }

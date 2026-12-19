@@ -177,12 +177,13 @@ public:
 			PERSISTENT_CELL			= 1u << 10, // TESObjectCELL
 			DISPLAY_ON_MAIN_MENU	= 1u << 10, // TESLoadScreen
 			DISABLED				= 1u << 11, // TESObjectREFR, NavMesh
-
+			IGNORED					= 1u << 12, // TESForm (TESFile)
 			EMPTY					= 1u << 13, // TESFlora
 			RESET_DESTRUCT			= 1u << 13, // BGSDestructibleObjectForm
 			NO_VOICE_FILTER			= 1u << 13, // BGSTalkingActivator
 			HAS_RESULTS				= 1u << 13, // TESTopicInfo, TESTopic
 			TEMPORARY				= 1u << 14, // TESForm
+			PARTIAL					= 1u << 14, // TESForm (TESFile)
 			VISIBLE_DISTANT			= 1u << 15, // TESForm
 			RANDOM_ANIM_START		= 1u << 16, // TESObjectACTI, TESObjectLIGH, TESObjectCONT, TESObjectDOOR, TESFurniture, BGSTalkingActivator, BGSTerminal, BGSMovableStatic
 			HIGH_PRIORITY_LOD		= 1u << 16, // TESObjectREFR
@@ -202,6 +203,9 @@ public:
 			STILL_LOADING			= 1u << 21, // TESForm
 			BEING_DROPPED			= 1u << 22, // TESOBjectREFR
 			DESTROYED				= 1u << 23, // TESObjectREFR
+#if USE_JIP_CHANGES
+			NO_HAVOK_SAVE			= 1u << 23, // TESObjectCELL
+#endif
 			DESTRUCTIBLE			= 1u << 24, // TESObjectREFR
 			OBSTACLE				= 1u << 25, // TESBoundObject
 			NO_AI_ACQUIRE			= 1u << 25, // TESObjectREFR
@@ -214,7 +218,10 @@ public:
 			CHILD_CAN_USE			= 1u << 29, // TESObjectACTI, TESFurniture, BGSIdleMarker
 			REFRACTED_BY_AUTO_WATER = 1u << 29, // TESObjectREFR
 			CONTINUOUS_BROADCAST	= 1u << 30, // BGSTalkingActivator
-			NAVMESH_GEN_GROUND		= 1u << 30, // GECK - TESObjectREFR, TESObjectACTI, TESObjectCONT, BGSStaticCollection 
+			NAVMESH_GEN_GROUND		= 1u << 30, // GECK - TESObjectREFR, TESObjectACTI, TESObjectCONT, BGSStaticCollection
+#if USE_RTM_CHANGES
+			PAUSED_IN_MENU_MODE		= 1u << 30, // EffectSetting
+#endif
 
 			TAKEN = DELETED | ALTERED,
 		};

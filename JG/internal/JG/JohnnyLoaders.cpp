@@ -17,8 +17,9 @@
 #include "JG/Features/ThreadLocalMemPoolToggle.hpp"
 #include "JG/Features/FixedStringsRework.hpp"
 #ifdef GAME
-#include "JG/Features/EditorIDRestoration.hpp"
 #include "JG/Features/CameraOverlay.hpp"
+#include "JG/Features/EditorIDRestoration.hpp"
+#include "JG/Features/LODSwapping.hpp"
 #include "JG/Features/LeveledReferences.hpp"
 #include "JG/JohnnySerialization.hpp"
 #include "JG/ScriptUtils.hpp"
@@ -182,6 +183,9 @@ namespace JohnnyLoaders {
 	void OnPostPostLoad() {
 		if (JohnnyPatches::bFixJIP) {
 			JIPFixes::InitCommandHooks();
+#ifdef GAME
+			LODSwapping::InitJIPHooks();
+#endif
 		}
 		JohnnyPatches::PostPostLoadInit();
 #ifdef GAME

@@ -22,6 +22,7 @@
 #ifdef GAME
 #define USE_JIP_CHANGES 1
 #define USE_TWEAKS_CHANGES 1
+#define USE_RTM_CHANGES 1
 #endif
 #define USE_JG_CHANGES 1
 #define USE_MLF_CHANGES 1

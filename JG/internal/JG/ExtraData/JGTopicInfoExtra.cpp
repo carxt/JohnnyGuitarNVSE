@@ -3,11 +3,11 @@
 #include "Bethesda/TESResponse.hpp"
 #include <Bethesda/AutoMemContext.hpp>
 
-uint32_t JGTopicInfoExtra::GetOverrideCount() const {
+SPEC_NOINLINE uint32_t __fastcall JGTopicInfoExtra::GetOverrideCount() const {
 	return spOverrides ? spOverrides->size() : 0;
 }
 
-bool JGTopicInfoExtra::GetOverride(uint32_t auiID, Override& arOverride) const {
+SPEC_NOINLINE bool __fastcall JGTopicInfoExtra::GetOverride(uint32_t auiID, Override& arOverride) const {
 	if (!spOverrides)
 		return false;
 
@@ -19,21 +19,21 @@ bool JGTopicInfoExtra::GetOverride(uint32_t auiID, Override& arOverride) const {
 	return true;
 }
 
-bool JGTopicInfoExtra::SetOverride(uint32_t auiID, const Override& arOverride) {
+SPEC_NOINLINE bool __fastcall JGTopicInfoExtra::SetOverride(uint32_t auiID, const Override& arOverride) {
 	if (!spOverrides)
 		spOverrides = std::make_unique<std::map<uint32_t, Override>>();
 
-	spOverrides->emplace(auiID, arOverride);
+	spOverrides->insert_or_assign(auiID, arOverride);
 	return true;
 }
 
-bool JGTopicInfoExtra::RemoveOverride(uint32_t auiID) {
-	if (!spOverrides)
+SPEC_NOINLINE bool __fastcall JGTopicInfoExtra::RemoveOverride(uint32_t auiID) {
+	if (spOverrides)
 		spOverrides->erase(auiID);
 	return true;
 }
 
-uint32_t JGTopicInfoExtra::GetCachedResponseCount() const {
+SPEC_NOINLINE uint32_t __fastcall JGTopicInfoExtra::GetCachedResponseCount() const {
 #if JG_USE_RESPONSE_CACHE
 	if (spCachedResponses)
 		return spCachedResponses->size();
@@ -41,7 +41,7 @@ uint32_t JGTopicInfoExtra::GetCachedResponseCount() const {
 	return 0;
 }
 
-bool JGTopicInfoExtra::GetCachedResponse(uint32_t auiID, CachedResponse& arResponse) const {
+SPEC_NOINLINE bool __fastcall JGTopicInfoExtra::GetCachedResponse(uint32_t auiID, CachedResponse& arResponse) const {
 #if JG_USE_RESPONSE_CACHE
 	if (!spCachedResponses)
 		return false;
@@ -57,19 +57,19 @@ bool JGTopicInfoExtra::GetCachedResponse(uint32_t auiID, CachedResponse& arRespo
 #endif
 }
 
-bool JGTopicInfoExtra::SetCachedResponse(uint32_t auiID, const CachedResponse& arResponse) {
+SPEC_NOINLINE bool __fastcall JGTopicInfoExtra::SetCachedResponse(uint32_t auiID, const CachedResponse& arResponse) {
 #if JG_USE_RESPONSE_CACHE
 	if (!spCachedResponses)
 		spCachedResponses = std::make_unique<std::map<uint32_t, CachedResponse>>();
 
-	spCachedResponses->emplace(auiID, arResponse);
+	spCachedResponses->insert_or_assign(auiID, arResponse);
 	return true;
 #else
 	return false;
 #endif
 }
 
-bool JGTopicInfoExtra::RemoveCachedResponse(uint32_t auiID) {
+SPEC_NOINLINE bool __fastcall JGTopicInfoExtra::RemoveCachedResponse(uint32_t auiID) {
 #if JG_USE_RESPONSE_CACHE
 	if (!spCachedResponses)
 		spCachedResponses->erase(auiID);
@@ -81,7 +81,7 @@ bool JGTopicInfoExtra::RemoveCachedResponse(uint32_t auiID) {
 
 JGTopicInfoExtra::CachedResponse::CachedResponse(const TESResponse& arResponse) {
 	eEmotion = arResponse.GetEmotion();
-	iEmotionValue = arResponse.GetEmotionValue();
+	uiEmotionValue = arResponse.GetEmotionValue();
 	bUseEmotion = arResponse.GetUseEmotion();
 	ucResponseID = arResponse.GetResponseID();
 	pSpeakerIdle = arResponse.GetSpeakerIdle();
