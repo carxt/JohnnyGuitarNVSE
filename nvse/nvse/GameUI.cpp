@@ -115,3 +115,8 @@ void MapMenu::StopHolotape()
 	*(uint8_t*)0x11DCFA4 = false;
 	ThisCall(0x775670, HUDMainMenu::GetSingleton()); // ClearSubtitlesString
 }
+
+// GAME - 0x79B8E0
+void MapMenu::UpdateQuests() {
+	ThisCall(0x79B8E0, this);
+}

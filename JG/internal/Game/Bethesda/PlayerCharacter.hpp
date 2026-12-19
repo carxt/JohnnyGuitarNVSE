@@ -380,6 +380,7 @@ public:
 	bool IsPlayerFollower(Actor* apActor);
 
 	void SetPlayerMapMarker(NiPoint3 akLocation, TESForm* apSpace);
+	TESObjectREFR* GetPlayerMarkerTrackingRef() const;
 	void RemovePlayerMapMarker();
 
 	void ResetKillCam(KILL_CAM_TYPE aeOldType, bool abForce);

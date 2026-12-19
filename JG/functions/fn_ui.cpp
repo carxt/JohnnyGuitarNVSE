@@ -18,71 +18,50 @@
 #include "Shared/Utils/StackObject.hpp"
 #include "Shared/BSMemory/BSMemoryUtils.hpp"
 
-#include <vector>
-
 extern InventoryRef* (*InventoryRefGetForID)(FormID refID);
 
-SCRIPT_FN_EXECUTE(DumpQuestObjectiveList) { //Does not update Tweaks.
-	if (PlayerCharacter::GetSingleton()) {
-		auto pIter = PlayerCharacter::GetSingleton()->kQuestObjectives.GetHead();
-		while (pIter && !pIter->IsEmpty()) {
-			BGSQuestObjective* pObjective = pIter->GetItem();
-			pIter = pIter->GetNext();
-			if (pObjective)
-				Interface::PrintLine("objective %s from quest %s", pObjective->GetDisplayText(), pObjective->GetOwner()->GetEditorName());
-		}
+SCRIPT_FN_EXECUTE(DumpQuestObjectiveList) { // Does not update Tweaks.
+	auto pIter = PlayerCharacter::GetSingleton()->kQuestObjectives.GetHead();
+	while (pIter && !pIter->IsEmpty()) {
+		BGSQuestObjective* pObjective = pIter->GetItem();
+		pIter = pIter->GetNext();
+		if (pObjective)
+			Interface::PrintLine("Objective \"%s\" from Quest \"%s\"", pObjective->GetDisplayText(), pObjective->GetOwner()->GetEditorName());
 	}
-
 	return true;
 }
 
 SCRIPT_FN_EXECUTE(PushUIQuestToTop) {
 	TESQuest* pQuest = nullptr;
 	arResult.Reset();
-	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &pQuest) || !PlayerCharacter::GetSingleton())
-		return true;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pQuest) && pQuest && IS_FORM_TYPE(pQuest, TESQuest)) {
+		auto pHead = &PlayerCharacter::GetSingleton()->kQuestObjectives;
+		if (pHead->IsEmpty())
+			return true;
 
-	auto& kList = PlayerCharacter::GetSingleton()->kQuestObjectives;
-	if (kList.IsEmpty())
-		return true;
-
-	BSScrapVector<BGSQuestObjective*> kMatching;
-	BSScrapVector<BGSQuestObjective*> kOthers;
-
-	auto node = kList.GetHead();
-	while (node && !node->IsEmpty()) {
-		if (node->GetItem()) {
-			if (node->GetItem()->GetOwner() == pQuest)
-				kMatching.push_back(node->GetItem());
-			else
-				kOthers.push_back(node->GetItem());
+		// TODO: Check if you can have multiple objectives per quest. I think not?
+		bool bMoved = false;
+		auto pIter = pHead;
+		while (pIter && !pIter->IsEmpty()) {
+			BGSQuestObjective* pObjective = pIter->GetItem();
+			if (pObjective && pObjective->GetOwner() == pQuest && pIter != pHead) {
+				pHead->AddHead(pObjective);
+				pIter->RemoveHead();
+				bMoved = true;
+			}
+			else {
+				pIter = pIter->GetNext();
+			}
 		}
-		node = node->GetNext();
+
+		if (bMoved && Interface::IsMenuIDVisible(Interface::MenuID::PipboyData, 0)) {
+			MapMenu* pMapMenu = MapMenu::GetSingleton();
+			if (pMapMenu && pMapMenu->currentTab == 34)
+				pMapMenu->UpdateQuests();
+		}
+
+		arResult.dVal = 1;
 	}
-
-	if (kMatching.empty())
-		return true;
-
-	node = kList.GetHead();
-	while (node->GetNext()) {
-		auto next = node->GetNext();
-		node->SetNext(next->GetNext());
-		BSMemory::free(next);
-	}
-
-	node->SetItem(kMatching[0]);
-	for (size_t i = 1; i < kMatching.size(); i++)
-		kList.AddTail(kMatching[i]);
-	for (auto obj : kOthers)
-		kList.AddTail(obj);
-
-	MapMenu* pMapMenu = MapMenu::GetSingleton();
-	if (pMapMenu) {
-		pMapMenu->questList.RemoveAll();
-		pMapMenu->questList.usNextIndex = 0;
-	}
-
-	arResult.dVal = 1;
 	return true;
 }
 
@@ -172,37 +151,43 @@ SCRIPT_FN_EXECUTE(GetCustomReputationChangeIcon) {
 	return true;
 }
 
-SCRIPT_FN_EXECUTE(GetSystemColorAlt) {
-	arResult.Reset();
-	ScriptVar* rOut, * gOut, * bOut;
-	uint32_t type;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &type, &rOut, &gOut, &bOut) && type > 0 && type <= 5) {
-		SystemColorManager* colorMgr = SystemColorManager::GetSingleton();
-		uint32_t color = (colorMgr->GetColor(type) >> 0x8);
-		bOut->data = color & 0xFF;
-		gOut->data = (color >> 8) & 0xFF;
-		rOut->data = (color >> 16) & 0xFF;
-		if (Script::GetConsoleOuput()) Interface::PrintLine("GetSystemColor %d >> %d %d %d", type, rOut->data, gOut->data, bOut->data);
-	}
-	return true;
-}
 SCRIPT_FN_EXECUTE(GetSystemColor) {
-	uint32_t type;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &type) && type > 0 && type <= 5) {
-		SystemColorManager* colorMgr = SystemColorManager::GetSingleton();
-		uint32_t color = (colorMgr->GetColor(type) >> 0x8);
-		arResult.dVal = color;
-		if (Script::GetConsoleOuput()) Interface::PrintLine("GetSystemColor %d >> 0x%X", type, color);
+	arResult.Reset();
+	uint32_t eType = 0;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &eType) && eType > 0 && eType <= 5) {
+		const SystemColorManager* pColorMgr = SystemColorManager::GetSingleton();
+		uint32_t uiColor = (pColorMgr->GetColor(eType) >> 0x8);
+		arResult.dVal = uiColor;
+		if (Script::GetConsoleOuput())
+			Interface::PrintLine("GetSystemColor %d >> 0x%X", eType, uiColor);
 	}
 	return true;
 };
 
-SCRIPT_FN_EXECUTE(QueueObjectiveText) {
-	char text[MAX_PATH] = {};
-	uint32_t isCompleted, allowDisplayMultiple;
+SCRIPT_FN_EXECUTE(GetSystemColorAlt) {
 	arResult.Reset();
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &text, &isCompleted, &allowDisplayMultiple)) {
-		CdeclCall(0x77A5B0, text, isCompleted, allowDisplayMultiple == 0);
+	ScriptVar* pRed = nullptr;
+	ScriptVar* pGreen = nullptr;
+	ScriptVar* pBlue = nullptr;
+	uint32_t eType = 0;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &eType, &pRed, &pGreen, &pBlue) && eType > 0 && eType <= 5) {
+		const  SystemColorManager* pColorMgr = SystemColorManager::GetSingleton();
+		uint32_t uiColor = (pColorMgr->GetColor(eType) >> 0x8);
+		pBlue->data		= uiColor & 0xFF;
+		pGreen->data	= (uiColor >> 8) & 0xFF;
+		pRed->data		= (uiColor >> 16) & 0xFF;
+		if (Script::GetConsoleOuput()) Interface::PrintLine("GetSystemColor %d >> %d %d %d", eType, pRed->data, pGreen->data, pRed->data);
+	}
+	return true;
+}
+
+SCRIPT_FN_EXECUTE(QueueObjectiveText) {
+	arResult.Reset();
+	char cText[MAX_PATH] = {};
+	BOOL bCompleted = FALSE;
+	BOOL bAllowMultiple = FALSE;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cText, &bCompleted, &bAllowMultiple)) {
+		HUDMainMenu::ShowQuestObjective(cText, bCompleted, bAllowMultiple == FALSE);
 		arResult.dVal = 1;
 	}
 	return true;
@@ -219,19 +204,22 @@ SCRIPT_FN_EXECUTE(QueueCinematicText) {
 		kJustifyCenter,
 		kJustifyRight
 	};
-
-	char title[MAX_PATH], subtitle[MAX_PATH], soundEdid[MAX_PATH] = {};
-	*soundEdid = '\0';
-	uint32_t queuePriority = kPriorityAppend;
-	uint32_t justification = kJustifyLeft;
-	int titleFont = -1, subTitleFont = -1;
 	arResult.Reset();
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &title, &subtitle, &soundEdid, &queuePriority, &justification, &titleFont, &subTitleFont)) {
-		if (justification > kJustifyRight) justification = kJustifyRight;
+	char cTitle[MAX_PATH] = {};
+	char cSubtitle[MAX_PATH] = {};
+	char cSoundEDID[MAX_PATH] = {};
+	uint32_t eQueuePriority = kPriorityAppend;
+	uint32_t eJustification = kJustifyLeft;
+	int32_t iTitleFont = -1;
+	int32_t iSubTitleFont = -1;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cTitle, &cSubtitle, &cSoundEDID, &eQueuePriority, &eJustification, &iTitleFont, &iSubTitleFont)) {
+		if (eJustification > kJustifyRight) 
+			eJustification = kJustifyRight;
 
-		if (queuePriority == kPriorityClearQueueShowNow) CdeclCall(0x77F500); // HUDMainMenu::HideQuestLocationText
+		if (eQueuePriority == kPriorityClearQueueShowNow) 
+			HUDMainMenu::GetSingleton()->KillQuestName();
 
-		CdeclCall(0x76B960, title, subtitle, queuePriority == kPriorityAppend, justification, titleFont, subTitleFont, soundEdid); // QuestUpdateManager::SetCustomQuestText
+		CdeclCall(0x76B960, cTitle, cSubtitle, eQueuePriority == kPriorityAppend, eJustification, iTitleFont, iSubTitleFont, cSoundEDID); // QuestUpdateManager::SetCustomQuestText
 		arResult.dVal = 1;
 	}
 	return true;
@@ -256,10 +244,9 @@ SCRIPT_FN_EXECUTE(SetBipedIconPathAlt) {
 
 SCRIPT_FN_EXECUTE(GetCustomMapMarker) {
 	arResult.Reset();
-	TESObjectREFR* markerRef = ThisCall<TESObjectREFR*>(0x77A400, PlayerCharacter::GetSingleton());
-	if (markerRef) {
-		arResult.SetForm(markerRef);
-	}
+	TESObjectREFR* pMarkerRef = PlayerCharacter::GetSingleton()->GetPlayerMarkerTrackingRef();
+	if (pMarkerRef)
+		arResult.SetForm(pMarkerRef);
 	return true;
 }
 
@@ -330,33 +317,34 @@ SCRIPT_FN_EXECUTE(GetCustomMapMarkerIcon) {
 
 SCRIPT_FN_EXECUTE(GetSleepWaitMenuState) {
 	arResult.Reset();
-	SleepWaitMenu* swMenu = SleepWaitMenu::Get();
-	if (!swMenu) return true;
-	arResult.dVal = DWORD(swMenu->isRest) + 1;
-	if (Script::GetConsoleOuput()) Interface::PrintLine("GetSleepWaitMenuState >> %.f", arResult);
+	SleepWaitMenu* pMenu = SleepWaitMenu::Get();
+	if (pMenu) {
+		arResult.dVal = DWORD(pMenu->isRest) + 1;
+		if (Script::GetConsoleOuput())
+			Interface::PrintLine("GetSleepWaitMenuState >> %.f", arResult);
+	}
 	return true;
 }
 
 SCRIPT_FN_EXECUTE(SetHUDVisibilityOverride) {
-	uint32_t visFlags = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &visFlags)) {
-		HUDMainMenu* hud = HUDMainMenu::GetSingleton();
-		if (hud) {
-			hud->visibilityOverrides = visFlags;
-			CdeclCall(0x771700, HUDMainMenu::kHUDState_RECALCULATE);
+	arResult.Reset();
+	uint32_t uiFlags = 0;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &uiFlags)) {
+		HUDMainMenu* pMenu = HUDMainMenu::GetSingleton();
+		if (pMenu) [[likely]] {
+			pMenu->visibilityOverrides = uiFlags;
+			HUDMainMenu::SetMenuMode(HUDMainMenu::kHUDState_RECALCULATE);
 			arResult.dVal = 1;
 		}
 	}
-
 	return true;
 }
 
 SCRIPT_FN_EXECUTE(GetHUDVisibilityOverride) {
 	arResult.Reset();
-	HUDMainMenu* hud = HUDMainMenu::GetSingleton();
-	if (hud) {
-		arResult.dVal = hud->visibilityOverrides;
-	}
+	const HUDMainMenu* pMenu = HUDMainMenu::GetSingleton();
+	if (pMenu) [[likely]]
+		arResult.dVal = pMenu->visibilityOverrides;
 	return true;
 }
 
@@ -376,35 +364,40 @@ SCRIPT_FN_EXECUTE(IsMenuPaused) {
 	return SCRIPT_FN_CONDITION_NAME(IsMenuPaused)(apCallerRef, uiMenuID, nullptr, arResult);
 }
 
-float CalculateRepairedHealth(ItemChange* target, ItemChange* repairItem) {
-	if (!target || !repairItem) return 0.0f;
-	float targetHealth = target->GetItemHealth(true);
-	float repairItemHealth = repairItem->GetItemHealth(true);
-	int repairSkill = PlayerCharacter::GetSingleton()->GetActorValueI(ActorValue::Index::REPAIR);
-	int outParam = -1;
-	double dResult = CdeclCall<double>(0x648090, repairSkill, targetHealth, repairItemHealth, &outParam);
-	return (float)(dResult / 100.0);
+float CalculateRepairedHealth(ItemChange* apTarget, ItemChange* apRepairItem) {
+	if (!apTarget || !apRepairItem) 
+		return 0.f;
+
+	float fTargetHealth = apTarget->GetItemHealth(true);
+	float fRepairItemHealth = apRepairItem->GetItemHealth(true);
+	int32_t iRepairSkill = PlayerCharacter::GetSingleton()->GetActorValueI(ActorValue::Index::REPAIR);
+	int32_t outParam = -1;
+	double dResult = CdeclCall<double>(0x648090, iRepairSkill, fTargetHealth, fRepairItemHealth, &outParam);
+	return dResult * 0.01f;
 }
 
 SCRIPT_FN_EXECUTE(UpdateRepairMenu) {
 	arResult.Reset();
-	RepairMenu* rm = *(RepairMenu**)0x11DA75C;
-	if (!rm) return true;
-	ItemChange* target = *(ItemChange**)0x11DA760;
-	if (!target) return true;
-	auto iter = rm->repairItems.GetHead();
-	if (!iter) return true;
-	do {
-		auto listItem = iter->GetItem();
-		if (listItem && listItem->pTile && listItem->tData) {
-			float repairedHealth = CalculateRepairedHealth(target, listItem->tData);
-			listItem->pTile->SetFloat(TILE_TRAIT::USER0, repairedHealth);
+	RepairMenu* pMenu = RepairMenu::GetSingleton();
+	if (!pMenu) 
+		return true;
+	
+	ItemChange* pBrokenItem = RepairMenu::pBrokenItem;
+	if (!pBrokenItem) 
+		return true;
+	
+	auto pIter = pMenu->repairItems.GetHead();
+	while (pIter && !pIter->IsEmpty()) {
+		auto pListItem = pIter->GetItem();
+		pIter = pIter->GetNext();
+		if (pListItem && pListItem->pTile && pListItem->tData) {
+			float fRepairedHealth = CalculateRepairedHealth(pBrokenItem, pListItem->tData);
+			pListItem->pTile->SetFloat(TILE_TRAIT::USER0, fRepairedHealth);
 		}
-	} while ((iter = iter->GetNext()));
+	}
 	arResult.dVal = 1;
 	return true;
 }
-
 
 SCRIPT_FN_EXECUTE(SetWeaponScopeUIModel) {
 	TESForm* pScopeForm = nullptr;
@@ -413,7 +406,6 @@ SCRIPT_FN_EXECUTE(SetWeaponScopeUIModel) {
 		if (pScopeForm && pScopeForm->GetFormType() == FORM_TYPE::TESObjectWEAP) {
 			TESModel* pModel = static_cast<TESObjectWEAP*>(pScopeForm)->GetScopeModel();
 			Interface::InitGunScope(pModel);
-
 		}
 		else if (cScopePath[0] && FileFinder::Locate(cScopePath, nullptr, FileFinder::LookInFlags::SKIP_NONE, ARCHIVE_TYPE::MESHES)) {
 			StackObject<TESModel, 0x488F50, 0x489070> kScopeModel;
@@ -440,15 +432,14 @@ SCRIPT_FN_EXECUTE(ClearWeaponScopeUIModel) {
 	return true;
 }
 
-
 SCRIPT_FN_EXECUTE(GetMenuItemListIndex) {
 	arResult.dVal = -1;
-
-	if (!InterfaceManager::GetSingleton())
-		return true;
-
 	BOOL bRightSide = FALSE;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &bRightSide)) {
+		InventoryRef* pInvRef = InventoryRefGetForID(apCallerRef->GetFormID());
+		if (!pInvRef)
+			return true;
+
 		// Find listbox
 		const ListBox<ItemChange*>* pListBox = nullptr;
 		switch (Interface::GetTopMenuID()) {
@@ -476,58 +467,51 @@ SCRIPT_FN_EXECUTE(GetMenuItemListIndex) {
 				pListBox = &RepairServicesMenu::GetSingleton()->itemList;
 				break;
 			default:
-				return true;
+				break;
 		}
 
 		if (!pListBox)
 			return true;
 
-		InventoryRef* pInvRef = InventoryRefGetForID(apCallerRef->GetFormID());
-		if (!pInvRef)
-			return true;
-
+		AutoTileLock kTileLock;
 		for (auto pIter = pListBox->GetHead(); pIter && !pIter->IsEmpty(); pIter = pIter->GetNext()) {
 			auto pItem = pIter->GetItem();
+			if (!pItem || !pItem->pTile || !pItem->tData)
+				continue;
 
-			if (pItem && pItem->pTile && pItem->tData) {
-				const ItemChange* pItemChange = pItem->tData;
+			const ItemChange* pItemChange = pItem->tData;
+			if (pItemChange->pObject != pInvRef->pForm)
+				continue;
 
-				if (pItemChange->pObject != pInvRef->pForm)
-					continue;
-
-				bool bMatched = false;
-
-				// Does extra data match
-				if (pInvRef->pExtraDataList) {
-					if (pItemChange->pExtraLists && pItemChange->pExtraLists->IsInList(pInvRef->pExtraDataList))
-						bMatched = true;
-				}
-
-				// No extra data
-				else if (!pItemChange->pExtraLists || pItemChange->pExtraLists->IsEmpty())
+			bool bMatched = false;
+			if (pInvRef->pExtraDataList) {
+				if (pItemChange->pExtraLists && pItemChange->pExtraLists->IsInList(pInvRef->pExtraDataList))
 					bMatched = true;
+			}
+			else if (!pItemChange->pExtraLists || pItemChange->pExtraLists->IsEmpty()) {
+				bMatched = true;
+			}
 
-				// Find matching tile index
-				if (!bMatched)
-					continue;
+			// Find matching tile index
+			if (!bMatched)
+				continue;
 
-				const Tile* pEntryTile = pItem->pTile;
-				const Tile* pParent = pEntryTile->GetParent();
-				if (!pParent) [[unlikely]]
-					continue;
+			const Tile* pEntryTile = pItem->pTile;
+			const Tile* pParent = pEntryTile->GetParent();
+			if (!pParent) [[unlikely]]
+				continue;
 
-				auto kIter = pParent->kChildren.GetHeadPos();
-				uint32_t uiIndex = 0;
-				while (kIter) {
-					Tile* pChild = pParent->kChildren.GetNext(kIter);
-					if (pChild == pEntryTile) {
-						arResult.dVal = uiIndex;
-						if (Script::GetConsoleOuput())
-							Interface::PrintLine("GetMenuItemListIndex >> %d", uiIndex);
-						return true;
-					}
-					++uiIndex;
+			uint32_t uiIndex = 0;
+			auto kIter = pParent->kChildren.GetHeadPos();
+			while (kIter) {
+				const Tile* pChild = pParent->kChildren.GetNext(kIter);
+				if (pChild == pEntryTile) {
+					arResult.dVal = uiIndex;
+					if (Script::GetConsoleOuput())
+						Interface::PrintLine("GetMenuItemListIndex >> %d", uiIndex);
+					return true;
 				}
+				++uiIndex;
 			}
 		}
 	}
@@ -536,17 +520,12 @@ SCRIPT_FN_EXECUTE(GetMenuItemListIndex) {
 
 SCRIPT_FN_EXECUTE(SelectMenuItemListIndex) {
 	arResult.Reset();
-
-	if (!InterfaceManager::GetSingleton())
-		return true;
-
 	uint32_t uiTileIndex = 0;
 	BOOL bRightSide = FALSE;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &uiTileIndex, &bRightSide)) {
 		// Find listbox
 		ListBox<ItemChange*>* pListBox = nullptr;
-		switch (Interface::GetTopMenuID())
-		{
+		switch (Interface::GetTopMenuID()) {
 			case Interface::MenuID::MainFour:
 				{
 					if (Menu::IsMenuVisible(Interface::MenuID::PipboyRepair))
@@ -571,18 +550,20 @@ SCRIPT_FN_EXECUTE(SelectMenuItemListIndex) {
 				pListBox = &RepairServicesMenu::GetSingleton()->itemList;
 				break;
 			default:
-				return true;
+				break;
 		}
 
 		if (!pListBox)
 			return true;
 
 		// Select tile
+		AutoTileLock kTileLock;
 		if (uiTileIndex < pListBox->usNextIndex) {
-			Tile* tile = pListBox->GetTileAt(uiTileIndex, true);
-			pListBox->Highlight(tile);
-			pListBox->ScrollToHighlight();
-			arResult.dVal = 1;
+			Tile* pTile = pListBox->GetTileAt(uiTileIndex, true);
+			if (pTile && pListBox->Highlight(pTile)) {
+				pListBox->ScrollToHighlight();
+				arResult.dVal = 1;
+			}
 		}
 	}
 	return true;

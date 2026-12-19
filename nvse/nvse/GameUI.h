@@ -324,6 +324,7 @@ public:
 
 	void StopHolotape();
 
+	void UpdateQuests();
 
 	static const char* GetMapMarkerIcon(uint32_t aeType) {
 		return aeType ? pMarkerIconFileNames[aeType - 1] : "";
@@ -717,6 +718,14 @@ public:
 	static void RefreshInfoForRef() {
 		CdeclCall(0x778B10);
 	}
+
+	static void ShowQuestObjective(const char* apObjectiveName, bool abCompleted, bool abReminder) {
+		CdeclCall(0x77A5B0, apObjectiveName, abCompleted, abReminder);
+	}
+
+	void KillQuestName() {
+		ThisCall(0x77F500, this);
+	}
 };
 static_assert(sizeof(HUDMainMenu) == 0x278);
 
@@ -962,6 +971,8 @@ public:
 	TileImage* tile54;		// 54
 	TileImage* tile58;		// 58
 	MenuItemEntryList		repairItems;	// 5C
+
+	static constexpr AddressPtr<ItemChange*, 0x11DA760> pBrokenItem;
 
 	static RepairMenu* GetSingleton() {
 		return *reinterpret_cast<RepairMenu**>(0x11DA75C);
