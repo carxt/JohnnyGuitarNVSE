@@ -76,6 +76,9 @@
     <Filter Include="internal\JG\ExtraData">
       <UniqueIdentifier>{00f917f9-b242-4137-a2a5-8aaaab0e5d78}</UniqueIdentifier>
     </Filter>
+    <Filter Include="resources">
+      <UniqueIdentifier>{45cecb02-3967-4e3a-8c1a-205f409b7a45}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\nvse\nvse\GameAPI.cpp">
@@ -1413,6 +1416,18 @@
     </ClCompile>
     <ClCompile Include="internal\JG\ExtraData\JGTopicInfoExtra.cpp">
       <Filter>internal\JG\ExtraData</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\Features\LeveledReferences.cpp">
+      <Filter>internal\JG\Features</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\Game\Bethesda\BGSLoadFormBuffer.cpp">
+      <Filter>internal\Game\Bethesda</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\Editor\Bethesda\TESComboBox.cpp">
+      <Filter>internal\Editor\Bethesda</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\Editor\Bethesda\TESTextBox.cpp">
+      <Filter>internal\Editor\Bethesda</Filter>
     </ClCompile>
     <ClCompile Include="internal\JG\ExtraData\JGExtraLOD.cpp">
       <Filter>internal\JG\ExtraData</Filter>
@@ -3811,6 +3826,24 @@
     <ClInclude Include="..\shared\BSMemory\BSScrapContainers.hpp">
       <Filter>shared\BSMemory</Filter>
     </ClInclude>
+    <ClInclude Include="internal\JG\Features\LeveledReferences.hpp">
+      <Filter>internal\JG\Features</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\Game\Bethesda\ExtraStartingPosition.hpp">
+      <Filter>internal\Game\Bethesda</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\Resources\resource.h">
+      <Filter>resources</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\Editor\Bethesda\TESComboBox.hpp">
+      <Filter>internal\Editor\Bethesda</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\Editor\Bethesda\TESTextBox.hpp">
+      <Filter>internal\Editor\Bethesda</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\ExtraData\JGLeveledItemBase.hpp">
+      <Filter>internal\JG\ExtraData</Filter>
+    </ClInclude>
     <ClInclude Include="internal\JG\ExtraData\JGExtraLOD.hpp">
       <Filter>internal\JG\ExtraData</Filter>
     </ClInclude>
@@ -3955,5 +3988,10 @@
     <None Include="internal\Game\Bethesda\TESCellCoord.hpp">
       <Filter>internal\Game\Bethesda</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="internal\Resources\ExtraLeveledItemBase.rc">
+      <Filter>resources</Filter>
+    </ResourceCompile>
   </ItemGroup>
 </Project>

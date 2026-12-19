@@ -1,5 +1,6 @@
 #include "ExtraDataList.hpp"
 #ifdef EDITOR
+#include "ExtraScript.hpp"
 #include "ExtraLeveledCreature.hpp"
 #include "ExtraActivateRef.hpp"
 #include "ExtraActivateRefChildren.hpp"
@@ -636,5 +637,86 @@ void ExtraDataList::SetRefractsRef(TESObjectREFR* apRef, bool abVal) {
 	ThisCall(0x41F650, this, apRef, abVal);
 #else
 	ThisCall(0x4AF330, this, apRef, abVal);
+#endif
+}
+
+#ifdef GAME
+// GAME - 0x422A10
+BGSLoadGameSubBuffer* ExtraDataList::GetSavedAnimation() {
+	return ThisCall<BGSLoadGameSubBuffer*>(0x422A10, this);
+}
+
+// GAME - 0x422940
+void ExtraDataList::SetSavedAnimation(BGSLoadGameSubBuffer* apBuffer) {
+	ThisCall(0x422940, this, apBuffer);
+}
+
+// GAME - 0x422AA0
+void ExtraDataList::RemoveSavedAnimation() {
+	ThisCall(0x422AA0, this);
+}
+
+// GAME - 0x422B90
+BGSLoadGameSubBuffer* ExtraDataList::GetSavedHavokData() {
+	return ThisCall<BGSLoadGameSubBuffer*>(0x422B90, this);
+}
+
+// GAME - 0x422AC0
+void ExtraDataList::SetSavedHavokData(BGSLoadGameSubBuffer* apBuffer) {
+	ThisCall(0x422AC0, this, apBuffer);
+}
+
+// GAME - 0x422C20
+void ExtraDataList::RemoveSavedHavokData() {
+	ThisCall(0x422C20, this);
+}
+#endif
+
+// GAME - 0x418800
+// GECK - 0x4A9BD0
+Script* ExtraDataList::GetScript() {
+#ifdef GAME
+	return ThisCall<Script*>(0x418800, this);
+#else
+	return ThisCall<Script*>(0x4A9BD0, this);
+#endif
+}
+
+// GAME - 0x419ED0
+// GECK - 0x4AA1C0
+void ExtraDataList::SetScript(Script* apScript) {
+#ifdef GAME
+	ThisCall(0x419ED0, this, apScript);
+#else
+	ThisCall(0x4AA1C0, this, apScript);
+#endif
+}
+
+// GAME - 0x41AF50
+void ExtraDataList::RemoveScript() {
+#ifdef GAME
+	ThisCall(0x41AF50, this);
+#else
+	RemoveExtra<ExtraScript>();
+#endif
+}
+
+// GAME - 0x418830
+ScriptLocals* ExtraDataList::GetScriptLocals() {
+#ifdef GAME
+	return ThisCall<ScriptLocals*>(0x418830, this);
+#else
+	ExtraScript* pData = GetExtraData<ExtraScript>();
+	return pData ? pData->pLocals : nullptr;
+#endif
+}
+
+// GAME - 0x419F80
+// GECK - 0x4AA250
+void ExtraDataList::SetScriptLocals(ScriptLocals* apLocals) {
+#ifdef GAME
+	ThisCall(0x419F80, this, apLocals);
+#else
+	ThisCall(0x4AA250, this, apLocals);
 #endif
 }

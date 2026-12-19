@@ -49,6 +49,13 @@ void TESLeveledList::CalculateCurrentForm(uint16_t ausLevel, TESForm*& apOutForm
 #endif
 }
 
+#ifdef GAME
+// GAME - 0x488350
+void TESLeveledList::CalculateCurrentFormListForRef(TESObjectREFR* apRef, TESContainer* apOut) {
+	ThisCall(0x488350, this, apRef, apOut);
+}
+#endif
+
 // GAME - 0x487BE0
 // GECK - 0x4FEFB0
 TESLeveledList* TESLeveledList::GetFormAsLeveledList(const TESForm* apForm) {

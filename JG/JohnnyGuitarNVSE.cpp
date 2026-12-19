@@ -11,7 +11,8 @@
 
 BS_ALLOCATORS
 
-IDebugLog	   gLog(JohnnyPluginData::JG_LOG_PATH);
+IDebugLog		gLog(JohnnyPluginData::JG_LOG_PATH);
+HMODULE			hSelfInstance = nullptr;
 
 STACK_FRAME_OPT_ENABLE
 
@@ -134,8 +135,10 @@ EXTERN_DLL_EXPORT bool __cdecl NVSEPlugin_Load(const NVSEInterface* apNVSE) {
 #pragma endregion
 
 BOOL WINAPI DllMain(HANDLE hDllHandle, DWORD dwReason, LPVOID lpreserved) {
-	if (dwReason == DLL_PROCESS_ATTACH)
-		DisableThreadLibraryCalls((HMODULE)hDllHandle);
+	if (dwReason == DLL_PROCESS_ATTACH) {
+		hSelfInstance = static_cast<HMODULE>(hDllHandle);
+		DisableThreadLibraryCalls(hSelfInstance);
+	}
 	return TRUE;
 }
 

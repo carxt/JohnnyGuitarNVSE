@@ -25,3 +25,18 @@ TESFile* TESFile::GetThreadSafeParent() const {
 bool TESFile::IsMaster() const {
 	return uiFlags.bMaster;
 }
+
+// GAME - 0x401680
+bool TESFile::GetEndian() const {
+	return bMustEndianConvert;
+}
+
+// GAME - 0x472890
+// GECK - 0x4E0470
+bool TESFile::GetChunkData(void* apData, uint32_t auiMaxSize) {
+#ifdef GAME
+	return ThisCall<bool>(0x472890, this, apData, auiMaxSize);
+#else
+	return ThisCall<bool>(0x4E0470, this, apData, auiMaxSize);
+#endif
+}

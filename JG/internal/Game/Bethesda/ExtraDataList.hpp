@@ -21,6 +21,9 @@ class LockData;
 class TESObjectREFR;
 class RefActivateData;
 class ReflectedRefData;
+class BGSLoadGameSubBuffer;
+class Script;
+class ScriptLocals;
 
 class ExtraDataList : public BaseExtraList {
 public:
@@ -127,6 +130,23 @@ public:
 	BSSimpleList<ReflectedRefData*>* GetReflectedRefs() const;
 	void SetReflectsRef(TESObjectREFR* apRef, bool abVal);
 	void SetRefractsRef(TESObjectREFR* apRef, bool abVal);
+
+#ifdef GAME
+	BGSLoadGameSubBuffer* GetSavedAnimation();
+	void SetSavedAnimation(BGSLoadGameSubBuffer* apBuffer);
+	void RemoveSavedAnimation();
+
+	BGSLoadGameSubBuffer* GetSavedHavokData();
+	void SetSavedHavokData(BGSLoadGameSubBuffer* apBuffer);
+	void RemoveSavedHavokData();
+#endif
+
+	Script* GetScript();
+	void SetScript(Script* apScript);
+	void RemoveScript();
+
+	ScriptLocals* GetScriptLocals();
+	void SetScriptLocals(ScriptLocals* apLocals);
 };
 
 ASSERT_SIZE(ExtraDataList, 0x20);

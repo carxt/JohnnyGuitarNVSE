@@ -36,6 +36,7 @@
 #endif
 #include "Features/BSAUpgrade.hpp"
 #include "Features/NewNiObjects.hpp"
+#include "Features/LeveledReferences.hpp"
 
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
@@ -286,6 +287,8 @@ namespace JohnnyPatches {
 		// Remove "Seek" request being restricted to music sounds
 		HookUtils::WriteRelJump(0xADFA1F, 0xADFA38);
 #endif
+		LeveledReferences::Install();
+
 		NewNiObjects::Install();
 	}
 

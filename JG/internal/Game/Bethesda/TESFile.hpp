@@ -122,6 +122,19 @@ public:
 	TESFile* GetThreadSafeParent() const;
 
 	bool IsMaster() const;
+
+	bool GetEndian() const;
+
+	bool GetChunkData(void* apData, uint32_t auiMaxSize);
+
+	// GAME - 0x472840, 0x4727F0
+	template<std::integral T>
+	bool GetChunkData(T& arData) {
+		bool bResult = GetChunkData(&arData, sizeof(T));
+		if (GetEndian())
+			arData = std::byteswap(arData);
+		return bResult;
+	}
 };
 
 ASSERT_SIZE(WIN32_FIND_DATA, 0x140);
