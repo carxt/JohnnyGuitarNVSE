@@ -24,6 +24,7 @@
 #include "JG/Features/AnimActivationHeight.hpp"
 #include "JG/Features/ExternalEmittanceOnBases.hpp"
 #include "JG/Features/FilteredBarberMenu.hpp"
+#include "JG/Features/LODSwapping.hpp"
 
 ExpressionEvaluatorUtils s_expEvalUtils;
 #endif
@@ -39,6 +40,7 @@ namespace JohnnyCommands {
 		AnimActivationHeight::Install();
 		ExternalEmittanceOnBases::Install();
 		FilteredBarberMenu::Install();
+		LODSwapping::Install();
 		apNVSE->InitExpressionEvaluatorUtils(&s_expEvalUtils);
 #endif
 	}
@@ -460,6 +462,7 @@ namespace JohnnyCommands {
 		REG_CMD_TYPED(GetAddonNodeSound, Form);
 		REG_CMD(SetAddonNodeSound);
 		REG_CMD(GetControllerStickRaw);
+		REG_CMD(SwapLandscapeLOD);
 	}
 
 }

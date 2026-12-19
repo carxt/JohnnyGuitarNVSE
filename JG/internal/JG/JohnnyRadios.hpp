@@ -3,7 +3,11 @@
 using FormID = uint32_t;
 
 namespace JohnnyRadios {
+
 	void Reset();
+
 	void Update();
-	bool IsAvailable(FormID formID);
+
+	bool __fastcall IsAvailable(FormID formID);
+
 }

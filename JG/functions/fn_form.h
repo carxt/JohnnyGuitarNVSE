@@ -140,3 +140,4 @@ DEFINE_COMMAND_PLUGIN(SetReputationFormIcon, , false, kParams_SetReputationFormI
 DEFINE_COMMAND_PLUGIN(GetAddonNodeIndex, , false, kParams_OneForm);
 DEFINE_COMMAND_PLUGIN(GetAddonNodeSound, , false, kParams_OneForm);
 DEFINE_COMMAND_PLUGIN(SetAddonNodeSound, , false, kParams_OneForm_OneOptionalForm);
+DEFINE_COMMAND_PLUGIN(SwapLandscapeLOD, , false, kParams_SwapLandscapeLOD);

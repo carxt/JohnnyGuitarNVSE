@@ -37,6 +37,7 @@ class BGSLoadGameBuffer;
 class TESTopicInfo;
 class NiAVObject;
 class AudioMarkerData;
+class MapMarkerData;
 
 struct LoadedRefData;
 
@@ -331,6 +332,8 @@ public:
 	void SetEnableStateParent(TESObjectREFR* apParent);
 
 	AudioMarkerData* GetAudioMarkerData() const;
+
+	MapMarkerData* GetMapMarkerData() const;
 
 	bool HasScript() const;
 

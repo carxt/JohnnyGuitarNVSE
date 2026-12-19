@@ -20,8 +20,6 @@ namespace JohnnyGameSettings {
 	CustomGameSetting fCombatCoverHoldingGroundTimer;
 	CustomGameSetting fCombatCoverTargetBlockedTimer;
 
-	CustomGameSetting iFixAudioMarkerLookupAlgo;
-
 	CustomGameSetting sNewline;
 
 	CustomGameSetting fSandboxDurationMultSitting;
@@ -399,8 +397,6 @@ namespace JohnnyGameSettings {
 	}
 
 	void Init() {
-		iFixAudioMarkerLookupAlgo.Initialize("iFixAudioMarkerLookupAlgo", 1);
-
 		sNewline.Initialize("sNewline", "\n");
 
 		InitCombatValues();

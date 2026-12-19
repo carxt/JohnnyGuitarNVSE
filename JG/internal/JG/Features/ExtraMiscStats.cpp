@@ -2,87 +2,125 @@
 #include "GameUI.h"
 #include "Bethesda/Setting.hpp"
 
+#include <unordered_map>
+
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
+template<>
+struct std::hash<NiFixedString> {
+	size_t operator()(const NiFixedString& arString) const noexcept {
+		return reinterpret_cast<size_t>(arString.m_kHandle);
+	}
+};
+
+static bool operator==(const NiFixedString& arString, const BSString& arBSString) noexcept {
+	if (arBSString.GetLength() != arString.GetLength())
+		return false;
+
+	return arBSString.StrCmp(arString, false) == 0;
+}
+
+static bool operator==(const BSString& arBSString, const NiFixedString& arString) noexcept {
+	return arString == arBSString;
+}
+
 namespace ExtraMiscStats {
-	std::unordered_map<std::string, int> miscStatMap;
-	std::unordered_set<std::string> availableMiscStats;
 
-	uint8_t recalculateStatFilters = 0;
+	using MiscStatMap = std::unordered_map<NiFixedString, int32_t>;
 
-	Setting** g_miscStatData = (Setting**)0x11C6D50;
+	static MiscStatMap* pMiscStats;
 
-	constexpr size_t maxMiscStatCount = UINT16_MAX;
+	static bool bRecalculateStatFilters = false;
 
-	void __cdecl MiscStatRefreshHook(Tile* tile, int id) {
-		int value = 0;
-		if (id < 43) {
-			value = g_miscStatData[id]->Int();
+	static constexpr size_t uiMiscStatLimit = UINT16_MAX;
+
+	static void __cdecl MiscStatRefreshHook(Tile* apTile, uint32_t auiIndex) {
+		if (!apTile) [[unlikely]]
+			return;
+
+		int32_t iValue = 0;
+		if (auiIndex < 43) [[likely]] {
+			iValue = CdeclCall<int32_t>(0x5A3370, auiIndex);
 		}
-		else {
-			const std::string strName(tile->strName.GetString(), tile->strName.GetLength());
-			auto it = miscStatMap.find(strName);
-			if (it != miscStatMap.end()) {
-				value = it->second;
+		else if (pMiscStats) {
+			const NiFixedString strName(apTile->strName.GetString());
+			auto it = pMiscStats->find(strName);
+			if (it != pMiscStats->end()) {
+				iValue = it->second;
 			}
 		}
 
-		tile->SetFloat(TILE_TRAIT::USER1, (float)value, 1);
+		apTile->SetInt(TILE_TRAIT::USER1, iValue);
 	}
-	bool __cdecl ShouldHideStat(uint32_t id) {
-		if (id >= 43) {
-			Tile* tile = StatsMenu::Get()->miscStatIDList.GetTileFor(id);
-			const std::string strName(tile->strName.GetString(), tile->strName.GetLength());
-			if (miscStatMap.find(strName) == miscStatMap.end()) 
-				return true;
+
+	static bool __cdecl ShouldHideStat(uint32_t auiIndex) {
+		if (auiIndex >= 43 && pMiscStats) {
+			const Tile* pTile = StatsMenu::Get()->miscStatIDList.GetTileFor(auiIndex);
+			if (pTile) {
+				const NiFixedString strName(pTile->strName.GetString());
+				return !pMiscStats->contains(strName);
+			}
 		}
 		return false;
 	}
-	void UpdateMiscStatList(const char* name, int value) {
-		Tile* tile = nullptr;
-		auto iter = StatsMenu::Get()->miscStatIDList.GetHead();
-		do
-		{
-			if (iter->GetItem() && iter->GetItem()->pTile && !strcmp(iter->GetItem()->pTile->GetName(), name)) {
-				tile = iter->GetItem()->pTile;
+
+	static void __fastcall UpdateMiscStatList(const NiFixedString& arName, int32_t aiValue) {
+		StatsMenu* pMenu = StatsMenu::Get();
+		if (!pMenu) [[unlikely]]
+			return;
+
+		auto& rStatsList = pMenu->miscStatIDList;
+		Tile* pTile = nullptr;
+		auto pIter = rStatsList.GetHead();
+		while (pIter && !pIter->IsEmpty()) {
+			auto pListBoxItem = pIter->GetItem();
+			if (pListBoxItem && pListBoxItem->pTile && arName == pListBoxItem->pTile->strName) {
+				pTile = pListBoxItem->pTile;
 				break;
 			}
-		} while ((iter = iter->GetNext()));
-		if (!tile) {
-			tile = StatsMenu::Get()->miscStatIDList.AddItem(StatsMenu::Get()->miscStatIDList.usNextIndex, 0, 0, 0);
-			tile->SetString(TILE_TRAIT::STRING, name, 1);
-			tile->SetName(name);
-			recalculateStatFilters = true;
+			pIter = pIter->GetNext();
 		}
-		else if (auto listIdxTileVal = tile->GetValue(TILE_TRAIT::LIST_INDEX)) {
-			if (listIdxTileVal && listIdxTileVal->GetFloat() < 0) {
-				recalculateStatFilters = true;
-			}
+
+		if (!pTile) {
+			pTile = rStatsList.AddItem(rStatsList.usNextIndex, arName, nullptr, nullptr);
+			pTile->SetName(arName);
+			bRecalculateStatFilters = true;
 		}
-		tile->SetFloat(TILE_TRAIT::USER1, (float)value, 1);
+		else {
+			const Tile::Value* pListIndex = pTile->GetValue(TILE_TRAIT::LIST_INDEX);
+			if (pListIndex && pListIndex->GetFloat() < 0)
+				bRecalculateStatFilters = true;
+		}
+
+		pTile->SetInt(TILE_TRAIT::USER1, aiValue);
 	}
 
 	void Reset() {
-		miscStatMap.clear();
-		for (auto& element : availableMiscStats) {
-			miscStatMap[element] = 0;
-			UpdateMiscStatList(element.c_str(), 0);
-		}
+		if (!pMiscStats)
+			return;
 
+		for (auto& rStat : *pMiscStats) {
+			rStat.second = 0;
+			UpdateMiscStatList(rStat.first, rStat.second);
+		}
 	}
 
 	void Update() {
-		if (StatsMenu::Get() && InterfaceManager::GetSingleton() && Menu::IsMenuVisible(Interface::MenuID::Stats) && recalculateStatFilters) {
-			recalculateStatFilters = false;
-			StatsMenu::Get()->miscStatIDList.Filter(ShouldHideStat);
+		if (!pMiscStats)
+			return;
 
+		if (bRecalculateStatFilters && StatsMenu::Get() && InterfaceManager::GetSingleton() && Menu::IsMenuVisible(Interface::MenuID::Stats)) {
+			bRecalculateStatFilters = false;
+			StatsMenu::Get()->miscStatIDList.Filter(ShouldHideStat);
 		}
 	}
 
-	void ForceUpdate() {
-		if (StatsMenu::Get()) {
+	static void ForceUpdate() {
+		if (!pMiscStats)
+			return;
+
+		if (StatsMenu::Get())
 			StatsMenu::Get()->miscStatIDList.Filter(ShouldHideStat);
-		}
 	}
 
 	void Install() {
@@ -90,88 +128,106 @@ namespace ExtraMiscStats {
 		HookUtils::SafeWrite32(0x7DDAB1, uint32_t(MiscStatRefreshHook));
 	}
 
-	bool InitStat(const char* name) {
+	static SPEC_NOINLINE void CreateData() {
+		if (!pMiscStats)
+			pMiscStats = new MiscStatMap();
+	}
 
-		std::string sName = name;
-		if (availableMiscStats.size() > maxMiscStatCount) {
+	bool __fastcall InitStat(const char* apName) {
+		CreateData();
+
+		if (pMiscStats->size() + 1 > uiMiscStatLimit) {
 			// lmao
-			TerminateProcess(GetCurrentProcess(), 0xE);
+			DebugBreak();
 		}
-		if (bool(availableMiscStats.count(sName))) return false;
-		availableMiscStats.emplace(sName);
-		miscStatMap[sName] = 0;
-		return true;
+
+		const NiFixedString strName(apName);
+		if (pMiscStats->try_emplace(strName, 0).second) {
+			UpdateMiscStatList(strName, 0);
+			return true;
+		}
+		return false;
 	}
 
-	bool ModStat(const char* name, int mod) {
-		int value = 0;
-		std::string sName = name;
-		if (!bool(availableMiscStats.count(sName))) return false;
-		auto it = miscStatMap.find(sName);
-		if (it != miscStatMap.end()) {
-			it->second += mod;
-			value = it->second;
+	bool __fastcall ModStat(const char* apName, int32_t aiMod) {
+		if (!pMiscStats)
+			return false;
+
+		const NiFixedString strName(apName);
+		auto it = pMiscStats->find(strName);
+		if (it != pMiscStats->end()) {
+			it->second += aiMod;
+			UpdateMiscStatList(strName, it->second);
+			return true;
 		}
-		else {
-			miscStatMap[sName] = mod;
-			value = mod;
-		}
-		// creating/updating menu entry
-		UpdateMiscStatList(name, value);
-		return true;
+
+		return false;
 	}
 
-	void SetStat(const char* name, int value)
-	{
-		std::string sName = std::string(name);
-		auto statIter = miscStatMap.find(sName);
-		if (statIter != miscStatMap.end()) {
-			miscStatMap[sName] = value;
-			UpdateMiscStatList(name, value);
+	static bool __fastcall SetStat(const char* apName, int32_t aiValue) {
+		if (!pMiscStats)
+			return false;
+
+		const NiFixedString strName(apName);
+		auto it = pMiscStats->find(strName);
+		if (it != pMiscStats->end()) {
+			it->second = aiValue;
+			UpdateMiscStatList(strName, aiValue);
+			return true;
 		}
+
+		return false;
 	}
 
-	int GetStat(const char* name) {
-		std::string sName = name;
-		if (!availableMiscStats.count(sName)) return -1;
-		auto it = miscStatMap.find(sName);
-		if (it != miscStatMap.end()) return it->second;
-		return 0;
+	int32_t __fastcall GetStat(const char* apName) {
+		if (!pMiscStats)
+			return -1;
+
+		const NiFixedString strName(apName);
+		auto it = pMiscStats->find(strName);
+		if (it != pMiscStats->end()) 
+			return it->second;
+		return -1;
 	}
 
-	bool HasDataToSave()
-	{
-		return !miscStatMap.empty();
+	bool HasDataToSave() {
+		return pMiscStats && !pMiscStats->empty();
 	}
 
 	void SerializeData(WriteFunc writeFunc) {
-		uint16_t mapLen = static_cast<uint16_t>(miscStatMap.size());
-		writeFunc(&mapLen, sizeof(uint16_t));
+		if (!pMiscStats)
+			return;
 
-		for (auto& it : miscStatMap) {
-			uint16_t len = static_cast<uint16_t>(it.first.length());
-			writeFunc(&len, sizeof(uint16_t));
-			writeFunc(it.first.c_str(), it.first.length());
-			writeFunc(&it.second, sizeof(int));
+		const uint16_t usCount = static_cast<uint16_t>(pMiscStats->size());
+		writeFunc(&usCount, sizeof(usCount));
+
+		for (auto& rStat : *pMiscStats) {
+			const uint16_t usLength = static_cast<uint16_t>(rStat.first.GetLength());
+			writeFunc(&usLength, sizeof(usLength));
+			writeFunc(rStat.first.c_str(), usLength);
+			writeFunc(&rStat.second, sizeof(rStat.second));
 		}
 	}
 
 	void DeserializeData(ReadFunc readFunc) {
-		uint16_t mapLen = 0;
-		readFunc(&mapLen, sizeof(uint16_t));
+		uint16_t usCount = 0;
+		readFunc(&usCount, sizeof(usCount));
 
-		if (mapLen > 0) {
-			char buffer[MAX_PATH] = { 0 };
-			for (int i = 0; i < mapLen; i++) {
-				uint16_t len = 0;
-				readFunc(&len, sizeof(uint16_t));
-				readFunc(buffer, len);
-				buffer[len] = 0;
-				int value = 0;
-				readFunc(&value, sizeof(int));
-				SetStat(buffer, value);
+		if (usCount > 0) {
+			CreateData();
+
+			char cBuffer[MAX_PATH] = {};
+			for (uint32_t i = 0; i < usCount; i++) {
+				uint16_t usLength = 0;
+				readFunc(&usLength, sizeof(usLength));
+				readFunc(cBuffer, usLength);
+				cBuffer[usLength] = 0;
+				int32_t iValue = 0;
+				readFunc(&iValue, sizeof(iValue));
+				SetStat(cBuffer, iValue);
 			}
 		}
+
 		ForceUpdate();
 	}
 };

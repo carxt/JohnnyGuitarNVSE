@@ -244,8 +244,8 @@ struct SystemColorManager
 	DList<SystemColor> sysColors;
 	uint32_t unk0C;
 
-	static SystemColorManager* GetSingleton() { return ThisCall<SystemColorManager*>(0x718B60, nullptr); }
-	uint32_t GetColor(uint32_t type) { return ThisCall<uint32_t>(0x7190A0, this, type); }
+	static SystemColorManager* GetSingleton() { return CdeclCall<SystemColorManager*>(0x718B60); }
+	uint32_t GetColor(uint32_t type) const { return ThisCall<uint32_t>(0x7190A0, this, type); }
 };
 
 enum MiscStatCode

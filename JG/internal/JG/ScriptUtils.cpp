@@ -13,6 +13,7 @@
 #include "shared/Utils/StackObject.hpp"
 
 extern NVSECommandTableInterface* g_cmdTableInterface;
+extern NVSEArrayVarInterface* g_arrInterface;
 
 namespace ScriptUtils {
 
@@ -122,6 +123,11 @@ namespace ScriptUtils {
 			return static_cast<TESObject*>(const_cast<TESForm*>(apForm));
 
 		return nullptr;
+	}
+
+	SPEC_NOINLINE void __fastcall AssignArray(NVSEScrapVector& arArray, Script* apScript, ScriptResult& arResult) {
+		NVSEArrayVar* pArray = g_arrInterface->CreateArray(arArray.data(), arArray.size(), apScript);
+		g_arrInterface->AssignCommandResult(pArray, arResult);
 	}
 
 }

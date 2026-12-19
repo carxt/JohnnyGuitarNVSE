@@ -2,15 +2,10 @@
 #include "NiMatrix3.hpp"
 
 // GAME - 0x11F49EC
-const NiQuaternion NiQuaternion::ZERO = NiQuaternion(0.0f, 0.0f, 0.0f, 0.0f);
+const NiQuaternion NiQuaternion::ZERO       = { 0.f, 0.f, 0.f, 0.f };
 
 // GAME - 0x11A9EA4
-const NiQuaternion NiQuaternion::IDENTITY = NiQuaternion(1.0f, 0.0f, 0.0f, 0.0f);
-
-NiQuaternion::NiQuaternion() noexcept {}
-
-// GAME - 0xA6DB50
-NiQuaternion::NiQuaternion(float afW, float afX, float afY, float afZ) noexcept : m_fW(afW), m_fX(afX), m_fY(afY), m_fZ(afZ) {};
+const NiQuaternion NiQuaternion::IDENTITY   = { 1.f, 0.f, 0.f, 0.f };
 
 NiQuaternion::NiQuaternion(float afAngle, const NiPoint3& arAxis) noexcept {
     FromAngleAxis(afAngle, arAxis);

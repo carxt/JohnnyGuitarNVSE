@@ -52,28 +52,28 @@ SCRIPT_FN_EXECUTE(NullArgs) {
 }
 
 SCRIPT_FN_EXECUTE(GetAllGameRadios) {
-	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
+	ScriptUtils::NVSEScrapVector kRadios;
 	auto pIter = BGSTalkingActivator::kAllRadioStations->GetHead();
 	for (; pIter && !pIter->IsEmpty(); pIter = pIter->GetNext()) {
 		TESObjectREFR* pRef = pIter->GetItem();
 		if (pRef)
-			g_arrInterface->AppendElement(pArray, NVSEArrayElement(pRef));
+			kRadios.push_back(pRef);
 	}
-	g_arrInterface->AssignCommandResult(pArray, arResult);
+	ScriptUtils::AssignArray(kRadios, apScript, arResult);
 	return true;
 }
 
 
 SCRIPT_FN_EXECUTE(GetAvailableRadios) {
-	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
-	BSSimpleList<TESObjectREFR*> kRadios;
-	BGSTalkingActivator::GetRadioStationsInRangeOfRef(apCallerRef, &kRadios, nullptr);
-	for (auto pIter = kRadios.GetHead(); pIter && !pIter->IsEmpty(); pIter = pIter->GetNext()) {
+	ScriptUtils::NVSEScrapVector kRadios;
+	BSSimpleList<TESObjectREFR*> kStations;
+	BGSTalkingActivator::GetRadioStationsInRangeOfRef(apCallerRef, &kStations, nullptr);
+	for (auto pIter = kStations.GetHead(); pIter && !pIter->IsEmpty(); pIter = pIter->GetNext()) {
 		TESObjectREFR* pRef = pIter->GetItem();
 		if (pRef && CdeclCall<bool>(0x79BE30, pRef) && JohnnyRadios::IsAvailable(pRef->GetFormID()))
-			g_arrInterface->AppendElement(pArray, NVSEArrayElement(pRef));
+			kRadios.push_back(pRef);
 	}
-	g_arrInterface->AssignCommandResult(pArray, arResult);
+	ScriptUtils::AssignArray(kRadios, apScript, arResult);
 	return true;
 }
 
@@ -231,25 +231,35 @@ private:
 
 SCRIPT_FN_EXECUTE(ar_SortEditor) {
 	arResult.Reset();
-	uint32_t arrID;
-	uint32_t isReverse = 0;
-	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &arrID, &isReverse)) return true;
-	NVSEArrayVar* inArr = g_arrInterface->LookupArrayByID(arrID);
-	if (!inArr) return true;
-	NVSEArrayVar* outArr = g_arrInterface->CreateArray(nullptr, 0, apScript);
-	uint32_t size = g_arrInterface->GetArraySize(inArr);
-	BSScrapBuffer<NVSEArrayElement> elements(size);
-	g_arrInterface->GetElements(inArr, elements.get(), nullptr);
-	std::map<const char*, TESForm*, cmp_str> smap(cmp_str(isReverse > 0));
-	for (uint32_t i = 0; i < size; i++) {
-		if (elements[i].GetTESForm() == nullptr) return true;
-		smap.insert(std::pair<const char*, TESForm*>(elements[i].GetTESForm()->GetFormEditorID(), elements[i].GetTESForm()));
-	}
-	for (std::map<const char*, TESForm*>::iterator it = smap.begin(); it != smap.end(); ++it) {
-		g_arrInterface->AppendElement(outArr, NVSEArrayElement(it->second));
+	uint32_t uiArrayID;
+	BOOL bReverse = FALSE;
+	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &uiArrayID, &bReverse)) 
+		return true;
+
+	NVSEArrayVar* pInArray = g_arrInterface->LookupArrayByID(uiArrayID);
+	if (!pInArray) 
+		return true;
+
+	ScriptUtils::NVSEScrapVector kOutArray;
+
+	const uint32_t uiSize = g_arrInterface->GetArraySize(pInArray);
+	BSScrapBuffer<NVSEArrayElement> kElements(uiSize);
+	g_arrInterface->GetElements(pInArray, kElements.get(), nullptr);
+
+	BSScrapMap<const char*, TESForm*, cmp_str> kSwapMap(cmp_str(bReverse > 0));
+	for (uint32_t i = 0; i < uiSize; i++) {
+		TESForm* pForm = kElements[i].GetTESForm();
+		if (!pForm)
+			return true;
+
+		kSwapMap.insert({ pForm->GetFormEditorID(), pForm });
 	}
 
-	g_arrInterface->AssignCommandResult(outArr, arResult);
+	for (auto& it : kSwapMap) {
+		kOutArray.push_back(it.second);
+	}
+
+	ScriptUtils::AssignArray(kOutArray, apScript, arResult);
 	return true;
 }
 
@@ -309,10 +319,10 @@ SCRIPT_FN_EXECUTE(GetLinearVelocity) {
 		if (!pObject)
 			return true;
 
-		if (!pObject->m_spCollisionObject || !pObject->m_spCollisionObject->IsBhkNiCollisionObject())
+		if (!pObject->GetCollisionObject() || !pObject->GetCollisionObject()->IsBhkNiCollisionObject())
 			return true;
 
-		bhkNiCollisionObject* pColObj = static_cast<bhkNiCollisionObject*>(pObject->m_spCollisionObject.m_pObject);
+		bhkNiCollisionObject* pColObj = static_cast<bhkNiCollisionObject*>(pObject->GetCollisionObject());
 		if (!pColObj->worldObj || !pColObj->worldObj->refObject)
 			return true;
 

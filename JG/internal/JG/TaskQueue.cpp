@@ -2,18 +2,27 @@
 #include "Bethesda/AutoMemContext.hpp"
 #include <Utilities.h>
 
-TaskQueue TaskQueue::kSingleton;
+std::unique_ptr<TaskQueue> TaskQueue::spSingleton;
+
+SPEC_NOINLINE void __fastcall TaskQueue::Initialize() {
+	if (!spSingleton)
+		spSingleton = std::make_unique<TaskQueue>();
+}
 
 void __fastcall TaskQueue::QueueTask(const QueuedTask& arTask) noexcept {
-	SRWUniqueLock kLock(kSingleton.kQueueLock);
+	assert(spSingleton);
+
+	SRWUniqueLock kLock(spSingleton->kQueueLock);
 	MEMORY_CONTEXT(MEM_CONTEXT::MC_DEFAULT);
-	kSingleton.kTaskQueue.push(arTask);
+	spSingleton->kTaskQueue.push(arTask);
 }
 
 void __fastcall TaskQueue::ExecuteTasks() noexcept {
-	SRWUniqueLock kLock(kSingleton.kQueueLock);
-	for (; !kSingleton.kTaskQueue.empty(); kSingleton.kTaskQueue.pop()) {
-		const QueuedTask& kTask = kSingleton.kTaskQueue.front();
+	assert(spSingleton);
+
+	SRWUniqueLock kLock(spSingleton->kQueueLock);
+	for (; !spSingleton->kTaskQueue.empty(); spSingleton->kTaskQueue.pop()) {
+		const QueuedTask& kTask = spSingleton->kTaskQueue.front();
 		kTask.pFunction(kTask);
 	}
 }

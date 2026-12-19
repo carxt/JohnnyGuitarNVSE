@@ -1,141 +1,112 @@
 #include "DialogueResponseOverride.hpp"
+
+#include "Bethesda/AutoMemContext.hpp"
+#include "Bethesda/DialogueResponse.hpp"
 #include "Bethesda/GameSettingCollection.hpp"
+#include "Bethesda/TESDataHandler.hpp"
+
 #include "JG/JohnnyGameSettings.hpp"
+#include "JG/JohnnyExtraData.hpp"
 
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
 namespace DialogueResponseOverride {
+	
+	namespace Hooks {
 
-	std::unordered_map<FormID, std::map<uint32_t, DialogueEmotionOverride>> overrideMap;
-	std::unordered_map<FormID, std::map<uint32_t, DialogueCache>> cachedDialogueInfo;
+#if JG_USE_RESPONSE_CACHE
+		static HookUtils::CallDetour kSortAllListsDetour;
+#endif
 
-	static uintptr_t originalTopicInfoLoad = 0x104D5D4;
-	DWORD __fastcall hk_TESTopicInfo_Load(TESTopicInfo* topicInfo, void* edx, TESFile* modInfo)
-	{
-		DWORD retVal = ThisCall<DWORD>(originalTopicInfoLoad, topicInfo, modInfo);
-		if (retVal)
-		{
-			ResponseListWrapper* responseList = ThisCall<ResponseListWrapper*>(0x061E780, topicInfo, NULL);
-			for (TESResponse* pIter = responseList->pHead; pIter; pIter = pIter->GetNext()) {
-				DialogueCache diaCache = {};
-				diaCache.emotionType = pIter->GetEmotion();
-				diaCache.emotionValue = pIter->GetEmotionValue();
-				diaCache.responseNumber = pIter->GetResponseID();
-				diaCache.speakerAnimation = pIter->GetSpeakerIdle() ? pIter->GetSpeakerIdle()->GetFormID() : 0;
-				diaCache.listenerAnimation = pIter->GetListenerIdle() ? pIter->GetListenerIdle()->GetFormID() : 0;
-				cachedDialogueInfo[topicInfo->GetFormID()][pIter->GetResponseID()] = diaCache;
-			}
-		}
-		return retVal;
-	}
-
-	static  DialogueResponse* __fastcall DialogueResponse_Init(DialogueResponse* responseCol,
-		void* edx, TESQuest* quest, TESTopic* topic, TESTopicInfo* topicInfo, Actor* speaker, TESResponse* topicInfoResponse)
-	{
-		if (auto diaCont = overrideMap.find(topicInfo->GetFormID()); diaCont != overrideMap.end())
-		{
-
-			if (auto diaItem = diaCont->second.find(topicInfoResponse->GetResponseID()); diaItem != diaCont->second.end())
-			{
-				if (diaItem->second.m_emotionType < kEmotionMax)
-				{
-					responseCol->emotionType = diaItem->second.m_emotionType;
-				}
-				if (diaItem->second.m_emotionValue > 0)
-				{
-					responseCol->emotionValue = diaItem->second.m_emotionValue;
-
-				}
-				if ((responseCol->emotionType > 0) && JohnnyGameSettings::iOverrideDialogueEmotionValues.Int() >= 1)
-				{
-					responseCol->emotionValue = GameSettingCollection::iStandardEmotionValue->Int();
-				}
-
-				if (IS_FORM_TYPE(diaItem->second.m_speakerAnimation, TESIdleForm) || (diaItem->second.m_speakerAnimation == NULL))
-				{
-					responseCol->speakerAnimation = diaItem->second.m_speakerAnimation;
-				}
-				if (IS_FORM_TYPE(diaItem->second.m_listenerAnimation, TESIdleForm) || (diaItem->second.m_listenerAnimation == NULL))
-				{
-					responseCol->listenerAnimation = diaItem->second.m_listenerAnimation;
-				}
-				if (diaItem->second.m_flags != -1)
-				{
-					responseCol->flags = diaItem->second.m_flags;
-
+		struct Hook {
+#if JG_USE_RESPONSE_CACHE
+			void InitResponses() {
+				ThisCall(kSortAllListsDetour, this);
+				MEMORY_CONTEXT(MC_DIALOGUE);
+				TESDataHandler* pThis = reinterpret_cast<TESDataHandler*>(this);
+				auto pIter = &pThis->kTopicInfos;
+				while (pIter && !pIter->IsEmpty()) {
+					TESTopicInfo* pInfo = pIter->GetItem();
+					pIter = pIter->GetNext();
+					ResponseListWrapper* pList = pInfo->GetResponseList();
+					if (pList && pList->pHead) {
+						NiPointer spExtra = JGTopicInfoExtra::GetOrCreate(pInfo);
+						for (auto pResponseIter = pList->pHead; pResponseIter; pResponseIter = pResponseIter->GetNext()) {
+							spExtra->SetCachedResponse(pResponseIter->GetResponseID(), *pResponseIter);
+						}
+					}
 				}
 			}
+#endif	
 
+			DialogueResponse* OverrideValues(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apTopicInfo, Actor* apSpeaker, TESResponse* apResponse) {
+				DialogueResponse* pThis = reinterpret_cast<DialogueResponse*>(this);
+				NiPointer spExtra = JGTopicInfoExtra::Get(apTopicInfo);
+				if (spExtra) [[unlikely]] {
+					JGTopicInfoExtra::Override kOverride;
+					if (spExtra->GetOverride(apResponse->GetResponseID(), kOverride)) {
+						if (kOverride.eEmotion < DIALOGUE_EMOTION::COUNT)
+							pThis->uiEmotionType = kOverride.eEmotion;
+
+						if (kOverride.uiEmotionValue <= 100)
+							pThis->uiEmotionValue = kOverride.uiEmotionValue;
+
+						if (pThis->uiEmotionValue && JohnnyGameSettings::iOverrideDialogueEmotionValues.Int() >= 1)
+							pThis->uiEmotionValue = GameSettingCollection::iStandardEmotionValue->Int();
+
+						if (!kOverride.pSpeakerIdle || IS_FORM_TYPE(kOverride.pSpeakerIdle, TESIdleForm))
+							pThis->pSpeakerAnimation = kOverride.pSpeakerIdle;
+
+						if (!kOverride.pListenerIdle || IS_FORM_TYPE(kOverride.pListenerIdle, TESIdleForm))
+							pThis->pListenerAnimation = kOverride.pListenerIdle;
+
+						if (kOverride.ucFlags != UINT8_MAX)
+							pThis->ucFlags = kOverride.ucFlags;
+					}
+				}
+
+				return pThis;
+			}
+		};
+
+		static SPEC_NAKED void OverrideValues_Asm() {
+			__asm {
+				mov ecx, eax
+				jmp Hook::OverrideValues
+			}
 		}
 
-
-		return responseCol;
-	}
-
-	static  __declspec(naked) void  asm_jumpManHook()
-	{
-		__asm
-		{
-			mov ecx, eax
-			jmp DialogueResponse_Init
+		static void Init() {
+#if JG_USE_RESPONSE_CACHE
+			kSortAllListsDetour.ReplaceCall(0x464CC5, &Hook::InitResponses);
+#endif
+			HookUtils::WriteRelJump(0x83D413, OverrideValues_Asm);
 		}
 
 	}
 
 	void Install() {
-		HookUtils::WriteRelJump(0x083D413, (uintptr_t)asm_jumpManHook);
+		Hooks::Init();
 	}
 
-	DialogueEmotionOverride GetDialogueResponse(FormID refId, uint32_t responseNumber, DialogueEmotionOverride& newOverride)
-	{
-		TESIdleForm* speakerAnim = *(TESIdleForm**)0x11CA244;
-		TESIdleForm* listenerAnim = *(TESIdleForm**)0x11CA244;
-		auto it = overrideMap[refId].find(responseNumber);
-		if (it == overrideMap[refId].end())
-		{
-			overrideMap[refId][responseNumber] = DialogueEmotionOverride(INT_MAX, -1, speakerAnim, listenerAnim, UINT32_MAX);
-
-		}
-		DialogueEmotionOverride currentOverride = overrideMap[refId][responseNumber];
-		return currentOverride;
-
+	bool __fastcall Set(TESTopicInfo* apInfo, uint32_t auiResponseID, DIALOGUE_EMOTION aeEmotion, uint32_t auiEmotionValue, TESIdleForm* apSpeakerIdle, TESIdleForm* apListenerIdle, uint32_t auiFlags) {
+		NiPointer spExtra = JGTopicInfoExtra::GetOrCreate(apInfo);
+		if (spExtra)
+			return spExtra->SetOverride(auiResponseID, { aeEmotion, auiEmotionValue, auiFlags, apSpeakerIdle, apListenerIdle });
+		return false;
 	}
 
-	void Set(FormID formID, uint32_t responseNumber, uint32_t emotion, int32_t emotionValue, TESIdleForm* speakerAnim, TESIdleForm* listenerAnim, uint32_t flags) 
-	{
-		auto it = overrideMap[formID].find(responseNumber);
-		//if (it != overrideMap[dialogResponse->GetFormID()].end())
-		if (false)
-		{
-
-			it->second.m_emotionType = (it->second.m_emotionType <= kEmotionMax) ? emotion : it->second.m_emotionType;
-			it->second.m_emotionValue = emotionValue;
-		}
-		else
-		{
-			overrideMap[formID][responseNumber] = DialogueEmotionOverride(emotion, emotionValue, speakerAnim, listenerAnim, flags);
-		}
+	bool __fastcall Remove(TESTopicInfo* apInfo, uint32_t auiResponseID) {
+		NiPointer spExtra = JGTopicInfoExtra::Get(apInfo);
+		if (spExtra && spExtra->RemoveOverride(auiResponseID))
+			return true;
+		return false;
 	}
 
-	void Remove(FormID formID, uint32_t responseNumber)
-	{
-		auto it = overrideMap.find(formID);
-		if (it != overrideMap.end())
-		{
-			it->second.erase(responseNumber);
-			if (it->second.size() < 1)
-			{
-				overrideMap.erase(formID);
-			}
-		}
-	}
-
-	uint32_t GetResponseAmount(FormID formID) {
-		auto it = cachedDialogueInfo.find(formID);
-		if (it != cachedDialogueInfo.end())
-		{
-			return it->second.size();
-		}
+	uint32_t __fastcall GetResponseAmount(const TESTopicInfo* apInfo) {
+		NiPointer spExtra = JGTopicInfoExtra::Get(apInfo);
+		if (spExtra)
+			return spExtra->GetCachedResponseCount();
 		return 0;
 	}
 

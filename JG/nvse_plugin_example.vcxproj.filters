@@ -73,7 +73,7 @@
     <Filter Include="internal\Editor\Bethesda">
       <UniqueIdentifier>{112f5d87-8348-49b8-8175-7cb206ad2884}</UniqueIdentifier>
     </Filter>
-    <Filter Include="internal\JG\Core\ExtraData">
+    <Filter Include="internal\JG\ExtraData">
       <UniqueIdentifier>{00f917f9-b242-4137-a2a5-8aaaab0e5d78}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -1370,7 +1370,7 @@
       <Filter>internal\JG\Fixes</Filter>
     </ClCompile>
     <ClCompile Include="internal\JG\ExtraData\JGExtraData.cpp">
-      <Filter>internal\JG\Core\ExtraData</Filter>
+      <Filter>internal\JG\ExtraData</Filter>
     </ClCompile>
     <ClCompile Include="internal\NVSE\FormExtraData.cpp">
       <Filter>internal\NVSE</Filter>
@@ -1381,7 +1381,7 @@
     <ClCompile Include="internal\JG\Fixes\ZeroAllocFixes.cpp">
       <Filter>internal\JG\Fixes</Filter>
     </ClCompile>
-    <ClCompile Include="JohnnyLoaders.cpp">
+    <ClCompile Include="internal\JG\JohnnyLoaders.cpp">
       <Filter>internal\JG\Core</Filter>
     </ClCompile>
     <ClCompile Include="internal\JG\Fixes\MapMarkerCleanup.cpp">
@@ -1419,6 +1419,18 @@
     </ClCompile>
     <ClCompile Include="internal\Game\Bethesda\IOManager.cpp">
       <Filter>internal\Game\Bethesda</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\ExtraData\JGTopicInfoExtra.cpp">
+      <Filter>internal\JG\ExtraData</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\ExtraData\JGExtraLOD.cpp">
+      <Filter>internal\JG\ExtraData</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\Features\LODSwapping.cpp">
+      <Filter>internal\JG\Features</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\ExtraData\JGExtraMapMarkerIcon.cpp">
+      <Filter>internal\JG\ExtraData</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -3743,10 +3755,10 @@
       <Filter>internal\JG\Fixes</Filter>
     </ClInclude>
     <ClInclude Include="internal\JG\ExtraData\JGExtraEmittanceSource.hpp">
-      <Filter>internal\JG\Core\ExtraData</Filter>
+      <Filter>internal\JG\ExtraData</Filter>
     </ClInclude>
     <ClInclude Include="internal\JG\ExtraData\JGExtraData.hpp">
-      <Filter>internal\JG\Core\ExtraData</Filter>
+      <Filter>internal\JG\ExtraData</Filter>
     </ClInclude>
     <ClInclude Include="internal\NVSE\FormExtraData.hpp">
       <Filter>internal\NVSE</Filter>
@@ -3757,7 +3769,7 @@
     <ClInclude Include="internal\JG\Fixes\ZeroAllocFixes.hpp">
       <Filter>internal\JG\Fixes</Filter>
     </ClInclude>
-    <ClInclude Include="JohnnyLoaders.hpp">
+    <ClInclude Include="internal\JG\JohnnyLoaders.hpp">
       <Filter>internal\JG\Core</Filter>
     </ClInclude>
     <ClInclude Include="internal\JG\Fixes\MapMarkerCleanup.hpp">
@@ -3813,6 +3825,21 @@
     </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\LockFreePriorityQueue.hpp">
       <Filter>internal\Game\Bethesda</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\ExtraData\JGTopicInfoExtra.hpp">
+      <Filter>internal\JG\ExtraData</Filter>
+    </ClInclude>
+    <ClInclude Include="..\shared\BSMemory\BSScrapContainers.hpp">
+      <Filter>shared\BSMemory</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\ExtraData\JGExtraLOD.hpp">
+      <Filter>internal\JG\ExtraData</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\Features\LODSwapping.hpp">
+      <Filter>internal\JG\Features</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\ExtraData\JGExtraMapMarkerIcon.hpp">
+      <Filter>internal\JG\ExtraData</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -3932,6 +3959,21 @@
       <Filter>internal\Game\Gamebryo</Filter>
     </None>
     <None Include="internal\Game\Bethesda\BSTaskManager.inl">
+      <Filter>internal\Game\Bethesda</Filter>
+    </None>
+    <None Include="internal\Game\Gamebryo\NiPlane.inl">
+      <Filter>internal\Game\Gamebryo</Filter>
+    </None>
+    <None Include="internal\Game\Gamebryo\NiBound.inl">
+      <Filter>internal\Game\Gamebryo</Filter>
+    </None>
+    <None Include="internal\Game\Gamebryo\NiFrustum.inl">
+      <Filter>internal\Game\Gamebryo</Filter>
+    </None>
+    <None Include="internal\Game\Gamebryo\NiRTTI.inl">
+      <Filter>internal\Game\Gamebryo</Filter>
+    </None>
+    <None Include="internal\Game\Bethesda\TESCellCoord.hpp">
       <Filter>internal\Game\Bethesda</Filter>
     </None>
   </ItemGroup>

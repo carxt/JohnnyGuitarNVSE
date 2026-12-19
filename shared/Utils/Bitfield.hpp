@@ -156,13 +156,13 @@ namespace _BitfieldInternal {
 #pragma region CastTemplates
 
 		template<typename T>
-		T& As()
+		constexpr T& As()
 			requires (sizeof(T) <= sizeof(TYPE)) {
 			return *reinterpret_cast<T*>(this);
 		}
 
 		template<typename T>
-		const T& As() const
+		constexpr const T& As() const
 			requires (sizeof(T) <= sizeof(TYPE)) {
 			return *reinterpret_cast<const T*>(this);
 		}

@@ -292,7 +292,9 @@ public:
 	static bool IsFixedRef(const TESObjectREFR* apRef);
 #endif
 
-	static uint32_t GetKeyForWorldCoord(NiPoint3& arPoint);
+	static int32_t GetKeyForCellCoord(int16_t asX, int16_t asY);
+
+	static int32_t GetKeyForWorldCoord(NiPoint3& arPoint);
 };
 
 #ifdef GAME

@@ -7,7 +7,7 @@ namespace NewNiObjects {
 
 	class NiLightRadiusController : public CustomClass<NiFloatInterpController> {
 	public:
-		NiNewRTTI(NiLightRadiusController, NiFloatInterpController);
+		NIRTTI_NEW(NiLightRadiusController, NiFloatInterpController);
 
 		static NiLightRadiusController* CreateObject();
 		NiLightRadiusController*		_CreateClone(NiCloningProcess& arCloneProc);

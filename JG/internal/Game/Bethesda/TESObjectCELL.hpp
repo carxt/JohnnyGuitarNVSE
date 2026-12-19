@@ -298,8 +298,6 @@ public:
 
 	BSPortalGraph* GetPortalGraph() const;
 
-	static uint32_t GetCoord(int16_t x, int16_t y);
-
 	int32_t GetDataX() const;
 	int32_t GetDataY() const;
 

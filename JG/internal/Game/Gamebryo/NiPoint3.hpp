@@ -76,6 +76,6 @@ public:
 	constexpr float SqrDistance(const NiPoint3& arOther) const noexcept;
 };
 
-ASSERT_SIZE(NiPoint3, 0xC);
-
 #include "NiPoint3.inl"
+
+ASSERT_SIZE(NiPoint3, 0xC);

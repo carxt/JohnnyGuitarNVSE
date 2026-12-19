@@ -1,9 +1,10 @@
 #include "fn_dial.h"
 #include "Bethesda/TESDataHandler.hpp"
 
+#include "Shared/BSMemory/BSMemoryUtils.hpp"
+
 #include "JG/Features/DialogueResponseOverride.hpp"
 #include "JG/ScriptUtils.hpp"
-using namespace ScriptUtils;
 
 enum class ConversationTopicType {
 	NONE = -1,
@@ -13,57 +14,44 @@ enum class ConversationTopicType {
 	COUNT
 };
 
-
-SCRIPT_FN_EXECUTE(DialogResponseGetResponseAmount)
-{
-	TESTopicInfo* dialogResponse = nullptr;
+SCRIPT_FN_EXECUTE(DialogResponseGetResponseAmount) {
+	TESTopicInfo* pInfo = nullptr;
 	arResult.Reset();
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &dialogResponse) && dialogResponse && IS_FORM_TYPE(dialogResponse, TESTopicInfo))
-	{
-		arResult.dVal = DialogueResponseOverride::GetResponseAmount(dialogResponse->GetFormID());
-	}
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo))
+		arResult.dVal = DialogueResponseOverride::GetResponseAmount(pInfo);
 	return true;
 }
 
 SCRIPT_FN_EXECUTE(SetDialogResponseOverrideValues) {
-	TESTopicInfo* dialogResponse = nullptr;
-	uint32_t responseNumber = 0;
-	int32_t setOrRemove = 0;
+	TESTopicInfo* pInfo = nullptr;
+	uint32_t uiResponseID = 0;
+	BOOL bSet = 0;
+	DIALOGUE_EMOTION eEmotion = DIALOGUE_EMOTION::COUNT;
+	uint32_t uiEmotionValue = UINT32_MAX;
+	uint32_t uiFlags = UINT32_MAX;
+	TESIdleForm* pSpeakerIdle  = pXMarker.ReadAs<TESIdleForm*>(); // Using X-Marker (TESObjectSTAT) as a "keep default" value
+	TESIdleForm* pListenerIdle = pXMarker.ReadAs<TESIdleForm*>();
 
-	uint32_t responseEmotion = 0;
-	int32_t responseEmotionValue = 0;
-	uint32_t flags = UINT32_MAX;
-	//Init to xMarker
-	TESIdleForm* speakerAnim = *(TESIdleForm**)0x11CA244;
-	TESIdleForm* listenerAnim = *(TESIdleForm**)0x11CA244;
-
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &dialogResponse, &responseNumber, &setOrRemove, &responseEmotion, &responseEmotionValue, &speakerAnim, &listenerAnim, &flags) && dialogResponse && IS_FORM_TYPE(dialogResponse, TESTopicInfo))
-	{
-		if (setOrRemove > 0)
-		{
-			DialogueResponseOverride::Set(dialogResponse->GetFormID(), responseNumber, responseEmotion, responseEmotionValue, speakerAnim, listenerAnim, flags);
-		}
-
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo, &uiResponseID, &bSet, &eEmotion, &uiEmotionValue, &pSpeakerIdle, &pListenerIdle, &uiFlags) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo)) {
+		if (bSet > 0)
+			DialogueResponseOverride::Set(pInfo, uiResponseID, eEmotion, uiEmotionValue, pSpeakerIdle, pListenerIdle, uiFlags);
 		else
-		{
-			DialogueResponseOverride::Remove(dialogResponse->GetFormID(), responseNumber);
-		}
-
+			DialogueResponseOverride::Remove(pInfo, uiResponseID);
 	}
 	return true;
 }
 
 
 SCRIPT_FN_EXECUTE(DialogResponseAddRelatedTopic) {
-	TESTopicInfo* pTopicInfo = nullptr;
+	TESTopicInfo* pInfo = nullptr;
 	TESTopic* pTopic = nullptr;
 	ConversationTopicType eType = ConversationTopicType::NONE;
 	int32_t iPosition = 0;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo, &pTopic, &eType, &iPosition) && pTopicInfo && IS_FORM_TYPE(pTopicInfo, TESTopicInfo) && InRange(eType)) {
-		if (!pTopicInfo->GetConversationData())
-			pTopicInfo->SetConversationData(nullptr);
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo, &pTopic, &eType, &iPosition) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo) && ScriptUtils::InRange(eType)) {
+		if (!pInfo->GetConversationData())
+			pInfo->SetConversationData(nullptr);
 
-		TESConversationData* pConvData = pTopicInfo->GetConversationData();
+		TESConversationData* pConvData = pInfo->GetConversationData();
 		switch (eType) {
 			case ConversationTopicType::LINK_FROM:
 				pConvData->GetLinkFrom()->AddAt(iPosition, pTopic);
@@ -82,17 +70,16 @@ SCRIPT_FN_EXECUTE(DialogResponseAddRelatedTopic) {
 }
 
 SCRIPT_FN_EXECUTE(DialogResponseRelatedGetAll) {
-	TESTopicInfo* pTopicInfo = nullptr;
+	TESTopicInfo* pInfo = nullptr;
 	ConversationTopicType eType = ConversationTopicType::NONE;
-	NVSEArrayVar* pArray = g_arrInterface->CreateArray(nullptr, 0, apScript);
-
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo, &eType) && pTopicInfo && IS_FORM_TYPE(pTopicInfo, TESTopicInfo) && InRange(eType)) {
-		TESConversationData* pConvData = pTopicInfo->GetConversationData();
+	ScriptUtils::NVSEScrapVector kTopics;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo, &eType) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo) && ScriptUtils::InRange(eType)) {
+		TESConversationData* pConvData = pInfo->GetConversationData();
 		if (pConvData) {
-			auto addToArray = [pArray](BSSimpleList<TESTopic*>* apIter) {
+			auto addToArray = [&kTopics](BSSimpleList<TESTopic*>* apIter) {
 				TESTopic* pTopic = apIter->GetItem();
 				if (pTopic)
-					g_arrInterface->AppendElement(pArray, NVSEArrayElement(pTopic));
+					kTopics.push_back(NVSEArrayElement(pTopic));
 			};
 			switch (eType) {
 				case ConversationTopicType::LINK_FROM:
@@ -109,9 +96,8 @@ SCRIPT_FN_EXECUTE(DialogResponseRelatedGetAll) {
 			}
 		}
 	}
-	g_arrInterface->AssignCommandResult(pArray, arResult);
+	ScriptUtils::AssignArray(kTopics, apScript, arResult);
 	return true;
-
 }
 
 SPEC_NOINLINE SCRIPT_FN_CONDITION(GetSaidOnce) {
@@ -131,8 +117,8 @@ SCRIPT_FN_EXECUTE(GetSaidOnce) {
 SCRIPT_FN_EXECUTE(SetSaidOnce) {
 	arResult.Reset();
 	TESTopicInfo* pInfo = nullptr;
-	uint32_t bSaidOnce = false;
-	uint32_t bSave = true;
+	BOOL bSaidOnce = FALSE;
+	BOOL bSave = TRUE;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo, &bSaidOnce, &bSave) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo)) {
 		if (bSave) {
 			if (bSaidOnce)
@@ -147,93 +133,84 @@ SCRIPT_FN_EXECUTE(SetSaidOnce) {
 	return true;
 }
 
+static void __fastcall GatherTopicInfos(TESTopic* apTargetTopic, TESQuest* apQuest, ScriptUtils::NVSEScrapVector& arInfos) {
+	if (apQuest && !IS_FORM_TYPE(apQuest, TESQuest)) //exclude xMarker 
+		return;
+
+	if (apTargetTopic && !IS_FORM_TYPE(apTargetTopic, TESTopic)) {
+		if (!apQuest)
+			return;
+		else
+			apTargetTopic = nullptr;
+	}
+
+	if (apTargetTopic) {
+		if (apQuest) {
+			const TopicInfoArray* pInfos = apTargetTopic->GetInfoArray(apQuest);
+			if (pInfos) {
+				for (uint32_t i = 0; i < pInfos->GetSize(); i++) {
+					TESTopicInfo* pInfo = pInfos->GetAt(i);
+					if (pInfo)
+						arInfos.push_back(NVSEArrayElement(pInfo));
+				}
+			}
+		}
+		else {
+			auto pIter = apTargetTopic->GetQuestInfoList();
+			while (pIter && !pIter->IsEmpty()) {
+				const QuestInfo* pQuestInfo = pIter->GetItem();
+				pIter = pIter->GetNext();
+
+				if (!pQuestInfo)
+					continue;
+
+				auto pInfos = pQuestInfo->GetTopicInfos();
+				for (uint32_t i = 0; i < pInfos->GetSize(); i++) {
+					TESTopicInfo* pInfo = pInfos->GetAt(i);
+					if (pInfo)
+						arInfos.push_back(NVSEArrayElement(pInfo));
+				}
+			}
+		}
+	}
+	else {
+		auto pIter = TESDataHandler::GetSingleton()->kTopics.GetHead();
+		while (pIter && !pIter->IsEmpty()) {
+			const TESTopic* pTopic = pIter->GetItem();
+			pIter = pIter->GetNext();
+
+			const TopicInfoArray* pInfos = pTopic->GetInfoArray(apQuest);
+			if (!pInfos)
+				continue;
+
+			for (uint32_t i = 0; i < pInfos->GetSize(); i++) {
+				TESTopicInfo* pInfo = pInfos->GetAt(i);
+				if (pInfo)
+					arInfos.push_back(NVSEArrayElement(pInfo));
+			}
+		}
+	}
+}
+
 SCRIPT_FN_EXECUTE(GetTopicInfo) {
 	arResult.Reset();
 	TESTopic* pTargetTopic = nullptr;
 	TESQuest* pQuest = nullptr;
+	ScriptUtils::NVSEScrapVector kInfos;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTargetTopic, &pQuest))
+		GatherTopicInfos(pTargetTopic, pQuest, kInfos);
 
-	NVSEArrayVar* pStoredInfos = g_arrInterface->CreateArray(nullptr, 0, apScript);
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTargetTopic, &pQuest)) {
-
-		if (pQuest && !IS_FORM_TYPE(pQuest, TESQuest)) //exclude xMarker 
-		{
-
-			return true;
-		}
-
-
-		if (pTargetTopic && !IS_FORM_TYPE(pTargetTopic, TESTopic))
-		{
-			if (!pQuest)
-			{
-				return true;
-			}
-			else
-			{
-				pTargetTopic = nullptr;
-			}
-
-		}
-		if (pTargetTopic) {
-			if (pQuest)
-			{
-				const TopicInfoArray* pTopicInfos = pTargetTopic->GetInfoArray(pQuest);
-				if (pTopicInfos) {
-					for (uint32_t i = 0; i < pTopicInfos->GetSize(); i++) {
-						TESTopicInfo* pTopicInfo = pTopicInfos->GetAt(i);
-						if (pTopicInfo)
-							g_arrInterface->AppendElement(pStoredInfos, NVSEArrayElement(pTopicInfo));
-					}
-				}
-			}
-			else
-			{
-				auto pIter = pTargetTopic->GetQuestInfoList();
-				while (pIter && !pIter->IsEmpty()){
-					const QuestInfo* pQuestInfo = pIter->GetItem();
-					if (pQuestInfo) {
-						auto pTopicInfos = pQuestInfo->GetTopicInfos();
-						for (uint32_t i = 0; i < pTopicInfos->GetSize(); i++) {
-							TESTopicInfo* pTopicInfo = pTopicInfos->GetAt(i);
-							if (pTopicInfo)
-								g_arrInterface->AppendElement(pStoredInfos, NVSEArrayElement(pTopicInfo));
-						}
-					}
-					pIter = pIter->GetNext();
-				}
-			}
-
-		}
-		else {
-			auto pIter = TESDataHandler::GetSingleton()->kTopics.GetHead();
-			while (pIter && !pIter->IsEmpty()) {
-				TESTopic* pTopic = pIter->GetItem();
-				pIter = pIter->GetNext();
-				const TopicInfoArray* pTopicInfos = pTopic->GetInfoArray(pQuest);
-				if (pTopicInfos) {
-					for (uint32_t i = 0; i < pTopicInfos->GetSize(); i++) {
-						TESTopicInfo* pTopicInfo = pTopicInfos->GetAt(i);
-						if (pTopicInfo)
-							g_arrInterface->AppendElement(pStoredInfos, NVSEArrayElement(pTopicInfo));
-					}
-				}
-			}
-		}
-
-	}
-	g_arrInterface->AssignCommandResult(pStoredInfos, arResult);
-
+	ScriptUtils::AssignArray(kInfos, apScript, arResult);
 	return true;
 }
 
 SCRIPT_FN_EXECUTE(GetParentTopic) {
 	arResult.Reset();
-	TESTopicInfo* pTopicInfo = nullptr;
-	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pTopicInfo) && pTopicInfo && IS_FORM_TYPE(pTopicInfo, TESTopicInfo)) {
-		TESTopic* pParentTopic = pTopicInfo->pParentTopic;
-		if (pParentTopic) {
+	TESTopicInfo* pInfo = nullptr;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo)) {
+		TESTopic* pParentTopic = pInfo->GetParentTopic();
+		if (pParentTopic)
 			arResult.SetForm(pParentTopic);
-		}
 	}
 	return true;
 }

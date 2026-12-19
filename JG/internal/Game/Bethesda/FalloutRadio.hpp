@@ -45,5 +45,6 @@ public:
 	static constexpr AddressPtr<BSSimpleList<FORadioStation*>, 0x11DD554> kActiveRadioStations;
 
 	static FORadioReceiver* GetActiveReceiver(TESObjectREFR* apReceiverRef);
+	static BSSimpleList<TESObjectREFR*>* GetDiscoveredStationsList();
 	static void ActivateRadio(TESObjectREFR* apRadioRef, bool abEnable);
 };

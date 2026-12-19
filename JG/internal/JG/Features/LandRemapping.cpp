@@ -3,6 +3,7 @@
 #include "JG/JohnnySerialization.hpp"
 #include "Bethesda/BSShaderManager.hpp"
 #include "Bethesda/TESMain.hpp"
+#include "Bethesda/TESCellCoord.hpp"
 #include "Bethesda/FixedStrings.hpp"
 #include "Gamebryo/NiCamera.hpp"
 
@@ -23,18 +24,18 @@ namespace LandRemapping {
 #endif
 
 	struct LandData {
-		uint32_t uiCoords;
-		FormID uiWorldID;
+		TESCellCoord	iCoords;
+		FormID			uiWorldID;
 
-		int16_t GetX() const {
-			return int16_t((uiCoords >> 16) & 0xFFFF);
+		constexpr int16_t GetX() const {
+			return iCoords.sX;
 		}
 
-		int16_t GetY() const {
-			return int16_t(uiCoords & 0xFFFF);
+		constexpr int16_t GetY() const {
+			return iCoords.sY;
 		}
 
-		FormID GetWorld() const {
+		constexpr FormID GetWorld() const {
 			return uiWorldID;
 		}
 	};
@@ -206,7 +207,7 @@ namespace LandRemapping {
 			CreateMap();
 
 			LandData kData;
-			kData.uiCoords = TESObjectCELL::GetCoord(asX, asY);
+			kData.iCoords = TESWorldSpace::GetKeyForCellCoord(asX, asY);
 			kData.uiWorldID = apWorld->GetFormID();
 			pRemappedLands->insert({ auiLandFormID, kData });
 		}
