@@ -315,6 +315,9 @@ public:
 	ListBox<TESChallenge*>			challengeList;	// 1F0
 	BSSimpleArray<Tile*>			arr220;			// 220
 
+	// Array starts from CITY (so, 1, not 0)
+	static constexpr AddressPtr<const char*, 0x11A0408, 14> pMarkerIconFileNames;
+
 	static MapMenu* GetSingleton() { return *(MapMenu**)0x11DA368; };
 
 	void PlayHolotape(BGSNote* note, bool playStartSound);
@@ -322,6 +325,9 @@ public:
 	void StopHolotape();
 
 
+	static const char* GetMapMarkerIcon(uint32_t aeType) {
+		return aeType ? pMarkerIconFileNames[aeType - 1] : "";
+	}
 };
 static_assert(sizeof(MapMenu) == 0x230);
 extern bool bNoHolotapeStopSound;

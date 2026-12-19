@@ -287,42 +287,44 @@ SCRIPT_FN_EXECUTE(GetWorldSpaceMapTexture) {
 	return true;
 }
 
-SCRIPT_FN_EXECUTE(SetCustomMapMarkerIcon) {
-	TESObjectREFR* form;
-	char iconPath[MAX_PATH] = {};
-	if (!ExtractArgsEx(EXTRACT_ARGS_EX, &form, &iconPath) || !form || (!IS_FORM_TYPE(form, BGSListForm) && (!form->IsReference() || !form->IsMapMarker() || !form->GetExtra()->HasExtra<ExtraMapMarker>())))
-		return true;
-	if (IS_FORM_TYPE(form, BGSListForm)) {
-		BSSimpleList<TESForm*>* pIter = ((BGSListForm*)form)->GetFormList();
-		while (pIter && !pIter->IsEmpty()) {
-			TESObjectREFR* ref = (TESObjectREFR*)pIter->GetItem();
-			pIter = pIter->GetNext();
+static void __fastcall SetMapMarkerIconForRef(TESObjectREFR* apRef, const char* apIconPath) {
+	if (apRef->IsMapMarker() && apRef->HasExtra<ExtraMapMarker>())
+		ExtraMarkerIcons::SetMapMarkerIcon(apRef, apIconPath);
+}
 
-			if (ref && ref->IsReference() && ref->IsMapMarker() && ref->GetExtra()->HasExtra<ExtraMapMarker>()) {
-				ExtraMarkerIcons::SetMapMarkerIcon(ref, iconPath);
+SCRIPT_FN_EXECUTE(SetCustomMapMarkerIcon) {
+	TESForm* pForm = nullptr;
+	char cIconPath[MAX_PATH] = {};
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pForm, &cIconPath) && pForm) {
+		if (IS_FORM_TYPE(pForm, BGSListForm)) {
+			BSSimpleList<TESForm*>* pIter = static_cast<BGSListForm*>(pForm)->GetFormList();
+			while (pIter && !pIter->IsEmpty()) {
+				TESObjectREFR* pRef = static_cast<TESObjectREFR*>(pIter->GetItem());
+				pIter = pIter->GetNext();
+				if (pRef && pRef->IsReference())
+					SetMapMarkerIconForRef(pRef, cIconPath);
 			}
 		}
+		else if (pForm->IsReference()){
+			TESObjectREFR* pRef = static_cast<TESObjectREFR*>(pForm);
+			SetMapMarkerIconForRef(pRef, cIconPath);
+		}
 	}
-	else {
-		ExtraMarkerIcons::SetMapMarkerIcon(form, iconPath);
-	}
-	if (Script::GetConsoleOuput())
-		Interface::PrintLine("SetCustomMapMarkerIcon >> %u, %s", form->GetFormID(), iconPath);
 	return true;
 }
 
 SCRIPT_FN_EXECUTE(GetCustomMapMarkerIcon) {
-	if (!apCallerRef || (!apCallerRef->IsReference() || !apCallerRef->IsMapMarker()))
+	if (!apCallerRef->IsMapMarker())
 		return true;
 
-	ExtraMapMarker* mapMarkerExtra = apCallerRef->GetExtra()->GetExtraData<ExtraMapMarker>();
-	if (!mapMarkerExtra || !mapMarkerExtra->pData)
+	MapMarkerData* pMarker = apCallerRef->GetMapMarkerData();
+	if (!pMarker)
 		return true;
 
-	const char* resStr = ExtraMarkerIcons::GetMapMarker(apCallerRef, mapMarkerExtra->pData->usType);
-	g_strInterface->Assign(PASS_COMMAND_ARGS, resStr);
+	const char* pPath = ExtraMarkerIcons::GetMapMarkerIcon(apCallerRef, pMarker->usType);
+	g_strInterface->Assign(PASS_COMMAND_ARGS, pPath);
 	if (Script::GetConsoleOuput())
-		Interface::PrintLine("GetCustomMapMarkerIcon >> %s", resStr);
+		Interface::PrintLine("GetCustomMapMarkerIcon >> %s", pPath);
 	return true;
 }
 
