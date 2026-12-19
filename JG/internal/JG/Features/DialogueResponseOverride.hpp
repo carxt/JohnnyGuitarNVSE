@@ -9,7 +9,7 @@ namespace DialogueResponseOverride {
 
 	void Install();
 
-	bool __fastcall Set(TESTopicInfo* apInfo, uint32_t auiResponseID, DIALOGUE_EMOTION aeEmotion, int32_t aiEmotionValue, TESIdleForm* apSpeakerIdle, TESIdleForm* apListenerIdle, uint32_t auiFlags);
+	bool __fastcall Set(TESTopicInfo* apInfo, uint32_t auiResponseID, DIALOGUE_EMOTION aeEmotion, uint32_t auiEmotionValue, TESIdleForm* apSpeakerIdle, TESIdleForm* apListenerIdle, uint32_t auiFlags);
 	
 	bool __fastcall Remove(TESTopicInfo* apInfo, uint32_t auiResponseID);
 

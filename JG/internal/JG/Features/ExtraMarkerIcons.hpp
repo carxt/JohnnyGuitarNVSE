@@ -3,7 +3,10 @@
 class TESObjectREFR;
 
 namespace ExtraMarkerIcons {
-	void SetMapMarkerIcon(TESObjectREFR* marker, char* iconPath);
-	char* __fastcall GetMapMarker(TESObjectREFR* thisObj, uint16_t mapMarkerType);
+
 	void Install();
+
+	void __fastcall SetMapMarkerIcon(TESObjectREFR* apRef, const char* apIconPath);
+	const char* __fastcall GetMapMarkerIcon(const TESObjectREFR* apRef, uint16_t ausMarkerType);
+
 };

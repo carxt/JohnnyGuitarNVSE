@@ -94,6 +94,11 @@ void PlayerCharacter::SetPlayerMapMarker(NiPoint3 akLocation, TESForm* apSpace) 
 	ThisCall(0x952E60, this, akLocation, apSpace);
 }
 
+// GAME - 0x77A400
+TESObjectREFR* PlayerCharacter::GetPlayerMarkerTrackingRef() const {
+	return ThisCall<TESObjectREFR*>(0x77A400, this);
+}
+
 // GAME - 0x952F90
 void PlayerCharacter::RemovePlayerMapMarker() {
 	ThisCall(0x952F90, this);
