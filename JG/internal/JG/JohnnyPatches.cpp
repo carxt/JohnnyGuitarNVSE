@@ -24,6 +24,7 @@
 #include "Features/NamedSpellLights.hpp"
 #include "Features/NPCAccuracy.hpp"
 #include "Features/WorldToScreen.hpp"
+#include "Features/MorePluginTypes.hpp"
 #include "Fixes/DeathSoundFix.hpp"
 #include "Fixes/RadioSkipOGGWAVPatch.hpp"
 
@@ -296,6 +297,8 @@ namespace JohnnyPatches {
 #ifdef GAME
 		if (bUseFormSkeletons)
 			FormSkeletons::Install();
+
+		MorePluginTypes::Install();
 #endif
 		if (bBSAUpgrade)
 			BSAUpgrade::Install();
