@@ -1070,3 +1070,9 @@ inline const ScriptParameter kParams_ApplyModelTextureSwap[] = {
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 1 },
 	{ "First Person", SCRIPT_PARAM_TYPE::INTEGER, 1 },
 };
+
+inline const ScriptParameter kParams_SwapLandscapeLOD[] = {
+	{ "WorldSpace", SCRIPT_PARAM_TYPE::WORLDSPACE, 0 },
+	{ "Cell X", SCRIPT_PARAM_TYPE::INTEGER, 0 },
+	{ "Cell Y", SCRIPT_PARAM_TYPE::INTEGER, 0 },
+};

@@ -1414,6 +1414,12 @@
     <ClCompile Include="internal\JG\ExtraData\JGTopicInfoExtra.cpp">
       <Filter>internal\JG\ExtraData</Filter>
     </ClCompile>
+    <ClCompile Include="internal\JG\ExtraData\JGExtraLOD.cpp">
+      <Filter>internal\JG\ExtraData</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\Features\LODSwapping.cpp">
+      <Filter>internal\JG\Features</Filter>
+    </ClCompile>
     <ClCompile Include="internal\JG\ExtraData\JGExtraMapMarkerIcon.cpp">
       <Filter>internal\JG\ExtraData</Filter>
     </ClCompile>
@@ -3805,6 +3811,12 @@
     <ClInclude Include="..\shared\BSMemory\BSScrapContainers.hpp">
       <Filter>shared\BSMemory</Filter>
     </ClInclude>
+    <ClInclude Include="internal\JG\ExtraData\JGExtraLOD.hpp">
+      <Filter>internal\JG\ExtraData</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\Features\LODSwapping.hpp">
+      <Filter>internal\JG\Features</Filter>
+    </ClInclude>
     <ClInclude Include="internal\JG\ExtraData\JGExtraMapMarkerIcon.hpp">
       <Filter>internal\JG\ExtraData</Filter>
     </ClInclude>
@@ -3939,6 +3951,9 @@
     </None>
     <None Include="internal\Game\Gamebryo\NiRTTI.inl">
       <Filter>internal\Game\Gamebryo</Filter>
+    </None>
+    <None Include="internal\Game\Bethesda\TESCellCoord.hpp">
+      <Filter>internal\Game\Bethesda</Filter>
     </None>
   </ItemGroup>
 </Project>

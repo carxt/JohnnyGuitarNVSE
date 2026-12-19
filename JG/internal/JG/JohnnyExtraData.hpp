@@ -4,6 +4,7 @@
 #ifdef GAME
 #include "ExtraData/JGExtraEmittanceSource.hpp"
 #include "ExtraData/JGTopicInfoExtra.hpp"
+#include "ExtraData/JGExtraLOD.hpp"
 #include "ExtraData/JGExtraMapMarkerIcon.hpp"
 #endif
 
