@@ -165,7 +165,7 @@ namespace LeveledReferences {
 				if (BGSSaveLoadGame::GetSingleton()->ShouldAddChanges(pThis, false)) {
 					pThis->AddChange(0x80); // Flag's unused, setting it just so the ref has change data
 					CreateFormIDMap();
-					pSwappedBaseforms->emplace(pThis->GetFormID(), pNewBase->GetFormID());
+					pSwappedBaseforms->insert_or_assign(pThis->GetFormID(), pNewBase->GetFormID());
 				}
 
 				if (pContObject->pItemExtra && !pContObject->pItemExtra->IsDefault())
