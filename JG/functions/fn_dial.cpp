@@ -29,7 +29,7 @@ SCRIPT_FN_EXECUTE(SetDialogResponseOverrideValues) {
 	DIALOGUE_EMOTION eEmotion = DIALOGUE_EMOTION::COUNT;
 	uint32_t uiEmotionValue = UINT32_MAX;
 	uint32_t uiFlags = UINT32_MAX;
-	TESIdleForm* pSpeakerIdle  = pXMarker.ReadAs<TESIdleForm*>(); // Using to X-Marker (TESObjectSTAT) as a "keep default" value
+	TESIdleForm* pSpeakerIdle  = pXMarker.ReadAs<TESIdleForm*>(); // Using X-Marker (TESObjectSTAT) as a "keep default" value
 	TESIdleForm* pListenerIdle = pXMarker.ReadAs<TESIdleForm*>();
 
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pInfo, &uiResponseID, &bSet, &eEmotion, &uiEmotionValue, &pSpeakerIdle, &pListenerIdle, &uiFlags) && pInfo && IS_FORM_TYPE(pInfo, TESTopicInfo)) {
