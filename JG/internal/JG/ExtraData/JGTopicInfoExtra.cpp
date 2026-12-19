@@ -23,7 +23,7 @@ SPEC_NOINLINE bool JGTopicInfoExtra::SetOverride(uint32_t auiID, const Override&
 	if (!spOverrides)
 		spOverrides = std::make_unique<std::map<uint32_t, Override>>();
 
-	spOverrides->emplace(auiID, arOverride);
+	spOverrides->insert_or_assign(auiID, arOverride);
 	return true;
 }
 
@@ -62,7 +62,7 @@ SPEC_NOINLINE bool JGTopicInfoExtra::SetCachedResponse(uint32_t auiID, const Cac
 	if (!spCachedResponses)
 		spCachedResponses = std::make_unique<std::map<uint32_t, CachedResponse>>();
 
-	spCachedResponses->emplace(auiID, arResponse);
+	spCachedResponses->insert_or_assign(auiID, arResponse);
 	return true;
 #else
 	return false;
