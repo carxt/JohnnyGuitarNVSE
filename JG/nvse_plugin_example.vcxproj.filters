@@ -1438,6 +1438,9 @@
     <ClCompile Include="internal\JG\ExtraData\JGExtraMapMarkerIcon.cpp">
       <Filter>internal\JG\ExtraData</Filter>
     </ClCompile>
+    <ClCompile Include="internal\JG\Fixes\PlayerDetectionLevelFix.cpp">
+      <Filter>internal\JG\Fixes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\nvse\nvse\GameAPI.h">
@@ -3852,6 +3855,9 @@
     </ClInclude>
     <ClInclude Include="internal\JG\ExtraData\JGExtraMapMarkerIcon.hpp">
       <Filter>internal\JG\ExtraData</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\Fixes\PlayerDetectionLevelFix.hpp">
+      <Filter>internal\JG\Fixes</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -1847,8 +1847,8 @@ using LIMB_TYPE = _BodyPartType::Type;
 struct _DetectionLevel {
 	enum Level : uint32_t {
 		LOST	= 0,
-		UNSEEN	= 1,
-		NOTICED	= 2,
+		UNSEEN	= 1, // Unused; Oblivion
+		NOTICED	= 2, // Unused; Oblivion
 		SEEN	= 3,
 		COUNT	= 4,
 	};

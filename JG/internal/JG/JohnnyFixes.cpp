@@ -27,6 +27,7 @@
 #include "Fixes/GarbageCollectorTweaks.hpp"
 #include "Fixes/RefPositionUpdateFix.hpp"
 #include "Fixes/MapMarkerCleanup.hpp"
+#include "Fixes/PlayerDetectionLevelFix.hpp"
 #include "Features/EditorIDRestoration.hpp"
 #endif
 #include "Fixes/FileFixes.hpp"
@@ -279,6 +280,8 @@ namespace JohnnyFixes {
 		RefPositionUpdateFix::Install();
 
 		MapMarkerCleanup::Install();
+
+		PlayerDetectionLevelFix::Install();
 #endif
 
 		FileFixes::Install();
