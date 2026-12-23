@@ -34,7 +34,7 @@
 
 #include "NVSE/InventoryRef.hpp"
 
-#include "Shared/BSMemory/BSMemoryUtils.hpp"
+#include "Shared/BSMemory/BSScrapContainers.hpp"
 #include "Shared/Utils/StackObject.hpp"
 
 #include "events/LambdaVariableContext.h"
@@ -774,8 +774,8 @@ SCRIPT_FN_EXECUTE(SetIdleMarkerAnimations) {
 
 		assert(uiArraySize < UINT8_MAX);
 
-		BSScrapBuffer<NVSEArrayElement> kElements(uiArraySize);
-		g_arrInterface->GetElements(pArray, kElements.get(), nullptr);
+		BSScrap::buffer<NVSEArrayElement> kElements(uiArraySize);
+		g_arrInterface->GetElements(pArray, kElements.data(), nullptr);
 		TESIdleForm** ppNewIdles = BSMemory::malloc<TESIdleForm*>(uiArraySize);
 		for (uint32_t i = 0; i < uiArraySize; i++) {
 			ppNewIdles[i] = static_cast<TESIdleForm*>(kElements[i].GetTESForm());
@@ -2248,15 +2248,15 @@ namespace RefWalker {
 		FilterData(TESObjectREFR* apCaller, Script* apScript, float afConeSize, float afHeading, const NiPoint4& akPosAndDist, const TESForm* apSpace = nullptr)
 			: pCaller(apCaller), pScript(apScript), fConeSize(afConeSize * 0.017453292f), fHeading(afHeading), kPosAndDist(akPosAndDist), pSpace(apSpace) {}
 
-		BSScrapVector<ReferenceFilterFunc>	kFilterFunctions;
-		Script*								pScript;
-		BSScrapVector<FORM_TYPE>				kTypeFilters;
-		TESObjectREFR*						pCaller;
-		float								fConeSize;
-		float								fHeading;
-		PROCESS_TYPE 						eProcessLevel;
-		const TESForm*						pSpace;
-		NiPoint4							kPosAndDist;
+		BSScrap::vector<ReferenceFilterFunc>	kFilterFunctions;
+		Script*									pScript;
+		BSScrap::vector<FORM_TYPE>				kTypeFilters;
+		TESObjectREFR*							pCaller;
+		float									fConeSize;
+		float									fHeading;
+		PROCESS_TYPE 							eProcessLevel;
+		const TESForm*							pSpace;
+		NiPoint4								kPosAndDist;
 
 		bool __fastcall CheckFormType(TESObjectREFR* apRef) const {
 			for (FORM_TYPE eTypeFilter : kTypeFilters) {
@@ -2498,8 +2498,8 @@ SCRIPT_FN_EXECUTE(CallPerRefEx) {
 			pCell = TES::GetSingleton()->GetInterior();
 
 		FilterData kFilterData(pCaller, pScript, fAngleFilter, pCaller->GetRotation().z, kPosAndDist);
-		BSScrapBuffer<NVSEArrayElement> kElements(uiArraySize);
-		g_arrInterface->GetElements(pTypeArray, kElements.get(), nullptr);
+		BSScrap::buffer<NVSEArrayElement> kElements(uiArraySize);
+		g_arrInterface->GetElements(pTypeArray, kElements.data(), nullptr);
 		kFilterData.kTypeFilters.resize(uiArraySize);
 		for (uint32_t i = 0; i < uiArraySize; i++) {
 			kFilterData.kTypeFilters[i] = static_cast<FORM_TYPE>(kElements[i].GetNumber());
@@ -2611,8 +2611,8 @@ SCRIPT_FN_EXECUTE(CallPerMobileObjectEx) {
 		const NiPoint4 kPosAndDist(pCaller->GetPosition(), fDistanceFilter * fDistanceFilter);
 		FilterData kFilterData(pCaller, pScript, fAngleFilter, pCaller->GetRotation().z, kPosAndDist, pSpace);
 
-		BSScrapBuffer<NVSEArrayElement> kElements(uiArraySize);
-		g_arrInterface->GetElements(pTypeArray, kElements.get(), nullptr);
+		BSScrap::buffer<NVSEArrayElement> kElements(uiArraySize);
+		g_arrInterface->GetElements(pTypeArray, kElements.data(), nullptr);
 		kFilterData.kTypeFilters.resize(uiArraySize);
 		for (uint32_t i = 0; i < uiArraySize; i++) {
 			kFilterData.kTypeFilters[i] = static_cast<FORM_TYPE>(kElements[i].GetNumber());

@@ -13,7 +13,7 @@ class Animation;
 
 namespace ScriptUtils {
 
-	using NVSEScrapVector = BSScrapVector<NVSEArrayElement>;
+	using NVSEScrapVector = BSScrap::vector<NVSEArrayElement>;
 
 	template<typename T>
 		requires (T::NONE < T::COUNT)
@@ -57,7 +57,7 @@ namespace ScriptUtils {
 
 	TESObject* __fastcall GetTESObject(const TESForm* apForm);
 
-	SPEC_NOINLINE void __fastcall AssignArray(NVSEScrapVector& arArray, Script* apScript, ScriptResult& arResult);
+	SPEC_NOINLINE void __fastcall AssignArray(const NVSEScrapVector& arArray, Script* apScript, ScriptResult& arResult);
 
 }
 

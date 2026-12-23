@@ -1,7 +1,7 @@
 #include "fn_dial.h"
 #include "Bethesda/TESDataHandler.hpp"
 
-#include "Shared/BSMemory/BSMemoryUtils.hpp"
+#include "Shared/BSMemory/BSScrapContainers.hpp"
 
 #include "JG/Features/DialogueResponseOverride.hpp"
 #include "JG/ScriptUtils.hpp"

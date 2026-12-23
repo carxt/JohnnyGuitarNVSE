@@ -45,7 +45,7 @@
 
 #include "NVSE/InventoryRef.hpp"
 
-#include "Shared/BSMemory/BSMemoryUtils.hpp"
+#include "Shared/BSMemory/BSScrapContainers.hpp"
 #include "Shared/Utils/StackObject.hpp"
 #include "Shared/Utils/CustomClass.hpp"
 
@@ -139,8 +139,8 @@ namespace JIPFixes {
 				const uint32_t uiSuffixLength = arSuffix.length();
 				uint32_t uiBufferSize = uiNameLength + uiSuffixLength + sizeof(char);
 
-				BSScrapBuffer<char> kTempString(uiBufferSize);
-				char* pBuffer = kTempString.get();
+				BSScrap::buffer<char> kTempString(uiBufferSize);
+				char* pBuffer = kTempString.data();
 
 				memcpy_s(pBuffer, uiBufferSize, rName.c_str(), uiNameLength);
 				pBuffer += uiNameLength;
@@ -152,7 +152,7 @@ namespace JIPFixes {
 
 				*pBuffer = 0;
 
-				apObject->SetName(kTempString.get());
+				apObject->SetName(kTempString.data());
 			}
 		}
 
@@ -1205,7 +1205,7 @@ namespace JIPFixes {
 				NiPointer<BSRenderedTexture>	spReflectionTexture;
 			};
 
-			BSScrapUnorderedMap<WaterShaderProperty*, WaterShaderEntry> kWaterShaderProps;
+			BSScrap::unordered_map<WaterShaderProperty*, WaterShaderEntry> kWaterShaderProps;
 
 			bool __fastcall DowngradeWaterShader(WaterShaderProperty* apWaterShaderProp) {
 				if (apWaterShaderProp->bDisplacement)
@@ -1280,12 +1280,12 @@ namespace JIPFixes {
 					0x101E2EC
 				);
 
-				new (&kWaterShaderProps) BSScrapUnorderedMap<WaterShaderProperty*, WaterShaderEntry>();
+				new (&kWaterShaderProps) BSScrap::unordered_map<WaterShaderProperty*, WaterShaderEntry>();
 			}
 
 			void __fastcall Destroy() {
 				RestoreWaterShaders();
-				kWaterShaderProps.~BSScrapUnorderedMap<WaterShaderProperty*, WaterShaderEntry>();
+				kWaterShaderProps.~unordered_map();
 			}
 		};
 
@@ -2323,7 +2323,7 @@ namespace JIPFixes {
 			return false;
 		}
 
-		static bool __fastcall GetFiles(std::vector<TESFile*, BSScrapAllocator<TESFile*>>& arFiles, const std::string_view& arSearch) {
+		static bool __fastcall GetFiles(BSScrap::vector<TESFile*>& arFiles, const std::string_view& arSearch) {
 			auto pIter = TESDataHandler::GetSingleton()->kFiles.GetHead();
 			while (pIter && !pIter->IsEmpty()) {
 				TESFile* pFile = pIter->GetItem();
@@ -2334,7 +2334,7 @@ namespace JIPFixes {
 			return !arFiles.empty();
 		}
 
-		static bool __fastcall SearchFiles(const TESForm* apForm, const std::vector<TESFile*, BSScrapAllocator<TESFile*>>& arFiles) {
+		static bool __fastcall SearchFiles(const TESForm* apForm, const BSScrap::vector<TESFile*>& arFiles) {
 			const TESFile* pFile = apForm->GetFile(0);
 			if (!pFile)
 				return false;
@@ -2342,7 +2342,7 @@ namespace JIPFixes {
 			return std::find(arFiles.begin(), arFiles.end(), pFile) != arFiles.end();
 		}
 
-		static bool __fastcall SearchType(const TESForm* apForm, const std::vector<FORM_TYPE, BSScrapAllocator<FORM_TYPE>>& arTypes) {
+		static bool __fastcall SearchType(const TESForm* apForm, const BSScrap::vector<FORM_TYPE>& arTypes) {
 			const FORM_TYPE eFormType = apForm->GetFormType();
 			return std::find(arTypes.begin(), arTypes.end(), eFormType) != arTypes.end();
 		}
@@ -2364,7 +2364,7 @@ namespace JIPFixes {
 			std::string_view svSearch(cSearchBuffer);
 			StringToLower(svSearch);
 
-			std::vector<TESFile*, BSScrapAllocator<TESFile*>> kFiles;
+			BSScrap::vector<TESFile*> kFiles;
 			if (cPluginBuffer[0] && cPluginBuffer[0] != ' ') {
 				std::string_view svPlugin(cPluginBuffer);
 				if (svPlugin.front() != '*' || svPlugin.length() > 1) {
@@ -2374,7 +2374,7 @@ namespace JIPFixes {
 				}
 			}
 
-			std::vector<FORM_TYPE, BSScrapAllocator<FORM_TYPE>> kFormTypes;
+			BSScrap::vector<FORM_TYPE> kFormTypes;
 			if (cTypeBufer[0] && cTypeBufer[0] != ' ') {
 				if (cTypeBufer[0] >= '0' && cTypeBufer[0] <= '9') {
 					FORM_TYPE eFormType = static_cast<FORM_TYPE>(atoi(cTypeBufer));

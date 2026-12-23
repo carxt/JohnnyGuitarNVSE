@@ -42,7 +42,7 @@
 
 #include "NVSE/InventoryRef.hpp"
 
-#include "Shared/BSMemory/BSMemoryUtils.hpp"
+#include "Shared/BSMemory/BSScrapContainers.hpp"
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
 #include "utility.h"
@@ -577,7 +577,7 @@ SCRIPT_FN_EXECUTE(GetTempIngestibleEffects) {
 	ScriptUtils::NVSEScrapVector kEffects;
 	auto pList = pActor->GetActiveEffectList();
 	if (pList && !pList->IsEmpty()) {
-		BSScrapUnorderedMap<TESForm*, std::pair<float, float>> kTempEffectMap;
+		BSScrap::unordered_map<TESForm*, std::pair<float, float>> kTempEffectMap;
 		while (pList && !pList->IsEmpty()) {
 			const ActiveEffect* pEffect = pList->GetItem();
 			pList = pList->GetNext();

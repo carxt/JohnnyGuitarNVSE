@@ -29,6 +29,7 @@
 
 #include "shared/Utils/DebugLog.hpp"
 #include "shared/SafeWrite/SafeWrite.hpp"
+#include "shared/BSMemory/BSAllocators.hpp"
 
 #pragma region Data
 
@@ -109,6 +110,9 @@ namespace JohnnyLoaders {
 #endif
 
 	void OnAllocatorInit() {
+		BSMemory::initialize();
+		BSScrapMemory::initialize();
+
 		// Running here to make use of static heap
 #ifdef GAME
 		// Not doing GECK here due to its late CRT; I'd have to reshuffle a bunch of JG's own code just for that

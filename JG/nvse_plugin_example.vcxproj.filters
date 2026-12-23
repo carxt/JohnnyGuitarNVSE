@@ -3049,9 +3049,6 @@
     <ClInclude Include="internal\Game\Bethesda\TaskQueueInterface.hpp">
       <Filter>internal\Game\Bethesda</Filter>
     </ClInclude>
-    <ClInclude Include="..\shared\BSMemory\BSMemoryUtils.hpp">
-      <Filter>shared\BSMemory</Filter>
-    </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\TESObjectREFR.hpp">
       <Filter>internal\Game\Bethesda</Filter>
     </ClInclude>
@@ -3858,6 +3855,9 @@
     </ClInclude>
     <ClInclude Include="internal\JG\Fixes\PlayerDetectionLevelFix.hpp">
       <Filter>internal\JG\Fixes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\shared\BSMemory\BSAllocators.hpp">
+      <Filter>shared\BSMemory</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

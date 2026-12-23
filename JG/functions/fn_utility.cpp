@@ -23,7 +23,7 @@
 #include "JG/ScriptUtils.hpp"
 #include "JIP/JIPUtils.hpp"
 
-#include "Shared/BSMemory/BSMemoryUtils.hpp"
+#include "Shared/BSMemory/BSScrapContainers.hpp"
 
 #include <random>
 
@@ -174,8 +174,8 @@ SCRIPT_FN_EXECUTE(ar_IsFormInList) {
 
 	const uint32_t uiArraySize = g_arrInterface->GetArraySize(pArray);
 
-	BSScrapBuffer<NVSEArrayElement> kElements(uiArraySize);
-	g_arrInterface->GetElements(pArray, kElements.get(), nullptr);
+	BSScrap::buffer<NVSEArrayElement> kElements(uiArraySize);
+	g_arrInterface->GetElements(pArray, kElements.data(), nullptr);
 
 	const BSSimpleList<TESForm*>* pIter = pFormList->GetFormList();
 	__assume(pIter != nullptr);
@@ -243,10 +243,10 @@ SCRIPT_FN_EXECUTE(ar_SortEditor) {
 	ScriptUtils::NVSEScrapVector kOutArray;
 
 	const uint32_t uiSize = g_arrInterface->GetArraySize(pInArray);
-	BSScrapBuffer<NVSEArrayElement> kElements(uiSize);
-	g_arrInterface->GetElements(pInArray, kElements.get(), nullptr);
+	BSScrap::buffer<NVSEArrayElement> kElements(uiSize);
+	g_arrInterface->GetElements(pInArray, kElements.data(), nullptr);
 
-	BSScrapMap<const char*, TESForm*, cmp_str> kSwapMap(cmp_str(bReverse > 0));
+	BSScrap::map<const char*, TESForm*, cmp_str> kSwapMap(cmp_str(bReverse > 0));
 	for (uint32_t i = 0; i < uiSize; i++) {
 		TESForm* pForm = kElements[i].GetTESForm();
 		if (!pForm)
@@ -644,20 +644,19 @@ SCRIPT_FN_EXECUTE(ar_Shuffle) {
 			goto EXIT;
 
 		std::random_device kRandom;
-		BSScrapBuffer<std::mt19937> kGenerator(1); // 5000 BYTES??? Using ScrapHeap, screw the stack
-		new (kGenerator.get()) std::mt19937(kRandom());
+		BSScrap::object<std::mt19937> kGenerator(nullptr, kRandom()); // 5000 BYTES??? Using ScrapHeap, screw the stack
 
-		BSScrapBuffer<NVSEArrayElement> kArrayElements(uiArraySize);
-		g_arrInterface->GetElements(pInArray, kArrayElements.get(), nullptr);
+		BSScrap::buffer<NVSEArrayElement> kArrayElements(uiArraySize);
+		g_arrInterface->GetElements(pInArray, kArrayElements.data(), nullptr);
 		for (int32_t iCounter = (uiArraySize - 1); iCounter >= 1; iCounter--) {
 			std::uniform_int_distribution<> kDistrib(1, iCounter);
-			const int32_t iPicker = kDistrib(*kGenerator.get());
+			const int32_t iPicker = kDistrib(kGenerator[0]);
 			if (iPicker < iCounter) {
 				kArrayElements[iPicker].Swap(kArrayElements[iCounter]);
 			}
 		}
 
-		pOutArray = g_arrInterface->CreateArray(kArrayElements.get(), uiArraySize, apScript);
+		pOutArray = g_arrInterface->CreateArray(kArrayElements.data(), uiArraySize, apScript);
 	}
 
 EXIT:

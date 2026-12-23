@@ -7,7 +7,7 @@
 #include "Bethesda/FixedStrings.hpp"
 #include "Gamebryo/NiCamera.hpp"
 
-#include "Shared/BSMemory/BSMemoryUtils.hpp"
+#include "Shared/BSMemory/BSScrapContainers.hpp"
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
 #include <unordered_map>
@@ -317,7 +317,7 @@ namespace LandRemapping {
 			return;
 
 		DEBUG_MSG("Resetting remapped lands...");
-		std::vector<TESObjectLAND*, BSScrapAllocator<TESObjectLAND*>> kLandsToReload;
+		std::vector<TESObjectLAND*, BSScrapMemory::allocator<TESObjectLAND*>> kLandsToReload;
 		for (auto& it : *pRemappedLands) {
 			TESForm* pForm = TESForm::GetFormByNumericID(it.first);
 			if (pForm && pForm->GetFormType() == FORM_TYPE::TESObjectLAND) {

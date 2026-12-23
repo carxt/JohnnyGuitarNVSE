@@ -1,7 +1,7 @@
 #include "misc.h"
 #include <internal\utility.h>
 #include <GameAPI.h>
-#include "Shared/BSMemory/BSMemoryUtils.hpp"
+#include "Shared/BSMemory/BSScrapContainers.hpp"
 
 float __fastcall tan_p(float angle) {
 	angle *= static_cast<float>(kDbl4dPI);
@@ -75,10 +75,10 @@ bool __fastcall ReadBMP24(char* filename, unsigned long& R, unsigned long& G, un
 	uint32_t height = *(uint32_t*)&info[22];
 	if (width < PixelW || height < PixelH) return false;
 	int XPadding = (width * 3 + 3) & (~3);
-	BSScrapBuffer<BYTE> data(XPadding);
+	BSScrap::buffer<BYTE> data(XPadding);
 	PixelH = height - (PixelH + 1);
 	fseek(f, XPadding * PixelH, SEEK_CUR);
-	fread(data.get(), sizeof(BYTE), XPadding, f);
+	fread(data.data(), sizeof(BYTE), XPadding, f);
 	uint32_t PosX = PixelW * 3;
 	B = data[PosX];
 	G = data[PosX + 1];

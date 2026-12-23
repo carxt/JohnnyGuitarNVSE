@@ -125,7 +125,7 @@ namespace ScriptUtils {
 		return nullptr;
 	}
 
-	SPEC_NOINLINE void __fastcall AssignArray(NVSEScrapVector& arArray, Script* apScript, ScriptResult& arResult) {
+	SPEC_NOINLINE void __fastcall AssignArray(const NVSEScrapVector& arArray, Script* apScript, ScriptResult& arResult) {
 		NVSEArrayVar* pArray = g_arrInterface->CreateArray(arArray.data(), arArray.size(), apScript);
 		g_arrInterface->AssignCommandResult(pArray, arResult);
 	}

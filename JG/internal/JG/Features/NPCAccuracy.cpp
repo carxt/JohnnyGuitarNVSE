@@ -66,8 +66,8 @@ namespace NPCAccuracy {
 
 	static AccuracyMultipliers* pMultipliers = nullptr;
 
-	static SPEC_NOINLINE BSScrapVector<FormID> __fastcall GetFactionsInList(const BSSimpleList<FactionRank*>* apList) {
-		BSScrapVector<FormID> kFactions;
+	static SPEC_NOINLINE BSScrap::vector<FormID> __fastcall GetFactionsInList(const BSSimpleList<FactionRank*>* apList) {
+		BSScrap::vector<FormID> kFactions;
 		auto pIter = apList->GetHead();
 		while (pIter && !pIter->IsEmpty()) {
 			const FactionRank* pRank = pIter->GetItem();
@@ -78,13 +78,13 @@ namespace NPCAccuracy {
 		return kFactions;
 	}
 
-	static SPEC_NOINLINE BSScrapVector<FormID> __fastcall GetFactionsForActor(Actor* apActor) {
+	static SPEC_NOINLINE BSScrap::vector<FormID> __fastcall GetFactionsForActor(Actor* apActor) {
 		TESActorBase* pActorBase = static_cast<TESActorBase*>(apActor->GetTemplateObjectReference());
-		BSScrapVector<FormID> kFactions = GetFactionsInList(pActorBase->GetFactionList());
+		BSScrap::vector<FormID> kFactions = GetFactionsInList(pActorBase->GetFactionList());
 
 		const ExtraFactionChanges* pFactionChanges = apActor->GetExtra()->GetExtraData<ExtraFactionChanges>();
 		if (pFactionChanges && pFactionChanges->pFactionChanges) {
-			BSScrapVector<FormID> kAdditionalFactions = GetFactionsInList(pFactionChanges->pFactionChanges);
+			BSScrap::vector<FormID> kAdditionalFactions = GetFactionsInList(pFactionChanges->pFactionChanges);
 			kFactions.append_range(kAdditionalFactions);
 
 			std::ranges::sort(kFactions);
@@ -107,7 +107,7 @@ namespace NPCAccuracy {
 		if (pCombatStyle) [[likely]]
 			fMultiplier *= pMultipliers->GetMultiplier(pCombatStyle, AccuracyMultipliers::COMBAT_STYLE);
 
-		const BSScrapVector<uint32_t> kFactions = GetFactionsForActor(apActor);
+		const BSScrap::vector<uint32_t> kFactions = GetFactionsForActor(apActor);
 		for (FormID uiFactionFormID : kFactions) {
 			fMultiplier *= pMultipliers->GetMultiplier(uiFactionFormID, AccuracyMultipliers::FACTION);
 		}

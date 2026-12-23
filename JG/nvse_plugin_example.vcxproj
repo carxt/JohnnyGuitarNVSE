@@ -1376,7 +1376,7 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     </ClInclude>
     <ClInclude Include="..\nvse\nvse\ParamInfos.h" />
     <ClInclude Include="..\nvse\nvse\Utilities.h" />
-    <ClInclude Include="..\shared\BSMemory\BSMemoryUtils.hpp" />
+    <ClInclude Include="..\shared\BSMemory\BSAllocators.hpp" />
     <ClInclude Include="..\shared\BSMemory\BSMemory.hpp" />
     <ClInclude Include="..\shared\BSMemory\BSScrapContainers.hpp" />
     <ClInclude Include="..\shared\BSMemory\BSScrapMemory.hpp" />

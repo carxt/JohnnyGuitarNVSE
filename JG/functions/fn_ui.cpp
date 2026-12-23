@@ -16,7 +16,7 @@
 #include "NVSE/InventoryRef.hpp"
 
 #include "Shared/Utils/StackObject.hpp"
-#include "Shared/BSMemory/BSMemoryUtils.hpp"
+#include "Shared/BSMemory/BSScrapContainers.hpp"
 
 extern InventoryRef* (*InventoryRefGetForID)(FormID refID);
 
