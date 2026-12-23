@@ -768,7 +768,7 @@ SCRIPT_FN_EXECUTE(SetIdleMarkerAnimations) {
 		if (!pArray) 
 			return true;
 
-		uint32_t uiArraySize = g_arrInterface->GetArraySize(pArray);
+		const uint32_t uiArraySize = g_arrInterface->GetArraySize(pArray);
 		if (!uiArraySize) 
 			return true;
 
@@ -2250,7 +2250,7 @@ namespace RefWalker {
 
 		BSScrap::vector<ReferenceFilterFunc>	kFilterFunctions;
 		Script*									pScript;
-		BSScrap::vector<FORM_TYPE>				kTypeFilters;
+		BSScrap::delayed_buffer<FORM_TYPE>		kTypeFilters;
 		TESObjectREFR*							pCaller;
 		float									fConeSize;
 		float									fHeading;
@@ -2429,8 +2429,10 @@ SCRIPT_FN_EXECUTE(CallPerRef) {
 			pCell = TES::GetSingleton()->GetInterior();
 
 		FilterData kFilterData(pCaller, pScript, fAngleFilter, pCaller->GetRotation().z, kPosAndDist);
-		if (eFormFilter)
-			kFilterData.kTypeFilters.push_back(eFormFilter);
+		if (eFormFilter) {
+			kFilterData.kTypeFilters.reserve(1);
+			kFilterData.kTypeFilters[0] = eFormFilter;
+		}
 
 		if (!kFilterData.kTypeFilters.empty())
 			kFilterData.kFilterFunctions.push_back(TypeFilter);
@@ -2461,7 +2463,7 @@ SCRIPT_FN_EXECUTE(CallPerRefEx) {
 	Script* pScript = reinterpret_cast<Script*>(kEval.GetNthArg(0)->GetTESForm());
 	if (pScript && IS_FORM_TYPE(pScript, Script)) {
 		NVSEArrayVar* pTypeArray = kEval.GetNthArg(1)->GetArrayVar();
-		uint32_t uiArraySize = g_arrInterface->GetArraySize(pTypeArray);
+		const uint32_t uiArraySize = g_arrInterface->GetArraySize(pTypeArray);
 		if (!uiArraySize)
 			return true;
 
@@ -2500,7 +2502,7 @@ SCRIPT_FN_EXECUTE(CallPerRefEx) {
 		FilterData kFilterData(pCaller, pScript, fAngleFilter, pCaller->GetRotation().z, kPosAndDist);
 		BSScrap::buffer<NVSEArrayElement> kElements(uiArraySize);
 		g_arrInterface->GetElements(pTypeArray, kElements.data(), nullptr);
-		kFilterData.kTypeFilters.resize(uiArraySize);
+		kFilterData.kTypeFilters.reserve(uiArraySize);
 		for (uint32_t i = 0; i < uiArraySize; i++) {
 			kFilterData.kTypeFilters[i] = static_cast<FORM_TYPE>(kElements[i].GetNumber());
 		}
@@ -2539,8 +2541,10 @@ SCRIPT_FN_EXECUTE(CallPerMobileObject) {
 		TESObjectREFR* pCaller = apCallerRef ? apCallerRef : PlayerCharacter::GetSingleton();
 		const NiPoint4 kPosAndDist(pCaller->GetPosition(), fDistanceFilter * fDistanceFilter);
 		FilterData kFilterData(pCaller, pScript, fAngleFilter, pCaller->GetRotation().z, kPosAndDist, pSpace);
-		if (eFormFilter)
-			kFilterData.kTypeFilters.push_back(eFormFilter);
+		if (eFormFilter) {
+			kFilterData.kTypeFilters.reserve(eFormFilter);
+			kFilterData.kTypeFilters[0] = eFormFilter;
+		}
 
 		if (!kFilterData.kTypeFilters.empty())
 			kFilterData.kFilterFunctions.push_back(TypeFilter);
@@ -2578,7 +2582,7 @@ SCRIPT_FN_EXECUTE(CallPerMobileObjectEx) {
 	Script* pScript = reinterpret_cast<Script*>(kEval.GetNthArg(0)->GetTESForm());
 	if (pScript && IS_FORM_TYPE(pScript, Script)) {
 		NVSEArrayVar* pTypeArray = kEval.GetNthArg(2)->GetArrayVar();
-		uint32_t uiArraySize = g_arrInterface->GetArraySize(pTypeArray);
+		const uint32_t uiArraySize = g_arrInterface->GetArraySize(pTypeArray);
 		if (!uiArraySize)
 			return true;
 
@@ -2613,7 +2617,7 @@ SCRIPT_FN_EXECUTE(CallPerMobileObjectEx) {
 
 		BSScrap::buffer<NVSEArrayElement> kElements(uiArraySize);
 		g_arrInterface->GetElements(pTypeArray, kElements.data(), nullptr);
-		kFilterData.kTypeFilters.resize(uiArraySize);
+		kFilterData.kTypeFilters.reserve(uiArraySize);
 		for (uint32_t i = 0; i < uiArraySize; i++) {
 			kFilterData.kTypeFilters[i] = static_cast<FORM_TYPE>(kElements[i].GetNumber());
 		}

@@ -644,13 +644,12 @@ SCRIPT_FN_EXECUTE(ar_Shuffle) {
 			goto EXIT;
 
 		std::random_device kRandom;
-		BSScrap::object<std::mt19937> kGenerator(nullptr, kRandom()); // 5000 BYTES??? Using ScrapHeap, screw the stack
-
+		std::unique_ptr spGenerator = BSScrap::make_unique<std::mt19937>(kRandom()); // 5000 BYTES??? Using ScrapHeap, screw the stack
 		BSScrap::buffer<NVSEArrayElement> kArrayElements(uiArraySize);
 		g_arrInterface->GetElements(pInArray, kArrayElements.data(), nullptr);
 		for (int32_t iCounter = (uiArraySize - 1); iCounter >= 1; iCounter--) {
 			std::uniform_int_distribution<> kDistrib(1, iCounter);
-			const int32_t iPicker = kDistrib(kGenerator[0]);
+			const int32_t iPicker = kDistrib(*spGenerator.get());
 			if (iPicker < iCounter) {
 				kArrayElements[iPicker].Swap(kArrayElements[iCounter]);
 			}

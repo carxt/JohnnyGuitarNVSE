@@ -410,7 +410,7 @@ SCRIPT_FN_EXECUTE(SetWeaponScopeUIModel) {
 		else if (cScopePath[0] && FileFinder::Locate(cScopePath, nullptr, FileFinder::LookInFlags::SKIP_NONE, ARCHIVE_TYPE::MESHES)) {
 			StackObject<TESModel, 0x488F50, 0x489070> kScopeModel;
 			kScopeModel->SetModel(cScopePath);
-			Interface::InitGunScope(kScopeModel.GetPtr());
+			Interface::InitGunScope(&kScopeModel.Get());
 			arResult.dVal = 1;
 		}
 	}

@@ -1378,6 +1378,7 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     <ClInclude Include="..\nvse\nvse\Utilities.h" />
     <ClInclude Include="..\shared\BSMemory\BSAllocators.hpp" />
     <ClInclude Include="..\shared\BSMemory\BSMemory.hpp" />
+    <ClInclude Include="..\shared\BSMemory\BSMemoryHelpers.hpp" />
     <ClInclude Include="..\shared\BSMemory\BSScrapContainers.hpp" />
     <ClInclude Include="..\shared\BSMemory\BSScrapMemory.hpp" />
     <ClInclude Include="..\shared\Defines.hpp" />
@@ -1385,6 +1386,7 @@ copy "$(TargetDir)$(TargetName).pdb" "C:\Symbols\$(TargetName).pdb"
     <ClInclude Include="..\shared\Utils\Bitfield.hpp" />
     <ClInclude Include="..\shared\Utils\CustomGameSetting.hpp" />
     <ClInclude Include="..\shared\Utils\DebugLog.hpp" />
+    <ClInclude Include="..\shared\Utils\StackObject.hpp" />
     <ClInclude Include="events\EventFramework.h" />
     <ClInclude Include="events\JohnnyEvents.hpp" />
     <ClInclude Include="events\JohnnyMessageData.hpp" />

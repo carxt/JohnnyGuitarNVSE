@@ -82,11 +82,11 @@ namespace ScriptUtils {
 		kSaveBuffer->SetForm(apReference);
 		if (apReference->IsActor()) {
 			if (apAnimation)
-				apAnimation->Save(kSaveBuffer.GetPtr());
+				apAnimation->Save(&kSaveBuffer.Get());
 		}
 		else
-			apReference->SaveAnimation(kSaveBuffer.GetPtr());
-		arBuffer.CopyBuffer(kSaveBuffer.GetPtr());
+			apReference->SaveAnimation(&kSaveBuffer.Get());
+		arBuffer.CopyBuffer(&kSaveBuffer.Get());
 	}
 
 	SPEC_NOINLINE void __fastcall LoadAnimation(BGSLoadGameSubBuffer& arBuffer, TESObjectREFR* apReference, Animation* apAnimation) {

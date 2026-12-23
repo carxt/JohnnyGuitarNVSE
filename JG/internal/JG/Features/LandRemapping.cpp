@@ -317,19 +317,21 @@ namespace LandRemapping {
 			return;
 
 		DEBUG_MSG("Resetting remapped lands...");
-		std::vector<TESObjectLAND*, BSScrapMemory::allocator<TESObjectLAND*>> kLandsToReload;
+		BSScrap::buffer<TESObjectLAND*> kLandsToReload(pRemappedLands->size());
+		uint32_t uiLandCount = 0;
 		for (auto& it : *pRemappedLands) {
 			TESForm* pForm = TESForm::GetFormByNumericID(it.first);
 			if (pForm && pForm->GetFormType() == FORM_TYPE::TESObjectLAND) {
 				TESObjectLAND* pLand = static_cast<TESObjectLAND*>(pForm);
 				if (pLand->pLoadedData)
-					kLandsToReload.push_back(pLand);
+					kLandsToReload[uiLandCount++] = pLand;
 			}
 		}
 
 		DestroyMap();
 
-		for (TESObjectLAND* pLand : kLandsToReload) {
+		for (uint32_t i = 0; i < uiLandCount; ++i) {
+			TESObjectLAND* pLand = kLandsToReload[i];
 			DEBUG_MSG("Reloading land: %08X", pLand->GetFormID());
 			ReloadModel(pLand, true);
 		}

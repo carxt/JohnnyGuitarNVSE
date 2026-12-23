@@ -136,6 +136,10 @@ namespace BSScrapMemory {
 		return heap_allocate(heap_get(), size, alignment);
 	}
 
+	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __cdecl try_alloc(size_t alignment, size_t size) {
+		return heap_try_allocate(heap_get(), size, alignment);
+	}
+
 	__declspec(noinline) __declspec(noalias) void __cdecl free(void* ptr) {
 		heap_deallocate(heap_get(), ptr);
 	}
@@ -160,17 +164,23 @@ namespace BSScrapMemory {
 
 namespace BSScrapMemory {
 
-	__declspec(noinline) void* __fastcall heap_get() {
+	__declspec(noinline) heap_ptr __fastcall heap_get() {
 		return CurrentMemoryManager::GetThreadScrapHeap(pMemoryManager);
 	}
 
-	__declspec(noinline) __declspec(allocator) __declspec(restrict) void* __fastcall heap_allocate(void* heap, size_t size, size_t alignment) {
+	__declspec(allocator) __declspec(restrict) void* __fastcall heap_allocate(heap_ptr heap, size_t size, size_t alignment) {
 		assert(heap);
 		assert(heap_has_space(heap, size));
 		return CurrentScrapHeap::Allocate(static_cast<ScrapHeap*>(heap), size, alignment);
 	}
 
-	__declspec(noinline) __declspec(noalias) void __fastcall heap_deallocate(void* heap, void* ptr) {
+	__declspec(allocator) __declspec(restrict) void* __fastcall heap_try_allocate(heap_ptr heap, size_t size, size_t alignment) {
+		if (heap_has_space(heap, size))
+			return CurrentScrapHeap::Allocate(static_cast<ScrapHeap*>(heap), size, alignment);
+		return nullptr;
+	}
+
+	__declspec(noinline) __declspec(noalias) void __fastcall heap_deallocate(heap_ptr heap, void* ptr) {
 		assert(heap);
 		if (ptr) [[likely]] {
 			CurrentScrapHeap::Deallocate(static_cast<ScrapHeap*>(heap), ptr);
@@ -180,12 +190,12 @@ namespace BSScrapMemory {
 		}
 	}
 
-	__declspec(noinline) __declspec(noalias) size_t __fastcall heap_size(const void* heap, void* ptr) {
+	__declspec(noinline) __declspec(noalias) size_t __fastcall heap_size(const heap_ptr heap, void* ptr) {
 		assert(heap);
 		return CurrentScrapHeap::Size(static_cast<const ScrapHeap*>(heap), ptr);
 	}
 
-	__declspec(noinline) __declspec(noalias) bool __fastcall heap_has_space(const void* heap, size_t size) {
+	__declspec(noinline) __declspec(noalias) bool __fastcall heap_has_space(const heap_ptr heap, size_t size) {
 		assert(heap);
 		return CurrentScrapHeap::HasSpace(static_cast<const ScrapHeap*>(heap), size);
 	}

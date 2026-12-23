@@ -152,7 +152,7 @@ namespace LeveledReferences {
 				return false;
 
 			StackObject<TESContainer, 0x481610, 0x481680> kItems;
-			pLevItemBase->GetItem()->CalculateCurrentFormListForRef(pThis, kItems.GetPtr());
+			pLevItemBase->GetItem()->CalculateCurrentFormListForRef(pThis, &kItems.Get());
 			auto pList = kItems->GetObjectList();
 			if (pList && pList->GetItem()) {
 				ContainerObject* pContObject = pList->GetItem();

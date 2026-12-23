@@ -1313,7 +1313,7 @@ namespace JIPFixes {
 				kCullingProcess->eCullMode = apCullingProcess->eCullMode;
 				kCullingProcess->spAccumulator = apCullingProcess->spAccumulator;
 				kCullingProcess->Initialize();
-				BSShaderUtil::AccumulateScene(apCamera, apNode, kCullingProcess.GetPtr());
+				BSShaderUtil::AccumulateScene(apCamera, apNode, &kCullingProcess.Get());
 				BSShaderUtil::RenderScene(apCamera, pCullingAccum);
 				kCullingProcess->Destroy();
 			}

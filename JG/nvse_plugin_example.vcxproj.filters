@@ -3859,6 +3859,12 @@
     <ClInclude Include="..\shared\BSMemory\BSAllocators.hpp">
       <Filter>shared\BSMemory</Filter>
     </ClInclude>
+    <ClInclude Include="..\shared\Utils\StackObject.hpp">
+      <Filter>shared\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\shared\BSMemory\BSMemoryHelpers.hpp">
+      <Filter>shared\BSMemory</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="exports.def" />

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "BSMemoryHelpers.hpp"
+
 namespace BSMemory {
 
 	// For manual initialization;
@@ -18,58 +20,46 @@ namespace BSMemory {
 
 	extern __declspec(noalias) size_t __cdecl msize(void* ptr);
 
-	template <typename T>
+	template <class T>
 	[[nodiscard]] inline __declspec(allocator) __declspec(restrict) T* __cdecl malloc(size_t count = 1) {
 		return static_cast<T*>(BSMemory::malloc(sizeof(T) * count));
 	};
 
-	template <typename T>
+	template <class T>
 	[[nodiscard]] inline __declspec(allocator) __declspec(restrict) T* __cdecl calloc(size_t count) {
 		return static_cast<T*>(BSMemory::calloc(count, sizeof(T)));
 	};
 
-	template <typename T>
+	template <class T>
 	[[nodiscard]] inline __declspec(allocator) __declspec(restrict) T* __cdecl aligned_alloc() {
 		return static_cast<T*>(BSMemory::aligned_alloc(alignof(T), sizeof(T)));
 	};
 
-	template <typename T, const uint32_t ConstructorPtr = 0, typename... Args>
-	[[nodiscard]] inline __declspec(restrict) T* create(Args &&... args) {
+	template <class T, uint32_t constructorAddr = UINTPTR_MAX>
+	[[nodiscard]] inline __declspec(restrict) T* create(auto&& ...args) {
 		T* ptr = BSMemory::malloc<T>();
-		if constexpr (ConstructorPtr) {
-			ThisCall(ConstructorPtr, ptr, std::forward<Args>(args)...);
-		}
-		else {
-			memset(ptr, 0, sizeof(T));
-		}
+		if (ptr) [[likely]]
+			return BSMemoryHelpers::construct<T, constructorAddr>(ptr, std::forward<decltype(args)>(args)...);
 		return ptr;
 	}
 
-	template <typename T, const uint32_t DestructorPtr = 0, typename... Args>
-	inline void destroy(T* ptr, Args &&... args) {
-		if constexpr (DestructorPtr) {
-			ThisCall(DestructorPtr, ptr, std::forward<Args>(args)...);
-		}
+	template <class T, uint32_t destructorAddr = UINTPTR_MAX>
+	inline void destroy(T* ptr, auto&& ...args) {
+		BSMemoryHelpers::destruct<T, destructorAddr>(ptr, std::forward<decltype(args)>(args)...);
 		BSMemory::free(ptr);
 	}
 
-	template <typename T, const uint32_t ConstructorPtr = 0, typename... Args>
-	[[nodiscard]] inline __declspec(restrict) T* create_aligned(Args &&... args) {
+	template <class T, uint32_t constructorAddr = UINTPTR_MAX>
+	[[nodiscard]] inline __declspec(restrict) T* create_aligned(auto&& ...args) {
 		T* ptr = BSMemory::aligned_alloc<T>();
-		if constexpr (ConstructorPtr) {
-			ThisCall(ConstructorPtr, ptr, std::forward<Args>(args)...);
-		}
-		else {
-			memset(ptr, 0, sizeof(T));
-		}
+		if (ptr) [[likely]]
+			return BSMemoryHelpers::construct<T, constructorAddr>(ptr, std::forward<decltype(args)>(args)...);
 		return ptr;
 	}
 
-	template <typename T, const uint32_t DestructorPtr = 0, typename... Args>
-	inline void destroy_aligned(T* ptr, Args &&... args) {
-		if constexpr (DestructorPtr) {
-			ThisCall(DestructorPtr, ptr, std::forward<Args>(args)...);
-		}
+	template <class T, uint32_t destructorAddr = UINTPTR_MAX>
+	inline void destroy_aligned(T* ptr, auto&& ...args) {
+		BSMemoryHelpers::destruct<T, destructorAddr>(ptr, std::forward<decltype(args)>(args)...);
 		BSMemory::aligned_free(ptr);
 	}
 }
