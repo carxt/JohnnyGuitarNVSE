@@ -653,9 +653,7 @@ SCRIPT_FN_EXECUTE(ar_Shuffle) {
 			std::uniform_int_distribution<> kDistrib(1, iCounter);
 			const int32_t iPicker = kDistrib(*kGenerator.get());
 			if (iPicker < iCounter) {
-				NVSEArrayElement kTemp = std::move(kArrayElements[iPicker]);
-				kArrayElements[iPicker] = std::move(kArrayElements[iCounter]);
-				kArrayElements[iCounter] = std::move(kTemp);
+				kArrayElements[iPicker].Swap(kArrayElements[iCounter]);
 			}
 		}
 
