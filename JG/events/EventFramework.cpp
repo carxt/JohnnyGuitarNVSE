@@ -74,7 +74,7 @@ FilterBase::~FilterBase() {
 
 bool FilterBase::IsInFilter(uint32_t auiIndex, FilterType auFilter) const {
 	const FilterSet* pFilters = GetFilter(auiIndex);
-	return pFilters && pFilters->contains(auFilter.uiFormID);
+	return pFilters && (pFilters->empty() || pFilters->contains(auFilter.uiFormID));
 }
 
 bool FilterBase::IsFilterEmpty(uint32_t auiIndex) {
