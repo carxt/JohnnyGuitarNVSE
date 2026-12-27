@@ -6,7 +6,7 @@
 #include "JG/JohnnyPluginData.hpp"
 
 #include "Shared/Utils/DebugLog.hpp"
-#include "Shared/BSMemory/BSMemory.hpp"
+#include "Shared/BSMemory/BSAllocators.hpp"
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
 BS_ALLOCATORS

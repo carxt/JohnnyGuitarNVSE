@@ -1,44 +1,43 @@
 #pragma once
 
-template <class T, uint32_t auiConstructAddr = 0, uint32_t auiDestructAddr = 0>
-class StackObject {
+template <class T, uintptr_t constructorAddr = 0, uintptr_t destructorAddr = 0, bool hasFlags = false>
+	requires (std::is_class_v<T>)
+class alignas(alignof(T)) StackObject {
 private:
 	uint8_t data[sizeof(T)];
 
 public:
-	template <typename ...Args>
-	StackObject(Args ...args) {
-		if constexpr (auiConstructAddr)
-			((T * (__thiscall*)(const void*, Args...))auiConstructAddr)(GetPtr(), std::forward<Args>(args)...);
-		else
-			memset(data, 0, sizeof(T));
+	StackObject(auto&& ...constructorArgs) {
+		if constexpr (constructorAddr) {
+			ThisCall<T*>(constructorAddr, &Get(), std::forward<decltype(constructorArgs)>(constructorArgs)...);
+		}
+		else {
+			data = {};
+		}
 	}
 
 	~StackObject() {
-		if constexpr (auiDestructAddr)
-			ThisCall(auiDestructAddr, GetPtr());
-		else
-			reinterpret_cast<T*>(data)->~T();
+		if constexpr (destructorAddr) {
+			if constexpr (hasFlags)
+				ThisCall<T*>(destructorAddr, &Get(), 0);
+			else
+				ThisCall(destructorAddr, &Get());
+		}
+		else {
+			Get().~T();
+		}
 	}
 
-	T* operator->() {
-		return reinterpret_cast<T*>(data);
-	}
-	T& operator*() {
-		return *reinterpret_cast<T*>(data);
-	};
+	constexpr T& Get() noexcept { return *reinterpret_cast<T*>(data); }
+	constexpr const T& Get() const noexcept { return *reinterpret_cast<T*>(data); }
 
-	T& Get() {
-		return *reinterpret_cast<T*>(data);
-	}
+	constexpr T& operator*() noexcept { return *reinterpret_cast<T*>(data); }
+	constexpr const T& operator*() const noexcept { return *reinterpret_cast<T*>(data); }
 
-	T* GetPtr() {
-		return reinterpret_cast<T*>(data);
-	}
+	constexpr T* operator->() noexcept { return reinterpret_cast<T*>(data); }
+	constexpr const T* operator->() const noexcept { return reinterpret_cast<T*>(data); }
 
-	template <typename ...Args>
-	T* Create(uint32_t _addr, Args ...args)
-	{
-		return ((T * (__thiscall*)(const void*, Args...))_addr)(GetPtr(), std::forward<Args>(args)...);
+	T* Create(uint32_t address, auto ...constructorArgs) {
+		return ThisCall<T*>(address, &Get(), std::forward<decltype(constructorArgs)>(constructorArgs)...);
 	}
 };

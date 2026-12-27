@@ -376,14 +376,12 @@ struct NVSEArrayVarInterface
 
 	struct Array;
 
-	struct Element
-	{
+	struct Element {
 	protected:
-		union
-		{
-			char	* str;
-			Array		* arr;
-			TESForm		* form;
+		union {
+			char*		str;
+			Array*		arr;
+			TESForm*	form;
 			double		num;
 		};
 		uint8_t		type;
@@ -391,8 +389,7 @@ struct NVSEArrayVarInterface
 		friend class PluginAPI::ArrayAPI;
 		friend class ArrayVar;
 	public:
-		enum
-		{
+		enum {
 			kType_Invalid,
 
 			kType_Numeric,
@@ -401,78 +398,89 @@ struct NVSEArrayVarInterface
 			kType_Array,
 		};
 
-		void Reset() { if (type == kType_String) { BSMemory::free(str); } type = kType_Invalid; str = NULL; }
-		~Element() { Reset(); }
+		constexpr void Reset() noexcept { if (type == kType_String && str) { BSMemory::free(str); } type = kType_Invalid; str = nullptr; }
 
-		Element() : type(kType_Invalid) { }
-		Element(const char* _str) : type(kType_String) { str = CopyCString(_str); }
-		Element(double _num) : num(_num), type(kType_Numeric) { }
-		Element(TESForm* _form) : form(_form), type(kType_Form) { }
-		Element(Array* _array) : arr(_array), type(kType_Array) { }
-		Element(const Element& rhs) { if (rhs.type == kType_String) { str = CopyCString(rhs.str); } else { num = rhs.num; } type = rhs.type; }
-		Element& operator=(const Element& rhs) {
-			if (this != &rhs) {
+		constexpr Element() noexcept : type(kType_Invalid) {}
+		constexpr ~Element() noexcept { Reset(); }
+
+		constexpr Element(const char* _str) noexcept : type(kType_String) { str = CopyCString(_str); }
+		constexpr Element(double _num) noexcept : num(_num), type(kType_Numeric) {}
+		constexpr Element(TESForm* _form) noexcept : form(_form), type(kType_Form) {}
+		constexpr Element(Array* _array) noexcept : arr(_array), type(kType_Array) {}
+
+		constexpr Element(const Element& rhs) noexcept : type(rhs.type) { if (rhs.type == kType_String) { str = CopyCString(rhs.str); } else { num = rhs.num; } }
+
+		constexpr Element& __fastcall operator=(const Element& rhs) noexcept {
+			if (this != &rhs) [[likely]] {
 				Reset();
-				if (rhs.type == kType_String) str = CopyCString(rhs.str);
-				else num = rhs.num; // works even if the type is non-numeric.
+				if (rhs.type == kType_String)
+					str = CopyCString(rhs.str);
+				else 
+					num = rhs.num; // works even if the type is non-numeric.
 				type = rhs.type;
 			}
 			return *this;
 		}
-		Element(Element&& rhs) { 
-			num = rhs.num;
-			type = rhs.type;
+
+		constexpr Element(Element&& rhs) noexcept : num(rhs.num), type(rhs.type) {
 			rhs.type = kType_Invalid;
-			rhs.num = 0.0;
 		}
 
-		Element& operator=(Element&& rhs) {
-			num = rhs.num;
-			type = rhs.type;
-			rhs.type = kType_Invalid;
-			rhs.num = 0.0;
+		constexpr Element& __fastcall operator=(Element&& rhs) noexcept {
+			return Swap(rhs);
+		}
+
+		constexpr Element& __fastcall Swap(Element& rhs) noexcept {
+			if (this != &rhs) [[likely]] {
+				auto oldNum = num;
+				auto oldType = type;
+				num = rhs.num;
+				type = rhs.type;
+				rhs.num = oldNum;
+				rhs.type = oldType;
+			}
 			return *this;
 		}
-		bool IsValid() const { return type != kType_Invalid; }
-		uint8_t GetType() const { return type; }
 
-		const char* GetString() const  { return type == kType_String ? str : NULL; }
-		Array* GetArray() const  { return type == kType_Array ? arr : NULL; }
-		uint32_t GetArrayID() const { return type == kType_Array ? reinterpret_cast<uint32_t>(arr) : 0; }
-		TESForm * GetTESForm() const  { return type == kType_Form ? form : NULL; }
-		uint32_t GetFormID() const { return type == kType_Form ? (form ? form->GetFormID() : 0) : 0; }
-		double GetNumber() const  { return type == kType_Numeric ? num : 0.0; }
-		bool Bool() const
-		{
-			switch (type)
-			{
-			case kType_Numeric:
-				return num;
-			case kType_Form:
-				return form;
-			case kType_Array:
-				return arr;
-			case kType_String:
-				return str && str[0];
-			default:
-				return false;
+		constexpr bool IsValid() const noexcept { return type != kType_Invalid; }
+		constexpr uint8_t GetType() const noexcept { return type; }
+
+		constexpr const char* GetString() const noexcept { return type == kType_String ? str : nullptr; }
+		constexpr Array* GetArray() const noexcept { return type == kType_Array ? arr : nullptr; }
+		constexpr uint32_t GetArrayID() const noexcept { return type == kType_Array ? reinterpret_cast<uint32_t>(arr) : 0; }
+		constexpr TESForm * GetTESForm() const noexcept { return type == kType_Form ? form : nullptr; }
+		constexpr uint32_t GetFormID() const noexcept { return type == kType_Form ? (form ? form->GetFormID() : 0) : 0; }
+		constexpr double GetNumber() const noexcept { return type == kType_Numeric ? num : 0.0; }
+
+		constexpr bool Bool() const noexcept {
+			switch (type) {
+				case kType_Numeric:
+					return num;
+				case kType_Form:
+					return form;
+				case kType_Array:
+					return arr;
+				case kType_String:
+					return str && str[0];
+				default:
+					return false;
 			}
 		}
 
-		CommandReturnType GetReturnType() const
-		{
-			switch (GetType())
-			{
-			case kType_Numeric:
-				return kRetnType_Default;
-			case kType_Form:
-				return kRetnType_Form;
-			case kType_Array:
-				return kRetnType_Array;
-			case kType_String:
-				return kRetnType_String;
-			default:
-				return kRetnType_Ambiguous;
+		constexpr operator bool() const noexcept { return Bool(); }
+
+		constexpr CommandReturnType GetReturnType() const noexcept {
+			switch (GetType()) {
+				case kType_Numeric:
+					return kRetnType_Default;
+				case kType_Form:
+					return kRetnType_Form;
+				case kType_Array:
+					return kRetnType_Array;
+				case kType_String:
+					return kRetnType_String;
+				default:
+					return kRetnType_Ambiguous;
 			}
 		}
 	};

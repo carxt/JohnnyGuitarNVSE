@@ -1447,6 +1447,9 @@
     <ClCompile Include="internal\JG\ExtraData\JGExtraMapMarkerIcon.cpp">
       <Filter>internal\JG\ExtraData</Filter>
     </ClCompile>
+    <ClCompile Include="internal\JG\Fixes\PlayerDetectionLevelFix.cpp">
+      <Filter>internal\JG\Fixes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\nvse\nvse\GameAPI.h">
@@ -3055,9 +3058,6 @@
     <ClInclude Include="internal\Game\Bethesda\TaskQueueInterface.hpp">
       <Filter>internal\Game\Bethesda</Filter>
     </ClInclude>
-    <ClInclude Include="..\shared\BSMemory\BSMemoryUtils.hpp">
-      <Filter>shared\BSMemory</Filter>
-    </ClInclude>
     <ClInclude Include="internal\Game\Bethesda\TESObjectREFR.hpp">
       <Filter>internal\Game\Bethesda</Filter>
     </ClInclude>
@@ -3873,6 +3873,18 @@
     </ClInclude>
     <ClInclude Include="internal\JG\ExtraData\JGExtraMapMarkerIcon.hpp">
       <Filter>internal\JG\ExtraData</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\Fixes\PlayerDetectionLevelFix.hpp">
+      <Filter>internal\JG\Fixes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\shared\BSMemory\BSAllocators.hpp">
+      <Filter>shared\BSMemory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\shared\Utils\StackObject.hpp">
+      <Filter>shared\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\shared\BSMemory\BSMemoryHelpers.hpp">
+      <Filter>shared\BSMemory</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
