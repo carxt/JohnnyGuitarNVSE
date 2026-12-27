@@ -17,7 +17,7 @@
 
 #include "Shared/Utils/DebugLog.hpp"
 #include "Shared/Utils/StackObject.hpp"
-#include "Shared/BSMemory/BSMemoryUtils.hpp"
+#include "Shared/BSMemory/BSScrapContainers.hpp"
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
 extern NVSECommandTableInterface* g_cmdTableInterface;
@@ -1699,9 +1699,6 @@ namespace MorePluginTypes {
 
 namespace MorePluginTypes {
 
-	template<class T>
-	using ScrapVector = std::vector<T, BSScrapAllocator<T>>;
-
 	struct ModInfo {
 		const char* pModName;
 		uint32_t	uiLastVersion;
@@ -1720,7 +1717,7 @@ namespace MorePluginTypes {
 		{ "BaseObjectSwapper", 2 },
 	};
 
-	static bool __fastcall CheckMod(ModInfo& arMod, ScrapVector<BSString>& arNames) {
+	static bool __fastcall CheckMod(ModInfo& arMod, BSScrap::vector<BSString>& arNames) {
 		const PluginInfo* pPlugin = g_cmdTableInterface->GetPluginInfoByDLLName(arMod.pModName);
 		if (pPlugin && pPlugin->version <= arMod.uiLastVersion) {
 			arNames.push_back(pPlugin->name);
@@ -1731,7 +1728,7 @@ namespace MorePluginTypes {
 
 	static bool __fastcall CheckMods() {
 		bool bResult = true;
-		ScrapVector<BSString> kNames;
+		BSScrap::vector<BSString> kNames;
 		kNames.reserve(9);
 		for (ModInfo& rMod : kMods) {
 			if (!CheckMod(rMod, kNames))
