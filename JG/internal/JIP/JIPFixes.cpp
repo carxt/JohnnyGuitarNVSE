@@ -1016,6 +1016,7 @@ namespace JIPFixes {
 				if (bPlayer) {
 					if (uiValidParts.GetBit(BIPED_OBJECT::WEAPON)) {
 						TESObjectWEAP* pWeapon = pBiped->kObjects[BIPED_OBJECT::WEAPON].pWeapon;
+						Interface::ClearGunScope();
 						if (pWeapon && ThisCall<bool>(uiWeaponHasScope, pActor)) {
 							const bool bScopeVisible = HUDMainMenu::GetSingleton()->bScopeVisible;
 							Interface::InitGunScope(pWeapon->GetScopeModel());

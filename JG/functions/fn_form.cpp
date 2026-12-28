@@ -3109,6 +3109,7 @@ namespace {
 
 	static SPEC_NOINLINE void __fastcall ReloadWeaponScope(Character* apCharacter, BipedAnim* apBiped) {
 		TESObjectWEAP* pWeapon = apBiped->kObjects[BIPED_OBJECT::WEAPON].pWeapon;
+		Interface::ClearGunScope();
 		if (pWeapon && HasScopedWeapon(apCharacter)) {
 			const bool bScopeVisible = HUDMainMenu::GetSingleton()->bScopeVisible;
 			Interface::InitGunScope(pWeapon->GetScopeModel());
