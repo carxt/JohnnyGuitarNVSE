@@ -700,7 +700,7 @@ SCRIPT_FN_EXECUTE(GetPlayingEffectShaders) {
 
 		MagicShaderHitEffect* pHitEffect = spEffect->NiDynamicCast<MagicShaderHitEffect>();
 		if (pHitEffect && pHitEffect->GetFinished() && pHitEffect->GetTarget() == apCallerRef)
-			kEffects.push_back(NVSEArrayElement(pHitEffect->pEffectShader));
+			kEffects.push_back(pHitEffect->pEffectShader);
 	}
 	ScriptUtils::AssignArray(kEffects, apScript, arResult);
 	return true;
@@ -801,7 +801,7 @@ SCRIPT_FN_EXECUTE(GetCompassHostiles) {
 			if (bSkipInvisible && !bHasImprovedDetection && IsActorInvisible(pTarget->pActor))
 				continue;
 
-			kEnemies.push_back(NVSEArrayElement(pTarget->pActor));
+			kEnemies.push_back(pTarget->pActor);
 		}
 	}
 	ScriptUtils::AssignArray(kEnemies, apScript, arResult);
@@ -1459,7 +1459,7 @@ SCRIPT_FN_EXECUTE(GetWeaponsForMod) {
 		TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>(apObject);
 		for (uint32_t uiSlot = 0; uiSlot < 3; uiSlot++) {
 			if (pWeapon->pModObjects[uiSlot] == pTargetMod) {
-				kWeapons.push_back(NVSEArrayElement(pWeapon));
+				kWeapons.push_back(pWeapon);
 				break;
 			}
 		}

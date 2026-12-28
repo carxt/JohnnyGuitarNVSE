@@ -388,6 +388,8 @@ struct NVSEArrayVarInterface
 
 		friend class PluginAPI::ArrayAPI;
 		friend class ArrayVar;
+
+		SPEC_NOINLINE void CopyString(const Element& rhs) { str = CopyCString(rhs.str); }
 	public:
 		enum {
 			kType_Invalid,
@@ -398,23 +400,23 @@ struct NVSEArrayVarInterface
 			kType_Array,
 		};
 
-		constexpr void Reset() noexcept { if (type == kType_String && str) { BSMemory::free(str); } type = kType_Invalid; str = nullptr; }
+		SPEC_NOINLINE constexpr void Reset() noexcept { if (type == kType_String && str) [[unlikely]] { BSMemory::free(str); } type = kType_Invalid; str = nullptr; }
 
 		constexpr Element() noexcept : type(kType_Invalid) {}
 		constexpr ~Element() noexcept { Reset(); }
 
-		constexpr Element(const char* _str) noexcept : type(kType_String) { str = CopyCString(_str); }
+		constexpr Element(const char* _str) noexcept : str(CopyCString(_str)), type(kType_String) {}
 		constexpr Element(double _num) noexcept : num(_num), type(kType_Numeric) {}
 		constexpr Element(TESForm* _form) noexcept : form(_form), type(kType_Form) {}
 		constexpr Element(Array* _array) noexcept : arr(_array), type(kType_Array) {}
 
-		constexpr Element(const Element& rhs) noexcept : type(rhs.type) { if (rhs.type == kType_String) { str = CopyCString(rhs.str); } else { num = rhs.num; } }
+		constexpr Element(const Element& rhs) noexcept : type(rhs.type) { if (rhs.type == kType_String) [[unlikely]] { CopyString(rhs); } else { num = rhs.num; } }
 
 		constexpr Element& __fastcall operator=(const Element& rhs) noexcept {
 			if (this != &rhs) [[likely]] {
 				Reset();
-				if (rhs.type == kType_String)
-					str = CopyCString(rhs.str);
+				if (rhs.type == kType_String) [[unlikely]]
+					CopyString(rhs);
 				else 
 					num = rhs.num; // works even if the type is non-numeric.
 				type = rhs.type;

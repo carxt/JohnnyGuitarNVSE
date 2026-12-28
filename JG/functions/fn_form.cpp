@@ -872,7 +872,7 @@ SCRIPT_FN_EXECUTE(GetAltTexturesEx) {
 				TEX_SWAP* pEntry = pIter->GetItem();
 				pIter = pIter->GetNext();
 				if (pEntry && pEntry->pTextureSet) {
-					g_arrInterface->SetElement(pMap, NVSEArrayElement(pEntry->iObjectIndex), NVSEArrayElement(pEntry->pTextureSet));
+					g_arrInterface->SetElement(pMap, pEntry->iObjectIndex, pEntry->pTextureSet);
 				}
 			}
 		}

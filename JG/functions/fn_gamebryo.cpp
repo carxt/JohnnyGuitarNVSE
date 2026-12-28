@@ -489,10 +489,7 @@ SCRIPT_FN_EXECUTE(GetNiBound) {
 	char cName[MAX_PATH] = {};
 	BOOL bFirstPerson = FALSE;
 
-	NVSEArrayElement kElements[4];
 	NVSEArrayVar* pOutArray = nullptr;
-
-	bool bValid = false;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cName, &bFirstPerson)) {
 		const NiAVObject* pRoot = GetReferenceScene(apCallerRef, bFirstPerson);
 
@@ -500,20 +497,18 @@ SCRIPT_FN_EXECUTE(GetNiBound) {
 
 		if (pTarget && pTarget->m_pWorldBound) {
 			const NiBound& rBound = pTarget->GetWorldBound();
-			kElements[0] = rBound.GetCenter().x;
-			kElements[1] = rBound.GetCenter().y;
-			kElements[2] = rBound.GetCenter().z;
-			kElements[3] = rBound.GetRadius();
+			NVSEArrayElement kElements[4] = {
+				rBound.GetCenter().x,
+				rBound.GetCenter().y,
+				rBound.GetCenter().z,
+				rBound.GetRadius(),
+			};
 			pOutArray = g_arrInterface->CreateArray(kElements, 4, apScript);
-			bValid = true;
 		}
 	}
 
-	if (!bValid) {
-		kElements[0] = 0.f;
-		kElements[1] = 0.f;
-		kElements[2] = 0.f;
-		kElements[3] = 0.f;
+	if (!pOutArray) {
+		NVSEArrayElement kElements[4] = { 0.f, 0.f, 0.f, 0.f };
 		pOutArray = g_arrInterface->CreateArray(kElements, 4, apScript);
 	}
 

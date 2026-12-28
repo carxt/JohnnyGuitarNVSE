@@ -79,7 +79,7 @@ SCRIPT_FN_EXECUTE(DialogResponseRelatedGetAll) {
 			auto addToArray = [&kTopics](BSSimpleList<TESTopic*>* apIter) {
 				TESTopic* pTopic = apIter->GetItem();
 				if (pTopic)
-					kTopics.push_back(NVSEArrayElement(pTopic));
+					kTopics.push_back(pTopic);
 			};
 			switch (eType) {
 				case ConversationTopicType::LINK_FROM:
@@ -151,7 +151,7 @@ static void __fastcall GatherTopicInfos(TESTopic* apTargetTopic, TESQuest* apQue
 				for (uint32_t i = 0; i < pInfos->GetSize(); i++) {
 					TESTopicInfo* pInfo = pInfos->GetAt(i);
 					if (pInfo)
-						arInfos.push_back(NVSEArrayElement(pInfo));
+						arInfos.push_back(pInfo);
 				}
 			}
 		}
@@ -168,7 +168,7 @@ static void __fastcall GatherTopicInfos(TESTopic* apTargetTopic, TESQuest* apQue
 				for (uint32_t i = 0; i < pInfos->GetSize(); i++) {
 					TESTopicInfo* pInfo = pInfos->GetAt(i);
 					if (pInfo)
-						arInfos.push_back(NVSEArrayElement(pInfo));
+						arInfos.push_back(pInfo);
 				}
 			}
 		}
@@ -186,7 +186,7 @@ static void __fastcall GatherTopicInfos(TESTopic* apTargetTopic, TESQuest* apQue
 			for (uint32_t i = 0; i < pInfos->GetSize(); i++) {
 				TESTopicInfo* pInfo = pInfos->GetAt(i);
 				if (pInfo)
-					arInfos.push_back(NVSEArrayElement(pInfo));
+					arInfos.push_back(pInfo);
 			}
 		}
 	}
