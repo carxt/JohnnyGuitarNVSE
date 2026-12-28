@@ -5,12 +5,35 @@
 
 #include <shared/Utils/DebugLog.hpp>
 
-static std::unique_ptr<std::forward_list<std::pair<NiFixedString&, const char*>>> spRegistrationQueue = nullptr;
+template<typename T>
+class mallocator : public std::allocator<T> {
+public:
+	using value_type = T;
+	mallocator() = default;
+
+	template<typename U>
+	mallocator(const mallocator<U>&) {}
+
+	[[nodiscard]] __declspec(allocator) inline T* allocate(std::size_t n) {
+		return static_cast<T*>(malloc(n * sizeof(T)));
+	}
+
+	[[nodiscard]] constexpr std::allocation_result<T*> allocate_at_least(const std::size_t n) {
+		return { allocate(n), n };
+	}
+
+	inline void deallocate(T* p, std::size_t) noexcept {
+		free(p);
+	}
+};
+
+template<class T>
+using mallocList = std::forward_list<T, mallocator<T>>;
+
+static mallocList<std::pair<NiFixedString&, const char*>> kRegistrationQueue;
 
 SPEC_NOINLINE bool __fastcall NVSE::FormExtraData::RegisterExtraData(NiFixedString& arName, const char* apName) {
-	if (!spRegistrationQueue)
-		spRegistrationQueue = std::make_unique<std::forward_list<std::pair<NiFixedString&, const char*>>>();
-	spRegistrationQueue->push_front({ arName, apName });
+	kRegistrationQueue.push_front({ arName, apName });
 	return true;
 }
 
@@ -20,11 +43,9 @@ void __fastcall NVSE::FormExtraData::Init(NVSEDataInterface* apNVSEData) {
 	pfRemoveByName	= static_cast<decltype(pfRemoveByName)>(apNVSEData->GetFunc(NVSEDataInterface::kNVSEData_PluginFormExtraDataRemoveByName));
 	pfRemoveByPtr	= static_cast<decltype(pfRemoveByPtr)>(apNVSEData->GetFunc(NVSEDataInterface::kNVSEData_PluginFormExtraDataRemoveByPtr));
 
-	if (spRegistrationQueue) {
-		for (auto& rItem : *spRegistrationQueue) {
-			rItem.first = rItem.second;
-			_MESSAGE("Registering Form ExtraData \"%s\"", rItem.second);
-		}
-		spRegistrationQueue.reset();
+	for (auto& rItem : kRegistrationQueue) {
+		rItem.first = rItem.second;
+		_MESSAGE("Registering Form ExtraData \"%s\"", rItem.second);
 	}
+	kRegistrationQueue.clear();
 }

@@ -32,7 +32,7 @@ namespace {
 			return false;
 
 		bool bValid = false;
-		void* pBuffer = BSMemory::malloc(uiInfoSize);
+		void* pBuffer = malloc(uiInfoSize);
 		if (GetFileVersionInfo(pNVSE, 0, uiInfoSize, pBuffer)) [[likely]] {
 			VS_FIXEDFILEINFO* pFileInfo = nullptr;
 			uint32_t uiLength = 0;
@@ -47,7 +47,7 @@ namespace {
 				bValid = dwRequired <= dwCurrent;
 			}
 		}
-		BSMemory::free(pBuffer);
+		free(pBuffer);
 		return bValid;
 	}
 #endif

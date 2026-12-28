@@ -79,15 +79,16 @@ namespace JohnnyLoaders {
 	// 
 	// Game:
 	// 1) NVSEPlugin_PreLoad
-	// 2) CRT
+	// 2) NVHR
+	// 3) CRT
 	//		- AllocatorInit
-	// 3) NVSE
-	// 4) NVSEPlugin_Query
+	// 4) NVSE
+	// 5) NVSEPlugin_Query
 	//		- PostQueryPlugins
-	// 5) NVSEPlugin_Load
+	// 6) NVSEPlugin_Load
 	//		- PostLoad
 	//		- PostPostLoad
-	// 6) WinMain
+	// 7) WinMain
 	//		- DeferredInit
 	// 
 	// GECK:
