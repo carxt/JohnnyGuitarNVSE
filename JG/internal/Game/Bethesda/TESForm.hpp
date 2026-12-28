@@ -108,9 +108,6 @@ public:
 #ifdef GAME
 	virtual bool			Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef, bool abSound, TESBoundObject* apObjectToGet, int32_t aiCount);
 #else
-	virtual bool			Unk_64();
-	virtual void			Unk_65();
-	virtual bool			Unk_66();
 	virtual bool			Unk_67() const;
 	virtual bool			Unk_68();
 	virtual void			GetAssetPath(BSString& arPath);
