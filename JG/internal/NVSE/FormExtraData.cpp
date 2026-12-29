@@ -28,12 +28,18 @@ public:
 };
 
 template<class T>
-using mallocList = std::forward_list<T, mallocator<T>>;
+class mallocList : public std::forward_list<T, mallocator<T>>{
+public:
+	static  __declspec(allocator) void* operator new(size_t astSize) { return malloc(astSize); }
+	static void     operator delete(void* apMem, size_t astElementSize) { return free(apMem); }
+};
 
-static mallocList<std::pair<NiFixedString&, const char*>> kRegistrationQueue;
+static std::unique_ptr<mallocList<std::pair<NiFixedString&, const char*>>> spRegistrationQueue;
 
 SPEC_NOINLINE bool __fastcall NVSE::FormExtraData::RegisterExtraData(NiFixedString& arName, const char* apName) {
-	kRegistrationQueue.push_front({ arName, apName });
+	if (!spRegistrationQueue)
+		spRegistrationQueue = std::make_unique<mallocList<std::pair<NiFixedString&, const char*>>>();
+	spRegistrationQueue->push_front({ arName, apName });
 	return true;
 }
 
@@ -43,9 +49,11 @@ void __fastcall NVSE::FormExtraData::Init(NVSEDataInterface* apNVSEData) {
 	pfRemoveByName	= static_cast<decltype(pfRemoveByName)>(apNVSEData->GetFunc(NVSEDataInterface::kNVSEData_PluginFormExtraDataRemoveByName));
 	pfRemoveByPtr	= static_cast<decltype(pfRemoveByPtr)>(apNVSEData->GetFunc(NVSEDataInterface::kNVSEData_PluginFormExtraDataRemoveByPtr));
 
-	for (auto& rItem : kRegistrationQueue) {
-		rItem.first = rItem.second;
-		_MESSAGE("Registering Form ExtraData \"%s\"", rItem.second);
+	if (spRegistrationQueue) {
+		for (auto& rItem : *spRegistrationQueue) {
+			rItem.first = rItem.second;
+			_MESSAGE("Registering Form ExtraData \"%s\"", rItem.second);
+		}
+		spRegistrationQueue.reset();
 	}
-	kRegistrationQueue.clear();
 }
