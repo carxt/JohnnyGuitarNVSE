@@ -126,13 +126,13 @@ public:
 #endif
 	virtual void			SetFormID(uint32_t auiID, bool abUpdateFile);
 #ifdef EDITOR
-	virtual void			Unk_83();
+	virtual bool			Unk_83();
 	virtual bool			DialogCallback(HWND ahWindow, UINT unnamedParam2, WPARAM unnamedParam3, LPARAM unnamedParam4, DWORD&);
 	virtual bool			HasAllRequiredDlgItems(HWND ahWindow) const;
 	virtual void			LoadDialog(HWND ahWindow) const;
 	virtual void			Unk_87(HWND ahWindow);
 	virtual void			Unk_88(HWND ahWindow);
-	virtual INT_PTR			OpenDialog(HWND, bool, bool) const;
+	virtual INT_PTR			OpenDialog(HWND ahParent, bool abUnk1, bool abUnk2);
 	virtual void 			CreateDisplayString(void*) const;
 	virtual int32_t			CompareOrder(TESForm* apForm, int32_t aiMode); // -3/3 compares by TESFullName, -2/2 by FormID, -1/1 by EDID
 	virtual void			Unk_92(HWND);
@@ -140,7 +140,7 @@ public:
 	virtual const char*		GetObjectTypeName() const;
 #ifdef GAME
 	virtual const char*		GetFormEditorID() const;
-	virtual bool			SetFormEditorID(const char* apID);
+	virtual bool			SetFormEditorID(const char* apEDID);
 #endif
 
 	struct EditorData {
@@ -220,6 +220,8 @@ public:
 			PAUSED_IN_MENU_MODE		= 1u << 30, // EffectSetting
 #endif
 
+			IS_KEYWORD				= 1u << 30, // TESRecipeCategory (Added by JohnnyGuitar)
+
 			TAKEN = DELETED | ALTERED,
 		};
 	};
@@ -244,6 +246,8 @@ public:
 	FORM_TYPE	GetFormType() const;
 	uint8_t		GetCompileIndex() const;
 
+	uint32_t	GetFormEditorIDLength() const;
+
 	static const char* GetFormTypeName(uint32_t auiFormType);
 	const char* GetFormTypeName() const;
 
@@ -262,7 +266,7 @@ public:
 #endif
 
 #ifdef EDITOR
-	bool SetFormEditorID(const char* apID);
+	bool SetFormEditorID(const char* apEDID);
 #endif
 
 	bool IsWeapon() const { return eFormType == FORM_TYPE::TESObjectWEAP; }
@@ -354,8 +358,8 @@ public:
 	uint32_t GetFileCount() const;
 
 #ifdef EDITOR
-	void AddUser(TESForm* apUser);
-	void RemoveUser(TESForm* apUser);
+	void AddUser(const TESForm* apUser);
+	void RemoveUser(const TESForm* apUser);
 	uint32_t GetUserCount() const;
 #endif
 
@@ -389,6 +393,10 @@ public:
 	static const FORM_ENUM_STRING* GetFormEnumString(uint8_t aucFormType);
 
 	static uint32_t GetFormTypeFromFormString(uint32_t auiFormString);
+
+#ifdef EDITOR
+	static bool FixEditorID(char* apEDID);
+#endif
 };
 
 #ifdef GAME
@@ -403,7 +411,7 @@ using TESFormBase = TESForm;
 #else
 class TESFormIDListView : public TESForm {
 public:
-	virtual void Unk_94(HWND, const char*);
+	virtual void Unk_94(HWND, const char*);// Fills the form list
 	virtual void Unk_95(HWND);
 };
 

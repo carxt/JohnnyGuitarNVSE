@@ -72,6 +72,11 @@ inline const ScriptParameter kParams_OneString_OneOptionalObjectRef[] = {
 	{ "Reference", SCRIPT_PARAM_TYPE::REFERENCE, 1 },
 };
 
+inline const ScriptParameter kParams_OneString_OneOptionalForm[] = {
+	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
+	{ "Form", SCRIPT_PARAM_TYPE::ANY_FORM, 1 },
+};
+
 inline const ScriptParameter kParams_OneString_OneOptionalFloat_TwoOptionalInts[] = {
 	{ "String", SCRIPT_PARAM_TYPE::STRING, 0 },
 	{ "Float", SCRIPT_PARAM_TYPE::FLOAT, 1 },

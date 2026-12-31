@@ -2,10 +2,12 @@
 
 #include "Bethesda/BSExtraData.hpp"
 
+class FactionRankData;
+
 class DialogExtraFactionData : public BSExtraData {
 public:
-	DWORD dwordC;
-	DWORD dword10;
+	FactionRankData*	pRank;
+	uint32_t			uiRankIndex;
 
 	BSEXTRA_TYPE(DialogExtraFactionData);
 };

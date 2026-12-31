@@ -6,7 +6,7 @@ struct FunctionData {
 	union Parameter {
 		float		fValue;
 		uint32_t	uiNumber;
-		void* pPointer;
+		void*		pPointer;
 	};
 
 	uint16_t	usFunction;

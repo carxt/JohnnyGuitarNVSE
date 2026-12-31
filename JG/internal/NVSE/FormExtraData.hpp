@@ -11,13 +11,14 @@ static const NiFixedString& GetDataName() { assert(strName.m_kHandle); return st
 virtual const NiFixedString& GetName() const override { return GetDataName(); };
 
 #define NVSE_FED_DEFAULT_CREATE(x) \
-static inline x* Create() { return new x(); };
+static SPEC_NOINLINE x* Create() { return new x(); };
 
 #define NVSE_FED_FUNCS(x) \
 [[nodiscard]] static inline x* __fastcall Get(const TESForm* apForm) { return NVSE::FormExtraData::Get<x>(apForm); } \
 [[nodiscard]] static SPEC_NOINLINE x* __fastcall GetOrCreate(TESForm* apForm) { return NVSE::FormExtraData::GetOrCreate<x>(apForm); } \
 [[nodiscard]] static SPEC_NOINLINE bool __fastcall Add(TESForm* apForm, x* apExtraData) { return NVSE::FormExtraData::Add<x>(apForm, apExtraData); } \
-[[nodiscard]] static inline bool __fastcall Remove(TESForm* apForm) { return NVSE::FormExtraData::Remove<x>(apForm); }
+[[nodiscard]] static inline bool __fastcall Remove(TESForm* apForm) { return NVSE::FormExtraData::Remove<x>(apForm); } \
+[[nodiscard]] static inline bool __fastcall Remove(TESForm* apForm, x* apExtraData) { return NVSE::FormExtraData::Remove(apForm, apExtraData); }
 
 #define NVSE_FED_DEFAULTS(x) \
 NVSE_FED_NAME(#x) \
@@ -81,6 +82,11 @@ NVSE_FED_FUNCS(x)
 		[[nodiscard]] static inline bool __fastcall Remove(TESForm* apForm) {
 			assert(pfRemoveByName);
 			return pfRemoveByName(apForm, T::GetDataName());
+		}
+
+		[[nodiscard]] static inline bool __fastcall Remove(TESForm* apForm, PluginFormExtraData* apData) {
+			assert(pfRemoveByPtr);
+			return pfRemoveByPtr(apForm, apData);
 		}
 	};
 

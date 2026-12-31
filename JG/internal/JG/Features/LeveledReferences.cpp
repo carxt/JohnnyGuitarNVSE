@@ -270,7 +270,7 @@ namespace LeveledReferences {
 						HWND hList = GetDlgItem(ahDlg, 5471);
 						TextFilterData kFilterData;
 						kFilterData.ucFormType = pThis->GetObjectReference()->GetFormType();
-						TESTextBox::GetText(ahDlg, 2581, kFilterData.cText, sizeof(kFilterData.cText));
+						TESTextBox::GetFilterText(ahDlg, 2581, kFilterData.cText, sizeof(kFilterData.cText));
 						void* pSelectedData = TESComboBox::GetSelectedItemData(hList);
 						TESComboBox::GatherForms(hList, FORM_TYPE::TESLevItem, true, true, LeveledItemTextFilter, &kFilterData);
 						TESComboBox::SetSelectedItemByData(hList, pSelectedData);

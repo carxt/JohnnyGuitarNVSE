@@ -463,6 +463,9 @@ namespace JohnnyCommands {
 		REG_CMD(SetAddonNodeSound);
 		REG_CMD(GetControllerStickRaw);
 		REG_CMD(SwapLandscapeLOD);
+		REG_CMD(RemoveKeyword);
+		REG_CMD(GetKeywordItemCount);
+		REG_CMD(IsWearingKeyword);
 	}
 
 }

@@ -79,6 +79,9 @@
     <Filter Include="resources">
       <UniqueIdentifier>{45cecb02-3967-4e3a-8c1a-205f409b7a45}</UniqueIdentifier>
     </Filter>
+    <Filter Include="internal\JG\Features\Keywords">
+      <UniqueIdentifier>{a2344626-b8d0-4386-a027-0de3ee519e66}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\nvse\nvse\GameAPI.cpp">
@@ -1440,6 +1443,39 @@
     </ClCompile>
     <ClCompile Include="internal\JG\Fixes\PlayerDetectionLevelFix.cpp">
       <Filter>internal\JG\Fixes</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\Features\Keywords\JGKeywordForm.cpp">
+      <Filter>internal\JG\Features\Keywords</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\ExtraData\JGKeywordsData.cpp">
+      <Filter>internal\JG\Features\Keywords</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\Features\Keywords\JGKeywordsGame.cpp">
+      <Filter>internal\JG\Features\Keywords</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\Features\Keywords\JGKeywordsGECK.cpp">
+      <Filter>internal\JG\Features\Keywords</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\Features\Keywords\JGKeywordsLoader.cpp">
+      <Filter>internal\JG\Features\Keywords</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JIP\JIPKeywords.cpp">
+      <Filter>internal\JIP</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\JGSharedArray.inl">
+      <Filter>internal\JG</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\Features\Keywords\JGKeyword.cpp">
+      <Filter>internal\JG\Features\Keywords</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\Editor\Bethesda\TESDialog.cpp">
+      <Filter>internal\Editor\Bethesda</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\Editor\Bethesda\DialogExtraParam.cpp">
+      <Filter>internal\Editor\Bethesda</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\JG\Features\JGKeywords.cpp">
+      <Filter>internal\JG\Features</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -3865,6 +3901,39 @@
     <ClInclude Include="..\shared\BSMemory\BSMemoryHelpers.hpp">
       <Filter>shared\BSMemory</Filter>
     </ClInclude>
+    <ClInclude Include="internal\JG\Features\Keywords\JGKeywordForm.hpp">
+      <Filter>internal\JG\Features\Keywords</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\ExtraData\JGKeywordsData.hpp">
+      <Filter>internal\JG\Features\Keywords</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\Features\Keywords\JGKeywordsEngine.hpp">
+      <Filter>internal\JG\Features\Keywords</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\Features\Keywords\JGKeywordsLoader.hpp">
+      <Filter>internal\JG\Features\Keywords</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JIP\JIPKeywords.hpp">
+      <Filter>internal\JIP</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\JGSharedArray.hpp">
+      <Filter>internal\JG</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\Features\Keywords\JGKeyword.hpp">
+      <Filter>internal\JG\Features\Keywords</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\Editor\Bethesda\TESDialog.hpp">
+      <Filter>internal\Editor\Bethesda</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\Resources\JGKeywordGUI.h">
+      <Filter>resources</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\Game\Bethesda\FormComponentCollection.hpp">
+      <Filter>internal\Game\Bethesda</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\JG\Features\JGKeywords.hpp">
+      <Filter>internal\JG\Features</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="exports.def" />
@@ -4003,6 +4072,9 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="internal\Resources\ExtraLeveledItemBase.rc">
+      <Filter>resources</Filter>
+    </ResourceCompile>
+    <ResourceCompile Include="internal\Resources\JGKeywordGUI.rc">
       <Filter>resources</Filter>
     </ResourceCompile>
   </ItemGroup>

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "BSEnums.hpp"
 #include "BSSimpleArray.hpp"
 #include "BSSimpleList.hpp"
 #include "Gamebryo/NiTPrimitiveArray.hpp"
@@ -199,6 +200,10 @@ public:
 
 	void AddAddonNode(BGSAddonNode* apNode);
 	void RemoveAddonNode(BGSAddonNode* apNode);
+
+	static TESForm* CreateFormOfType(FORM_TYPE aeType);
+	template<class T>
+	static inline T* CreateFormOfType() { return static_cast<T*>(CreateFormOfType(T::_TYPE)); }
 };
 
 #ifdef GAME

@@ -23,7 +23,7 @@ public:
 	virtual bool	Func_07(HWND, int, int, int, int*); // Callback
 	virtual bool	Func_08(HWND) const; // Checks if has dialog items
 	virtual void	LoadDialog(HWND);
-	virtual void	Func_10(HWND); // Sets data from drialog
+	virtual void	CloseDialog(HWND); // Sets data from drialog
 	virtual void	Func_11(HWND);
 #endif
 };

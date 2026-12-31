@@ -37,6 +37,7 @@
 #include "Features/BSAUpgrade.hpp"
 #include "Features/NewNiObjects.hpp"
 #include "Features/LeveledReferences.hpp"
+#include "Features/JGKeywords.hpp"
 
 #include "Shared/SafeWrite/SafeWrite.hpp"
 
@@ -290,6 +291,8 @@ namespace JohnnyPatches {
 		LeveledReferences::Install();
 
 		NewNiObjects::Install();
+
+		JGKeywords::Install();
 	}
 
 	void PostPostLoadInit() {

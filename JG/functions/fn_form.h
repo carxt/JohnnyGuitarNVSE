@@ -141,3 +141,6 @@ DEFINE_COMMAND_PLUGIN(GetAddonNodeIndex, , false, kParams_OneForm);
 DEFINE_COMMAND_PLUGIN(GetAddonNodeSound, , false, kParams_OneForm);
 DEFINE_COMMAND_PLUGIN(SetAddonNodeSound, , false, kParams_OneForm_OneOptionalForm);
 DEFINE_COMMAND_PLUGIN(SwapLandscapeLOD, , false, kParams_SwapLandscapeLOD);
+DEFINE_COMMAND_PLUGIN(RemoveKeyword, , false, kParams_OneForm_OneString);
+DEFINE_CMD_COND_PLUGIN(GetKeywordItemCount, , true, kParams_OneString_OneOptionalForm);
+DEFINE_CMD_COND_PLUGIN(IsWearingKeyword, , true, kParams_OneString_OneOptionalForm);

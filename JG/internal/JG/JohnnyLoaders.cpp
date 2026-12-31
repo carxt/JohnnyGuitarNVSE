@@ -30,6 +30,7 @@
 #include "shared/Utils/DebugLog.hpp"
 #include "shared/SafeWrite/SafeWrite.hpp"
 #include "shared/BSMemory/BSAllocators.hpp"
+#include <JIP/JIPKeywords.hpp>
 
 #pragma region Data
 
@@ -192,6 +193,7 @@ namespace JohnnyLoaders {
 			LODSwapping::InitJIPHooks();
 #endif
 		}
+		JIPKeywords::InitCommandHooks();
 		JohnnyPatches::PostPostLoadInit();
 #ifdef GAME
 		ScriptUtils::InitData();
