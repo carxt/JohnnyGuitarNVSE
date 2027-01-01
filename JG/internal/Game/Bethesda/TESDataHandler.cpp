@@ -77,3 +77,13 @@ void TESDataHandler::RemoveAddonNode(BGSAddonNode* apNode) {
 	ThisCall(0x4CF0B0, this, apNode);
 #endif
 }
+
+// GAME - 0x465110
+// GECK - 0x4CF460
+TESForm* TESDataHandler::CreateFormOfType(FORM_TYPE aeType) {
+#ifdef GAME
+	return CdeclCall<TESForm*>(0x465110, aeType);
+#else
+	return CdeclCall<TESForm*>(0x4CF460, aeType);
+#endif
+}

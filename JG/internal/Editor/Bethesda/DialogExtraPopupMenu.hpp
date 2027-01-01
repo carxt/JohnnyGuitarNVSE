@@ -4,10 +4,10 @@
 
 class DialogExtraPopupMenu : public BSExtraData {
 public:
-	HMENU hMenu;
-	HMENU hSubMenu;
-	DWORD dword14;
-	DWORD dword18;
+	HMENU		hMenu;
+	HMENU		hSubMenu;
+	uint32_t	uiIndex;
+	uint32_t	uiDialogItem;
 
 	BSEXTRA_TYPE(DialogExtraPopupMenu);
 };

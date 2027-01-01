@@ -53,11 +53,8 @@ public:
 	}
 
 	constexpr NiPointer<T>& operator=(NiPointer&& arOther) noexcept {
-		if (m_pObject != arOther.m_pObject) {
-			T* const pOld = m_pObject;
-			m_pObject = arOther.m_pObject;
-			arOther.m_pObject = pOld;
-		}
+		if (m_pObject != arOther.m_pObject)
+			Swap(arOther);
 		return *this;
 	}
 
@@ -67,6 +64,12 @@ public:
 	constexpr bool operator==(const NiPointer& arOther) const { return m_pObject == arOther.m_pObject; }
 
 	constexpr operator bool() const { return m_pObject != nullptr; }
+
+	constexpr void Swap(NiPointer& arOther) noexcept {
+		T* const pOld = m_pObject;
+		m_pObject = arOther.m_pObject;
+		arOther.m_pObject = pOld;
+	}
 };
 
 #define NiSmartPointer(className) \

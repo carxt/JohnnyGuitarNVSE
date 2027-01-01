@@ -10,6 +10,8 @@ extern NVSECommandTableInterface* g_cmdTableInterface;
 namespace JIPUtils {
 
 	HMODULE hJIP = 0;
+	uintptr_t uiHashCIAddr = 0;
+	uintptr_t uiHashCSAddr = 0;
 
 	constexpr uint32_t CRC32_TABLE_SIZE = 256;
 	constexpr uint32_t JIP_TARGET_HASH = 0x9DF36B6;
@@ -56,6 +58,18 @@ namespace JIPUtils {
 		strcat_s(cBuffer, pSuffix);
 		MessageBox(NULL, cBuffer, "JohnnyGuitarNVSE", MB_OK | MB_ICONERROR);
 		hJIP = nullptr;
+	}
+
+	uint32_t __fastcall GetHashCI(const char* apString) {
+		if (uiHashCIAddr)
+			return FastCall<uint32_t>(uiHashCIAddr, apString);
+		return 0;
+	}
+
+	uint32_t __fastcall GetHashCS(const char* apString) {
+		if (uiHashCSAddr)
+			return FastCall<uint32_t>(uiHashCSAddr, apString);
+		return 0;
 	}
 
 	void Init() {
@@ -118,6 +132,8 @@ namespace JIPUtils {
 		}
 
 		hJIP = hJIPModule;
+		uiHashCIAddr = JIPUtils::GetAddress(0x100010F0);
+		uiHashCSAddr = JIPUtils::GetAddress(0x10001070);
 		_MESSAGE("JIP LN detected and verified.");
 	}
 }

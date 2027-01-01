@@ -2,6 +2,7 @@
 
 #include "ExtraData/JGExtraData.hpp"
 #include "ExtraData/JGLeveledItemBase.hpp"
+#include "ExtraData/JGKeywordsData.hpp"
 #ifdef GAME
 #include "ExtraData/JGExtraEmittanceSource.hpp"
 #include "ExtraData/JGTopicInfoExtra.hpp"

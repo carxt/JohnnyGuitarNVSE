@@ -99,6 +99,7 @@ const char* TESBipedModelForm::GetBipedModel(SEX aeSex) const {
 #endif
 }
 
+// GECK - 0x4F24B0
 void TESBipedModelForm::SetBipedModel(SEX aeSex, const char* apPath) {
 	kBipedModels[aeSex].SetModel(apPath);
 }

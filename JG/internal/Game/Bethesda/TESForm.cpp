@@ -23,8 +23,8 @@ uint8_t TESForm::GetCompileIndex() const {
 
 #ifdef EDITOR
 // GECK - 0x4FB450
-bool TESForm::SetFormEditorID(const char* apID) {
-	return ThisCall<bool>(0x4FB450, apID);
+bool TESForm::SetFormEditorID(const char* apEDID) {
+	return ThisCall<bool>(0x4FB450, this, apEDID);
 }
 #endif
 
@@ -432,12 +432,12 @@ uint32_t TESForm::GetFileCount() const {
 
 #ifdef EDITOR
 // GECK - 0x4FB210
-void TESForm::AddUser(TESForm* apUser) {
+void TESForm::AddUser(const TESForm* apUser) {
 	ThisCall(0x4FB210, this, apUser);
 }
 
 // GECK - 0x4FB250
-void TESForm::RemoveUser(TESForm* apUser) {
+void TESForm::RemoveUser(const TESForm* apUser) {
 	ThisCall(0x4FB250, this, apUser);
 }
 
@@ -517,3 +517,10 @@ uint32_t TESForm::GetFormTypeFromFormString(uint32_t auiFormString) {
 	return CdeclCall<uint32_t>(0x4F8E80, auiFormString);
 #endif
 }
+
+#ifdef EDITOR
+// GECK - 0x4F87B0
+bool TESForm::FixEditorID(char* apEDID) {
+	return CdeclCall<bool>(0x4F87B0, apEDID);
+}
+#endif

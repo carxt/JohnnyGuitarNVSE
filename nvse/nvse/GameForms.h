@@ -284,5 +284,3 @@ public:
 };
 static_assert(sizeof(CombatController) == 0x188);
 #endif
-
-extern TESForm* __fastcall GetTESForm(const TESForm* apForm);

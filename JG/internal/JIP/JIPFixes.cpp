@@ -34,6 +34,7 @@
 #include "Bethesda/TimeGlobal.hpp"
 #include "Bethesda/BSFadeNode.hpp"
 #include "Bethesda/WaterShaderProperty.hpp"
+#include "Bethesda/BGSEntryPoint.hpp"
 #include "Gamebryo/NiControllerManager.hpp"
 #include "Gamebryo/NiAVObjectPalette.hpp"
 #include "Gamebryo/NiPointLight.hpp"
@@ -41,6 +42,7 @@
 #include "events/EventFramework.h"
 
 #include "JG/JohnnyExtraData.hpp"
+#include "JG/Features/JGKeywords.hpp"
 #include "JG/ScriptUtils.hpp"
 
 #include "NVSE/InventoryRef.hpp"
@@ -2037,6 +2039,78 @@ namespace JIPFixes {
 
 	}
 
+	namespace ChemDurationKeywords {
+
+		static NiFixedString strChemKeyword;
+
+		static thread_local bool bShowExtendedDuration = false;
+
+		static SPEC_NOINLINE bool __fastcall ShouldExtendDuration(AlchemyItem* apConsumable) {
+			bool bExtend = false;
+			if (apConsumable && apConsumable->GetEquipType() == BGSEquipType::Type::CHEMS) { // Chem
+				const bool bIsFood = apConsumable->IsFood();
+				if (!bIsFood) {
+					bExtend = true;
+
+					JGKeyword* pKeyword = JGKeyword::Get(strChemKeyword);
+					if (pKeyword)
+						bExtend = !JGKeywords::HasKeyword(apConsumable, pKeyword);
+				}
+			}
+			return bExtend;
+		}
+
+		static HookUtils::CallDetour kGetEffectItemListDetour;
+		static void* __fastcall GetEffectItemList(void* apThis) {
+			uint8_t* pEBP = GetParentBasePtr(_AddressOfReturnAddress());
+			EffectItemList* pList = *reinterpret_cast<EffectItemList**>(pEBP - 0xD4);
+
+			AlchemyItem* pConsumable = DYNAMIC_CAST(pList, EffectItemList, AlchemyItem);
+			bShowExtendedDuration = ShouldExtendDuration(pConsumable);
+			return ThisCall<void*>(kGetEffectItemListDetour, apThis);
+		}
+
+		static HookUtils::CallDetour kGetDurationDetour;
+		static uint32_t __fastcall GetEffectDuration(EffectItem* apThis) {
+			uint32_t uiDuration = ThisCall<uint32_t>(kGetDurationDetour, apThis);
+			if (!uiDuration || !bShowExtendedDuration)
+				return uiDuration;
+
+			EffectSetting* pSetting = apThis->GetEffectSetting();
+			if (!pSetting || pSetting->GetFlags().bHostile)
+				return uiDuration;
+
+			float fDuration = uiDuration;
+			BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MODIFY_POSITIVE_CHEM_DURATION, PlayerCharacter::GetSingleton(), &fDuration);
+			return fDuration;
+		}
+
+		static HookUtils::CallDetour kIsHostileDetour;
+		static bool __fastcall ShouldSkipDurationExtension(EffectItem* apThis) {
+			const bool bHostile = ThisCall<bool>(kIsHostileDetour, apThis);
+			if (bHostile)
+				return true;
+
+			uint8_t* pEBP = GetParentBasePtr(_AddressOfReturnAddress());
+			AlchemyItem* pConsumable = *reinterpret_cast<AlchemyItem**>(pEBP - 0x3C);
+
+			const bool bCanExtendDuration = ShouldExtendDuration(pConsumable);
+			return !bCanExtendDuration;
+		}
+
+		static void InitHooks() {
+			HookUtils::PatchMemoryNopRange(JIPUtils::GetAddress(0x100128C3), JIPUtils::GetAddress(0x100128E1));
+
+			kGetEffectItemListDetour.ReplaceCall(0x40665E, GetEffectItemList);
+			kGetDurationDetour.ReplaceCall(0x7E0C1F, GetEffectDuration);
+			kIsHostileDetour.ReplaceCall(0x823707, ShouldSkipDurationExtension);
+		}
+
+		static void InitStrings() {
+			strChemKeyword = "jipdontextendchemduration";
+		}
+
+	}
 #endif
 
 #pragma region GAME + GECK
@@ -2610,6 +2684,7 @@ namespace JIPFixes {
 		ProjectileLightFix::InitHooks();
 		ModelFixes::InitHooks();
 		FormFlagsFix::InitHooks();
+		ChemDurationKeywords::InitHooks();
 #endif
 	}
 
@@ -2639,6 +2714,7 @@ namespace JIPFixes {
 		SetAnimActionProcessCheck::InitHooks();
 
 		ModelFixes::InitStrings();
+		ChemDurationKeywords::InitStrings();
 #endif
 	}
 

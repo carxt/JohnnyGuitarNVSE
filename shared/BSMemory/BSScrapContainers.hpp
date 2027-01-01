@@ -8,6 +8,8 @@
 #include <map>
 #include <unordered_map>
 #include <unordered_set>
+#include <flat_set>
+#include <flat_map>
 
 namespace BSScrap {
 
@@ -238,5 +240,11 @@ namespace BSScrap {
 
 	template<class KEY, class HASHER = std::hash<KEY>, class EQUAL = std::equal_to<KEY>>
 	using unordered_set = std::unordered_set<KEY, HASHER, EQUAL, BSScrapMemory::allocator<KEY>>;
+
+	template<class KEY, class LESS = std::less<KEY>>
+	using flat_set = std::flat_set<KEY, LESS, vector<KEY>>;
+
+	template<class KEY, class DATA, class LESS = std::less<KEY>>
+	using flat_map = std::flat_map<KEY, DATA, LESS, vector<KEY>, vector<DATA>>;
 
 }

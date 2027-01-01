@@ -43,6 +43,7 @@
 #include "JG/Features/ExternalEmittanceOnBases.hpp"
 #include "JG/Features/LandRemapping.hpp"
 #include "JG/Features/LODSwapping.hpp"
+#include "JG/Features/JGKeywords.hpp"
 #include "JG/JohnnyExtraData.hpp"
 #include "JG/JGSetList.hpp"
 #include "JG/TaskQueue.hpp"
@@ -2766,7 +2767,8 @@ SCRIPT_FN_EXECUTE(GetRecipeCategoryFlags) {
 	arResult.Reset();
 	TESRecipeCategory* pCategory = nullptr;
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pCategory) && pCategory && IS_FORM_TYPE(pCategory, TESRecipeCategory)) {
-		arResult.dVal = pCategory->ucFlags;
+		if (pCategory->uiFormFlags.IsClear<TESForm::FormFlags::IS_KEYWORD>())
+			arResult.dVal = pCategory->ucFlags;
 		if (Script::GetConsoleOuput()) Interface::PrintLine("GetRecipeCategoryFlags >> %.f", arResult);
 	}
 	return true;
@@ -3506,6 +3508,115 @@ SCRIPT_FN_EXECUTE(SwapLandscapeLOD) {
 	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pWorld, &iCellX, &iCellY) && pWorld && IS_FORM_TYPE(pWorld, TESWorldSpace)) {
 		if (ValidateWorldCoordinates(pWorld, iCellX, iCellY))
 			arResult.dVal = LODSwapping::AddCell(pWorld, iCellX, iCellY, 1);		
+	}
+	return true;
+}
+
+SCRIPT_FN_EXECUTE(RemoveKeyword) {
+	arResult.Reset();
+	TESForm* pForm = nullptr;
+	char cKeyword[256] = {};
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &pForm, &cKeyword) && pForm && cKeyword[0]) {
+		NiFixedString strKeyword(JGKeyword::CreateString(cKeyword));
+		arResult.dVal = JGKeywords::RemoveKeyword(JGKeywords::GetBaseForm(pForm), strKeyword);
+	}
+	return true;
+}
+
+namespace {
+	struct KeywordCounterData {
+		JGKeyword*	pKeyword = nullptr;
+		uint32_t	uiCount = 0;
+	};
+
+	SPEC_NOINLINE bool __cdecl CountKeywordedItems(ItemChange* apItemChange, void* apUserData) {
+		KeywordCounterData* pData = static_cast<KeywordCounterData*>(apUserData);
+		if (JGKeywords::HasKeyword(apItemChange->pObject, pData->pKeyword))
+			pData->uiCount += apItemChange->GetCount() + apItemChange->GetExtraTotalCount(false);
+		return false;
+	}
+
+	SPEC_NOINLINE bool __cdecl CheckKeywordedWornItems(ItemChange* apItemChange, void* apUserData) {
+		if (apItemChange->GetWorn(false))
+			return JGKeywords::HasKeyword(apItemChange->pObject, static_cast<JGKeyword*>(apUserData));
+		return false;
+	}
+}
+
+SCRIPT_FN_CONDITION(GetKeywordItemCount) {
+	arResult.Reset();
+	TESForm* pKeywordForm = aParam2.As<TESForm*>();
+	if (!pKeywordForm)
+		return true;
+
+	JGKeyword* pKeyword = JGKeywordForm::GetKeyword(pKeywordForm);
+	if (!pKeyword)
+		return true;
+
+	if (apCallerRef && apCallerRef->HasContainer()) {
+		KeywordCounterData kData(pKeyword);
+		const InventoryChanges* pInvChanges = InventoryChanges::GetInventoryChanges(apCallerRef);
+		if (pInvChanges)
+			pInvChanges->IterateInventory(CountKeywordedItems, &kData, 0);
+
+		arResult.dVal = kData.uiCount;
+	}
+	return true;
+}
+
+SCRIPT_FN_EXECUTE(GetKeywordItemCount) {
+	arResult.Reset();
+	char cKeyword[256] = {};
+	TESForm* pKeywordForm = nullptr;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cKeyword, &pKeywordForm)) {
+		JGKeyword* pKeyword = JGKeywordForm::GetKeyword(pKeywordForm);
+		if (!pKeyword && cKeyword[0])
+			pKeyword = JGKeyword::Get(cKeyword);
+
+		if (pKeyword && apCallerRef->HasContainer()) {
+			KeywordCounterData kData(pKeyword);
+			const InventoryChanges* pInvChanges = InventoryChanges::GetInventoryChanges(apCallerRef);
+			if (pInvChanges)
+				pInvChanges->IterateInventory(CountKeywordedItems, &kData, 0);
+
+			arResult.dVal = kData.uiCount;
+		}
+	}
+	return true;
+}
+
+SCRIPT_FN_CONDITION(IsWearingKeyword) {
+	arResult.Reset();
+	TESForm* pKeywordForm = aParam2.As<TESForm*>();
+	if (!pKeywordForm)
+		return true;
+
+	JGKeyword* pKeyword = JGKeywordForm::GetKeyword(pKeywordForm);
+	if (!pKeyword)
+		return true;
+
+	if (apCallerRef && apCallerRef->HasContainer()) {
+		const InventoryChanges* pInvChanges = InventoryChanges::GetInventoryChanges(apCallerRef);
+		if (pInvChanges)
+			arResult.dVal = pInvChanges->IterateInventory(CheckKeywordedWornItems, pKeyword, 0) != 0;
+	}
+	return true;
+}
+
+SCRIPT_FN_EXECUTE(IsWearingKeyword) {
+	arResult.Reset();
+	char cKeyword[256] = {};
+	TESForm* pKeywordForm = nullptr;
+	if (ExtractArgsEx(EXTRACT_ARGS_EX, &cKeyword, &pKeywordForm)) {
+		JGKeyword* pKeyword = JGKeywordForm::GetKeyword(pKeywordForm);
+		if (!pKeyword && cKeyword[0])
+			pKeyword = JGKeyword::Get(cKeyword);
+
+		if (pKeyword && apCallerRef->HasContainer()) {
+			const InventoryChanges* pInvChanges = InventoryChanges::GetInventoryChanges(apCallerRef);
+			if (pInvChanges)
+				arResult.dVal = pInvChanges->IterateInventory(CheckKeywordedWornItems, pKeyword, 0) != 0;
+		}
 	}
 	return true;
 }
