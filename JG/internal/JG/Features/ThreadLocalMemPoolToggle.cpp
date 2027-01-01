@@ -19,7 +19,7 @@ namespace ThreadLocalMemPoolToggle {
 			test    ecx, ecx
 			jz		SKIP_POOLS
 
-			call	GetAllowMemPools
+			call	JGGetAllowMemPools
 			test	al, al
 			jz		SKIP_POOLS
 
@@ -42,11 +42,11 @@ namespace ThreadLocalMemPoolToggle {
 
 STACK_FRAME_OPT_ENABLE
 
-EXTERN_DLL_EXPORT bool __stdcall GetAllowMemPools() {
+EXTERN_DLL_EXPORT bool __stdcall JGGetAllowMemPools() {
 	return ThreadLocalMemPoolToggle::bAllowMemPools;
 }
 
-EXTERN_DLL_EXPORT bool __stdcall SetAllowMemPools(bool abVal) {
+EXTERN_DLL_EXPORT bool __stdcall JGSetAllowMemPools(bool abVal) {
 	const bool bOrg = ThreadLocalMemPoolToggle::bAllowMemPools;
 	ThreadLocalMemPoolToggle::bAllowMemPools = abVal;
 	return bOrg;

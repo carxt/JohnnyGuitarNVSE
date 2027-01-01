@@ -20,14 +20,14 @@ namespace JohnnyEvents {
 	static thread_local AVChangeMode eAVChangeMode = AVChangeMode::MOD;
 
 	STACK_FRAME_OPT_ENABLE
-	EXTERN_DLL_EXPORT SPEC_NOINLINE AVChangeMode __stdcall SetAVChangeMode(AVChangeMode aeMode) {
+	EXTERN_DLL_EXPORT SPEC_NOINLINE AVChangeMode __stdcall JGSetAVChangeMode(AVChangeMode aeMode) {
 		assert(aeMode == AVChangeMode::SET || aeMode == AVChangeMode::MOD);
 		auto eOld = eAVChangeMode;
 		eAVChangeMode = aeMode;
 		return eOld;
 	}
 
-	EXTERN_DLL_EXPORT SPEC_NOINLINE AVChangeMode __stdcall GetAVChangeMode() {
+	EXTERN_DLL_EXPORT SPEC_NOINLINE AVChangeMode __stdcall JGGetAVChangeMode() {
 		return eAVChangeMode;
 	}
 	STACK_FRAME_OPT_RESET
@@ -282,7 +282,7 @@ namespace JohnnyEvents {
 		}
 
 		static void __fastcall OnAVChange(ActorValueOwner* apActor, ActorValue::Index aeActorValue, float afPreviousValue, float afNewValue) {
-			const float fNewValue = GetAVChangeMode() == AVChangeMode::SET ? afNewValue : afPreviousValue + afNewValue;
+			const float fNewValue = JGGetAVChangeMode() == AVChangeMode::SET ? afNewValue : afPreviousValue + afNewValue;
 			const float fPreviousValue = afPreviousValue;
 
 			const float fNewValueFloor = floor(fNewValue);
@@ -738,9 +738,9 @@ namespace JohnnyEvents {
 			HookUtils::CallDetour kOnAVChangeSetDetour;
 			STACK_FRAME_OPT_ENABLE
 			void __cdecl OnAVChangeModeSet(ActorValueOwner* apActor, ActorValue::Index aeIndex, float afOldVal, float afNewVal, ActorValueOwner* apActorSource) {
-				auto ePrevMode = JohnnyEvents::SetAVChangeMode(AVChangeMode::SET);
+				auto ePrevMode = JohnnyEvents::JGSetAVChangeMode(AVChangeMode::SET);
 				CdeclCall(kOnAVChangeSetDetour, apActor, aeIndex, afOldVal, afNewVal, apActorSource);
-				JohnnyEvents::SetAVChangeMode(ePrevMode);
+				JohnnyEvents::JGSetAVChangeMode(ePrevMode);
 			}
 			STACK_FRAME_OPT_RESET
 		}

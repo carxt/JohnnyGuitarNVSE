@@ -6,12 +6,12 @@ namespace ThreadLocalMemPoolToggle {
 
 }
 
-EXTERN_DLL_EXPORT bool __stdcall GetAllowMemPools();
-EXTERN_DLL_EXPORT bool __stdcall SetAllowMemPools(bool abVal);
+EXTERN_DLL_EXPORT bool __stdcall JGGetAllowMemPools();
+EXTERN_DLL_EXPORT bool __stdcall JGSetAllowMemPools(bool abVal);
 
 class AutoMemPoolToggle {
 	bool bOrgVal;
 public:
-	AutoMemPoolToggle(bool abVal) noexcept : bOrgVal(SetAllowMemPools(abVal)) {};
-	~AutoMemPoolToggle() noexcept { SetAllowMemPools(bOrgVal); }
+	AutoMemPoolToggle(bool abVal) noexcept : bOrgVal(JGSetAllowMemPools(abVal)) {};
+	~AutoMemPoolToggle() noexcept { JGSetAllowMemPools(bOrgVal); }
 };

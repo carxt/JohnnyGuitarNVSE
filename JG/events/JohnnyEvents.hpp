@@ -7,8 +7,8 @@ namespace JohnnyEvents {
 		SET = 1,
 	};
 
-	EXTERN_DLL_EXPORT AVChangeMode __stdcall SetAVChangeMode(AVChangeMode aeMode);
-	EXTERN_DLL_EXPORT AVChangeMode __stdcall GetAVChangeMode();
+	EXTERN_DLL_EXPORT AVChangeMode __stdcall JGSetAVChangeMode(AVChangeMode aeMode);
+	EXTERN_DLL_EXPORT AVChangeMode __stdcall JGGetAVChangeMode();
 
 	void RegisterOnDying(Script* apScript, void** apFilters, bool abToggle, uint32_t auiUserFlags = 0);
 	void RegisterOnStartQuest(Script* apScript, void** apFilters, bool abToggle, uint32_t auiUserFlags = 0);

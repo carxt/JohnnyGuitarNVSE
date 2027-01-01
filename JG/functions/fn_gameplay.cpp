@@ -1188,9 +1188,9 @@ SCRIPT_FN_EXECUTE(UnsetAV) {
 		}
 
 		const float fNewVal = pActor->GetActorValueF(eActorValue);
-		auto ePrevMode = JohnnyEvents::SetAVChangeMode(JohnnyEvents::AVChangeMode::SET);
+		auto ePrevMode = JohnnyEvents::JGSetAVChangeMode(JohnnyEvents::AVChangeMode::SET);
 		ActorValue::CheckCallModifiedCallback(pActor, eActorValue, fOldVal, fNewVal, nullptr);
-		JohnnyEvents::SetAVChangeMode(ePrevMode);
+		JohnnyEvents::JGSetAVChangeMode(ePrevMode);
 		arResult.dVal = 1;
 	}
 	return true;
@@ -1214,9 +1214,9 @@ SCRIPT_FN_EXECUTE(UnforceAV) {
 		}
 
 		const float fNewVal = pActor->GetActorValueF(eActorValue);
-		auto ePrevMode = JohnnyEvents::SetAVChangeMode(JohnnyEvents::AVChangeMode::SET);
+		auto ePrevMode = JohnnyEvents::JGSetAVChangeMode(JohnnyEvents::AVChangeMode::SET);
 		ActorValue::CheckCallModifiedCallback(pActor, eActorValue, fOldVal, fNewVal, nullptr);
-		JohnnyEvents::SetAVChangeMode(ePrevMode);
+		JohnnyEvents::JGSetAVChangeMode(ePrevMode);
 		arResult.dVal = 1;
 	}
 	return true;
